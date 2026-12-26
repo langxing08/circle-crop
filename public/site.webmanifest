@@ -1,0 +1,16 @@
+{
+  "name": "Circle Crop",
+  "short_name": "Circle Crop",
+  "description": "Crop any photo into a perfect circle in your browser. Free, no sign-up, nothing uploaded. Export a transparent PNG in seconds.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#10202e",
+  "theme_color": "#10202e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

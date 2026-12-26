@@ -1,0 +1,44 @@
+{
+  "title": "Privacy Policy – Circle Crop",
+  "description": "How Circle Crop handles your images and data: nothing is uploaded, crops run in your own browser, and nothing is stored after you close the tab.",
+  "h1": "Privacy policy",
+  "heroText": "Circle Crop is an independent site run by its owner. Short version: your images are cropped in your own browser and never reach a server.",
+  "ctas": [
+    {
+      "label": "Contact the owner",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "Nothing you do not send us on purpose. The images you crop are processed entirely in your browser and are never uploaded to this site or anyone else's."
+    },
+    {
+      "id": "how-processing-works",
+      "title": "How the crop works",
+      "body": "The tool is code that runs on your device. Your browser reads the file, draws the circle and saves the result locally. No account is needed and no file is kept once you close the tab."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site sets no advertising or tracking cookies, only whatever a page strictly needs to work. Details are on the [cookie page](/cookies/)."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and how to reach us",
+      "body": "You can ask what data exists about you (as a rule: none) or ask for its deletion through the form on the [contact page](/contact/). The [terms of use](/terms/) govern your use of the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Circle Crop"
+    }
+  }
+}

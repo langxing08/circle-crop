@@ -1,0 +1,139 @@
+{
+  "title": "Circle Crop – Crop Images Into Circles Online for Free",
+  "description": "Crop any image into a circle in your browser and download a transparent PNG. Free, no sign-up, and your photo never leaves your device.",
+  "h1": "Circle Crop: crop images into circles, free",
+  "heroText": "Circle Crop turns any photo, logo or screenshot into a round image right on this page. It runs in your browser, so nothing is uploaded, there is no sign-up, and the tool is free.",
+  "ctas": [
+    {
+      "label": "Export a transparent PNG",
+      "href": "/circle-crop-png/",
+      "primary": true
+    },
+    {
+      "label": "Report a problem",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, no settings to learn. The preview updates as you move the image, and nothing is final until you download.",
+      "steps": [
+        {
+          "title": "Add an image",
+          "body": "Drag a photo onto the page or pick one from your device."
+        },
+        {
+          "title": "Frame the circle",
+          "body": "Drag and zoom until the circle sits exactly where you want it."
+        },
+        {
+          "title": "Download",
+          "body": "Save the result as a transparent PNG for a round image with no corners, or as a JPEG when you plan to place it on a plain background."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "What people crop into circles",
+      "body": "A round image reads as finished wherever squares look clunky.",
+      "items": [
+        {
+          "title": "Profile picture",
+          "body": "Every major social media platform shows avatars in a circle, so a square photo gets its corners cut off for you."
+        },
+        {
+          "title": "Posts and stories",
+          "body": "Drop a round cut-out of a product, face or logo onto any background without a white box around it."
+        },
+        {
+          "title": "Badges and stamps",
+          "body": "Round logos and seals stay round when the file itself is a circle."
+        },
+        {
+          "title": "Documents and slides",
+          "body": "A circular portrait sits cleanly beside text in reports, slides and newsletters."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Crop your first circle",
+      "body": "Pick an image, frame the circle, download it. That is the whole job."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does my image get uploaded anywhere?",
+      "answer": "No. The crop runs in your browser on your own device, and the image never leaves it. What that means for cookies and data is spelled out in the [privacy policy](/privacy/), and the [terms](/terms/) and [cookie note](/cookies/) cover the rest of how the site works."
+    },
+    {
+      "question": "What does Circle Crop cost?",
+      "answer": "Nothing. Every crop and download is free, with no account and no sign-up."
+    },
+    {
+      "question": "Which formats can I download?",
+      "answer": "A transparent PNG is the default, which is what you want for a round image with no square corners. JPEG is there when you will place the result on a plain background. The [PNG export page](/circle-crop-png/) explains when each format fits."
+    },
+    {
+      "question": "Something looks wrong in my result. What now?",
+      "answer": "Tell us through the form on the contact page. Say what you uploaded, what you expected and what you got, and we will look at it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Circle Crop",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Crops images into circles in the browser and exports transparent PNGs."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does my image get uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The crop runs in your browser on your own device, and the image never leaves it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Circle Crop cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nothing. Every crop and download is free, with no account and no sign-up."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which formats can I download?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A transparent PNG is the default. JPEG is there when you will place the result on a plain background."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Something looks wrong in my result. What now?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tell us through the form on the contact page with what you uploaded, expected and got."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Contact Circle Crop",
+  "description": "Write to Circle Crop about a wrong result, a missing feature or a privacy question. The form on this page reaches the site's owner directly.",
+  "h1": "Contact Circle Crop",
+  "heroText": "Circle Crop is run by one owner, and the form on this page goes straight to them. Tell us what happened and we will answer.",
+  "ctas": [
+    {
+      "label": "Back to the crop tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "One subject per message helps us answer faster.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say what you uploaded, what you expected and what you downloaded instead."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the crop you were trying to make and we will see whether it belongs in the tool."
+        },
+        {
+          "title": "A privacy or deletion question",
+          "body": "Ask anything about how your images and data are handled, or ask us to delete anything we hold (as a rule, nothing)."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We cannot do image editing for you, answer questions about other websites or software, or take design commissions. For how the site handles data, the [privacy policy](/privacy/) answers most questions first."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Circle Crop",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Circle Crop"
+    }
+  }
+}

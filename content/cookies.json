@@ -1,0 +1,71 @@
+{
+  "title": "Cookies Policy – Circle Crop",
+  "description": "How Circle Crop uses cookies and local storage. The circle crop tool runs in your browser, nothing is uploaded, and no tracking cookies are needed to crop an image.",
+  "h1": "Circle Crop cookies policy",
+  "heroText": "This page explains what Circle Crop stores in your browser, why, and how to remove it.",
+  "ctas": [
+    {
+      "label": "Go to the circle crop tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What this site stores",
+      "body": "Circle Crop works with as little stored data as possible. Because the tool runs entirely in your browser and nothing is uploaded, your images never touch a server, and no cookies are needed to crop them.",
+      "items": [
+        {
+          "title": "Essential storage",
+          "body": "The tool may keep small settings on your device, such as your last chosen export format, so the page remembers them between visits. This is local storage on your own device, not a tracking profile."
+        },
+        {
+          "title": "Your images",
+          "body": "Images you crop, whether a photo, an avatar or a logo, are held in your browser's memory only while the page is open. Closing the tab clears them."
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics cookies",
+      "body": "If this site measures traffic, it does so with privacy-respecting analytics that do not build an advertising profile. Any cookie these tools set is anonymous and never tied to the images you crop.",
+      "items": [
+        {
+          "title": "No advertising cookies",
+          "body": "This site does not set advertising or cross-site tracking cookies, so you will not see Circle Crop content follow you around social media."
+        }
+      ]
+    },
+    {
+      "id": "managing-cookies",
+      "title": "How to control cookies",
+      "body": "Every browser lets you delete cookies and local storage or block them in settings. Clearing site data for Circle Crop removes the preferences the tool saved, and the tool keeps working.",
+      "items": [
+        {
+          "title": "Private browsing",
+          "body": "In a private or incognito window, nothing is kept after you close the window, and the circle crop tool still works normally."
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Questions about this policy",
+      "body": "If anything on this page is unclear, use the form on the contact page and the site's owner will answer. For how your data is handled more broadly, read the privacy policy."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Circle Crop cookies policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Circle Crop"
+    }
+  }
+}

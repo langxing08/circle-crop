@@ -1,0 +1,184 @@
+{
+  "title": "Circle Crop PNG – Transparent Circle Image Maker",
+  "description": "Export a transparent PNG circle from any photo. Crop in your browser, choose a preset size or a border, and download in seconds. Free, nothing uploaded.",
+  "h1": "Circle crop PNG: make a transparent round image",
+  "heroText": "This page is set up for one job: export your circle as a transparent PNG, the format that keeps a round image free of square corners. The crop runs in your browser and the tool is free.",
+  "ctas": [
+    {
+      "label": "Open the circle crop tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Report a problem",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-png",
+      "title": "Why a transparent PNG",
+      "body": "A JPEG saves every pixel inside the square, corners included. A transparent PNG leaves the corners empty, so the circle sits directly on whatever you put it on."
+    },
+    {
+      "id": "how-to-export",
+      "title": "How to export a transparent PNG",
+      "body": "Four steps from photo to finished round image.",
+      "steps": [
+        {
+          "title": "Add your image",
+          "body": "Drag a photo onto the page or pick one from your device."
+        },
+        {
+          "title": "Frame the circle",
+          "body": "Drag and zoom until the crop sits exactly where you want it."
+        },
+        {
+          "title": "Choose PNG and a size",
+          "body": "PNG is the preset on this page. Pick a size preset or type exact pixels."
+        },
+        {
+          "title": "Download",
+          "body": "Save the file. The corners are transparent, ready for a profile picture, a slide or a website."
+        }
+      ]
+    },
+    {
+      "id": "format-comparison",
+      "title": "PNG, JPEG or WEBP",
+      "body": "Pick the format by what happens to the corners and the file size.",
+      "table": {
+        "caption": "Export formats compared",
+        "columns": [
+          "Format",
+          "Corners",
+          "Best for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "PNG",
+              "Transparent",
+              "Round images placed on any background; the safe default"
+            ],
+            "status": "unconfirmed"
+          },
+          {
+            "cells": [
+              "JPEG",
+              "Square, opaque",
+              "Photos you will place on a plain background, smaller file"
+            ],
+            "status": "unconfirmed"
+          },
+          {
+            "cells": [
+              "WEBP",
+              "Transparent",
+              "Smaller than PNG at the same quality, where the site you post to accepts it"
+            ],
+            "status": "unconfirmed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "size-presets",
+      "title": "Size presets",
+      "body": "Circular spots online expect particular pixel sizes. A preset sets the export size for you, or type any pixel size yourself.",
+      "items": [
+        {
+          "title": "Social media avatars",
+          "body": "Presets for the common circular profile spots, sized to what each platform displays."
+        },
+        {
+          "title": "Icons and favicons",
+          "body": "Small square canvas, round content: exactly what a favicon preset exports."
+        },
+        {
+          "title": "Exact pixels",
+          "body": "Type a width in pixels when a template or a developer gave you a size."
+        }
+      ]
+    },
+    {
+      "id": "circle-border",
+      "title": "Add a circle border",
+      "body": "A ring around the edge turns a cut-out into a badge or an avatar frame. Choose a border and its thickness when you want one; skip it when you want the circle to blend into the background."
+    },
+    {
+      "id": "closing",
+      "title": "Crop a circle, export the PNG",
+      "body": "The tool above does the crop; this page only presets the format."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does JPEG support transparency?",
+      "answer": "No. JPEG has no transparency channel, so its corners are always filled. That is exactly why a transparent PNG is the default for a round image."
+    },
+    {
+      "question": "How large should I export an avatar?",
+      "answer": "Export at or above the size the platform displays, so the circle stays sharp on high-resolution screens. A preset handles this for the common spots; for anything else, match the display size in pixels."
+    },
+    {
+      "question": "Do you keep a copy of my image?",
+      "answer": "No. The crop runs in your browser and the image never leaves your device. Nothing is stored after you close the tab. See the [privacy policy](/privacy/)."
+    },
+    {
+      "question": "Is the PNG export free?",
+      "answer": "Yes, every export on this page is free, with no account."
+    },
+    {
+      "question": "The exported file looks wrong. Who do I tell?",
+      "answer": "Use the form on the [contact page](/contact/) and describe what you uploaded, what you expected and what you downloaded."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Circle Crop PNG",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Crops images into circles and exports transparent PNGs in the browser."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does JPEG support transparency?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. JPEG has no transparency channel, so its corners are always filled."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you keep a copy of my image?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The crop runs in your browser and nothing is stored after you close the tab."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the PNG export free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, every export on this page is free, with no account."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

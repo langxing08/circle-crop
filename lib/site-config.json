@@ -1,0 +1,788 @@
+{
+  "title": "Circle Crop – Crop Images Into Circles Online for Free",
+  "description": "Crop any photo into a perfect circle in your browser. Free, no sign-up, nothing uploaded. Export a transparent PNG in seconds.",
+  "brandName": "Circle Crop",
+  "domain": "circle-crop.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Circle Crop – Crop Images Into Circles Online for Free",
+    "description": "Crop any image into a circle in your browser and download a transparent PNG. Free, no sign-up, and your photo never leaves your device.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Circle Crop",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "963039fcda0bb3012dd00dcf0d5bf6633b0039741886fd82539d6defc3d97f97",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:f1426576ee0d05e6aeeb294c7f59402775f3ec811e0acd6c0abe2de24eb4643f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/circle-crop-png/",
+    "contentKey": "circle-crop-png",
+    "title": "Circle Crop PNG – Transparent Circle Image Maker",
+    "description": "Export a transparent PNG circle from any photo. Crop in your browser, choose a preset size or a border, and download in seconds. Free, nothing uploaded.",
+    "index": true,
+    "canonical": "/circle-crop-png/",
+    "navLabel": "PNG Export",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/circle-crop-png/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "fea3eeec72bdab6e952553dcef64a3561245c0e106c7e418b03aa31e94f7b0dc",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:6a1b0ab8ed7f305298e812768a6c77897d405ef2982d20d9fc14cfc2eccbb2a4",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Circle Crop",
+    "description": "How Circle Crop handles your images and data: nothing is uploaded, crops run in your own browser, and nothing is stored after you close the tab.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "28a56a0e032e369640218bfcb39394a1d2ef3fdbba290ea49a3458467e40d56d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:2175f7e9b613c69b46a90711b934d05fa120ac1f9b14174f6e01297596733190",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Circle Crop",
+    "description": "Write to Circle Crop about a wrong result, a missing feature or a privacy question. The form on this page reaches the site's owner directly.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "cd02ebc71df772b69fd42ecfb022a689ac4ee51db310506a8e4c690868c6f8d6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:4a2b7b82b676002ef0bc5f5e36ee64ea124726e5efa2da474bd3fe09e393e85d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use – Circle Crop",
+    "description": "The terms that govern your use of Circle Crop, the free browser tool that crops images into circles and exports transparent PNGs.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms of Use – Circle Crop",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a78940f0f9a51395864a4cb6bf8d007a62d8f810acb2dc68090ee17e1e10c151",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:dd6c90277183723ca9d16fd7699b33e732a4e02f59782e02ee45cc34cf837270",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookies Policy – Circle Crop",
+    "description": "How Circle Crop uses cookies and local storage. The circle crop tool runs in your browser, nothing is uploaded, and no tracking cookies are needed to crop an image.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies Policy – Circle Crop",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9416182f41237bffaea9594df8c539fc4e8e07258c4aed9311a6134495d697b7",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:3afd596554d6a09401f1bf783e1354184550d5abf3a8d7147b08fdba3917e7cf",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  }
+],
+  "nav": [
+  {
+    "label": "Circle Crop",
+    "href": "/"
+  },
+  {
+    "label": "PNG Export",
+    "href": "/circle-crop-png/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#10202e",
+  "surface": "#1a3444",
+  "text": "#f4f7f5",
+  "accent": "#64e2a8",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One centred column; the tool card is the page's widest objec",
+  "navigationModel": "Header carries the mark, the tool links grouped left of cent",
+  "heroComposition": "One compact H1 line naming the tool, then the tool card fill",
+  "radiusFamily": "One family: 10px on controls and inputs, 16px on the tool ca",
+  "buttonGeometry": "Flat mint fill with deep ink label, 48px minimum height; pre",
+  "surfaceTreatment": "Surfaces are fills one tone step from the slate ground — no",
+  "backgroundTexture": "None on the page ground; the transparency checkerboard lives",
+  "dataDisplay": "Small tables as surface fills without ruled dividers; compar",
+  "iconLanguage": "One recurring glyph: a circle with a square corner clipped —",
+  "sectionSequence": [
+    "tool",
+    "short-answer",
+    "figure-and-supporting-copy",
+    "closing-action"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "the circular preview settles in with a short fade-and-scale",
+    "the drop zone's dashed circle edge lights mint while a file"
+  ],
+  "typeScale": 1.6,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1080,
+  "colors": {
+    "background": "#10202e",
+    "surface": "#1a3444",
+    "text": "#f4f7f5",
+    "accent": "#64e2a8",
+    "secondary": "#9db8c4",
+    "gradient": {
+      "angle": 180,
+      "from": "#1a373d",
+      "to": "#295a53"
+    },
+    "font": "'Public Sans',system-ui,sans-serif",
+    "headingFont": "'Gabarito','Public Sans',system-ui,sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "H1 alone above the tool; no eyebrow, badge, picture or parag",
+    "tool": "one bounded matte card; input and circular result stage shar",
+    "faq": "single-column questions that open to answers"
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "A circle with corners you can see through.",
+    "lede": "Crop any image into a perfect circle in your browser and download a transparent PNG — free, with no sign-up."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact centred line naming the tool, nothing else above",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "one large bounded matte card, centred: drop zone and circula",
+        "capability": "circle-crop-png",
+        "motion": "the circular preview fades and settles in when the image lan"
+      },
+      {
+        "type": "prose",
+        "variant": "short answer column under the tool at comfortable measure",
+        "source": "how-it-works"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "media",
+                "variant": "the circle-over-checkerboard figure at the column's width, c",
+                "source": "use-cases"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "where people use round images, quiet supporting copy beside",
+                "source": "use-cases"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "one closing action in the tool's own verb, anchoring back to",
+        "source": "closing"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/circle-crop-png/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact line naming the PNG variant, nothing above the t",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "the same matte tool card as the home, preset for transparent",
+          "capability": "circle-crop-png"
+        },
+        {
+          "type": "prose",
+          "variant": "why transparent PNG, one column at comfortable measure",
+          "source": "why-png"
+        },
+        {
+          "type": "steps",
+          "variant": "three plainly numbered steps at text size",
+          "source": "how-to-export"
+        },
+        {
+          "type": "dataGrid",
+          "variant": "small comparison table, surface fills, labelled row cards on",
+          "source": "format-comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "cards",
+          "variant": "preset tiles led by code-drawn circular size swatches",
+          "source": "size-presets"
+        },
+        {
+          "type": "prose",
+          "variant": "the optional ring, short column",
+          "source": "circle-border"
+        },
+        {
+          "type": "actions",
+          "variant": "one closing action in the tool's own verb, anchoring to the",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "variant": "document head at reading measure",
+          "source": "what-we-collect",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "how-processing-works"
+        },
+        {
+          "type": "prose",
+          "source": "cookies"
+        },
+        {
+          "type": "prose",
+          "source": "your-rights"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact line naming Contact"
+        },
+        {
+          "type": "prose",
+          "source": "what-to-write-about"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-cannot-help-with"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-the-service-is",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "your-images"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "no-warranty"
+        },
+        {
+          "type": "prose",
+          "source": "changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-store",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "analytics"
+        },
+        {
+          "type": "prose",
+          "source": "managing-cookies"
+        },
+        {
+          "type": "prose",
+          "source": "questions"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact centred line naming the tool, nothing else above",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "one large bounded matte card, centred: drop zone and circula",
+          "capability": "circle-crop-png",
+          "motion": "the circular preview fades and settles in when the image lan"
+        },
+        {
+          "type": "prose",
+          "variant": "short answer column under the tool at comfortable measure",
+          "source": "how-it-works"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "the circle-over-checkerboard figure at the column's width, c",
+                  "source": "use-cases"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "where people use round images, quiet supporting copy beside",
+                  "source": "use-cases"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "one closing action in the tool's own verb, anchoring back to",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "circle-crop-png",
+    "title": "Circle Crop",
+    "summary": "Decode the visitor's image entirely in their browser, fit it inside a circular mask with zoom and pan, and export a transparent-background PNG — no upload, no server.",
+    "operation": "file-transform",
+    "params": {
+      "targetMimeType": "image/png",
+      "targetExtension": "png",
+      "maxInputBytes": 26214400,
+      "acceptMimeTypes": [
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "image/gif"
+      ]
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Your photo never leaves your device — cropping and exporting happen in your own browser.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Choose image",
+        "required": true,
+        "accept": [
+          "image/png",
+          "image/jpeg",
+          "image/webp",
+          "image/gif"
+        ]
+      },
+      {
+        "id": "zoom",
+        "kind": "number",
+        "label": "Zoom"
+      },
+      {
+        "id": "border",
+        "kind": "select",
+        "label": "Border width",
+        "options": [
+          {
+            "value": "0",
+            "label": "None"
+          },
+          {
+            "value": "4",
+            "label": "Thin"
+          },
+          {
+            "value": "10",
+            "label": "Wide"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "file",
+        "label": "Download PNG",
+        "downloadName": "{name}-circle.png",
+        "mimeType": "image/png"
+      }
+    ],
+    "states": {
+      "idle": "The drop zone waits with a dashed circle and a Choose image button; drag, paste",
+      "working": "A short decode-and-draw moment on the visitor's own device; the preview stage sh",
+      "success": "The circular preview sits on the transparency checkerboard with the filename and",
+      "error": "A line beside the drop zone names what went wrong (unreadable file, too large) and how to fix it; the visitor's settings",
+      "empty": "Nothing stands in for a result before an image is chosen — the drop zone itself is the empty state."
+    },
+    "validation": [
+      {
+        "id": "file-type",
+        "rule": "the file must decode as PNG, JPEG, WebP or GIF",
+        "message": "That file type can't be read. Try a PNG, JPG, WebP or GIF."
+      },
+      {
+        "id": "file-size",
+        "rule": "the file must be 25 MB or smaller",
+        "message": "That image is over 25 MB. Choose a smaller one."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 26214400,
+      "notes": "Everything runs on the visitor's device; no upload, no server processing, no account, no watermark."
+    },
+    "telemetry": [
+      "task-start",
+      "image-loaded",
+      "export-attempt",
+      "export",
+      "example-press"
+    ]
+  }
+],
+  "toolSpecs": [],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "d0ccbcae0e1de13f40f6e61a1d52dd2abe10fc6f2f6b7a1ba8c0a41cdec95e58",
+  "assetPlan": [
+  {
+    "path": "/images/entities/png.svg",
+    "subject": "PNG",
+    "purpose": "",
+    "alt": "PNG",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "PNG",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/jpeg.svg",
+    "subject": "JPEG",
+    "purpose": "",
+    "alt": "JPEG",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "JPEG",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/webp.svg",
+    "subject": "WEBP",
+    "purpose": "",
+    "alt": "WEBP",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "WEBP",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#10202e;--surface:#1a3444;--surface-alt:#15293a;--text:#f4f7f5;--accent:#64e2a8;--on-accent:#0b241c;--quiet:#9db8c4;--line:#2c4b5e;--radius:10px;--radius-lg:16px;}html{background:var(--background);color:var(--text);font-family:'Public Sans',system-ui,sans-serif;}h1,h2,h3{font-family:'Gabarito','Public Sans',sans-serif;font-weight:600;letter-spacing:-0.01em;}a{color:var(--accent);}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius);}.ss-primary:hover{background:#7ceab6;}.ss-primary:active{background:#57cf99;}.ss-primary[aria-disabled='true']{background:var(--surface);color:var(--quiet);}.checkerboard{background-image:conic-gradient(#233c4e 25%,#1a3444 0 50%,#233c4e 0 75%,#1a3444 0);background-size:20px 20px;}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "circle-crop-png"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Tool",
+    "links": [
+      {
+        "label": "Circle Crop",
+        "href": "/"
+      },
+      {
+        "label": "PNG Export",
+        "href": "/circle-crop-png/"
+      }
+    ]
+  },
+  {
+    "title": "Help",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Use",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies Policy",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Circle Crop is an independent free tool. Your images are processed in your own browser and never uploaded."
+}

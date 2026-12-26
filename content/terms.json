@@ -1,0 +1,94 @@
+{
+  "title": "Terms of Use – Circle Crop",
+  "description": "The terms that govern your use of Circle Crop, the free browser tool that crops images into circles and exports transparent PNGs.",
+  "h1": "Circle Crop terms of use",
+  "heroText": "These terms cover the Circle Crop tool and every page on this site. By using the site, you agree to them.",
+  "ctas": [
+    {
+      "label": "Go to the circle crop tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-service-is",
+      "title": "What Circle Crop is",
+      "body": "Circle Crop is a free online tool that crops images into a circle or an oval crop. Everything runs in your browser: your image is processed on your own device and nothing is uploaded to a server. Circle Crop is an independent site run by its owner. It is not affiliated with Discord, LinkedIn, YouTube or any other platform its size presets name.",
+      "items": [
+        {
+          "title": "What the tool does",
+          "body": "It takes an image you choose, crops it to a circle or oval crop, optionally adds a border or background, and returns the finished image for download."
+        },
+        {
+          "title": "Where the work happens",
+          "body": "All processing happens in your browser. Nothing is uploaded, so no copy of your image is stored on this site's servers."
+        },
+        {
+          "title": "What it costs",
+          "body": "Circle Crop is free to use. There is no account, subscription or paid plan."
+        }
+      ]
+    },
+    {
+      "id": "your-images",
+      "title": "Your images and your rights",
+      "body": "You keep every right to the images you crop. Circle Crop claims no license over them, and because nothing is uploaded, we never see or store them.",
+      "items": [
+        {
+          "title": "Your responsibility",
+          "body": "You confirm you have the right to use and edit each image you crop, whether it is a photo, an avatar or a logo. Do not use the tool on images you have no permission to change."
+        },
+        {
+          "title": "Exported files",
+          "body": "Exports are produced from your image on your device. A circle crop with a transparent background is delivered as a PNG; other outputs may be JPEG or webp depending on what you choose before downloading."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use Circle Crop for lawful image editing. Do not use it to prepare material that breaks the law or another platform's rules.",
+      "items": [
+        {
+          "title": "Named platforms",
+          "body": "Size presets on this site, such as the Discord avatar size, refer to publicly published platform requirements. The names are used for identification only; no affiliation or endorsement is claimed."
+        },
+        {
+          "title": "Trademarks",
+          "body": "Discord, LinkedIn, YouTube and any other brand named on this site belong to their owners. A logo or brand mark is never required to use the tool."
+        }
+      ]
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "Circle Crop is provided as is, without warranties of any kind. We do not promise the tool will be uninterrupted or error-free.",
+      "items": [
+        {
+          "title": "Limitation of liability",
+          "body": "Circle Crop is not liable for any loss or damage connected to your use of the site, including problems with exported files. Check every export before you publish it."
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "These terms may change as the tool changes. The current version always lives on this page, and the date at the bottom shows when it was last updated."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Circle Crop terms of use",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Circle Crop"
+    }
+  }
+}
