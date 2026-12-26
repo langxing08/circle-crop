@@ -61,3 +61,18 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-59797043-a1c-circle-crop.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+# The contact form's storage (migrations/001_create_contact_messages.sql).
+# Same binding name on both environments; each points at its own database so
+# QA's preview messages never mix with production's.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "circle-crop-preview-db"
+database_id = "167dbe9a-3199-46d3-bc59-0f0552061bf2"
+migrations_dir = "migrations"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "circle-crop-db"
+database_id = "fae6ed37-35aa-4752-8f32-ccec757fbb87"
+migrations_dir = "migrations"

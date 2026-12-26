@@ -196,12 +196,107 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// ---- The site's own backend ----------------------------------------------
+// The contact form (backend contract: POST /api/_site/contact) and the
+// measurement kit's event sink. A visitor who opens one of these addresses
+// in a browser gets a redirect to the contact page — a page, never raw JSON.
+
+const contactRate = new Map(); // per-isolate: ip -> timestamps inside the window
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX = 5;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function contactRateLimited(ip, now = Date.now()) {
+  const hits = (contactRate.get(ip) ?? []).filter((at) => now - at < RATE_WINDOW_MS);
+  if (hits.length >= RATE_MAX) {
+    contactRate.set(ip, hits);
+    return true;
+  }
+  hits.push(now);
+  contactRate.set(ip, hits);
+  if (contactRate.size > 5000) {
+    for (const [key, stamps] of contactRate) {
+      if (stamps.every((at) => now - at >= RATE_WINDOW_MS)) contactRate.delete(key);
+    }
+  }
+  return false;
+}
+
+async function readJson(request) {
+  try {
+    const body = await request.json();
+    return body && typeof body === "object" ? body : null;
+  } catch {
+    return null;
+  }
+}
+
+function jsonResponse(payload, status) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+async function handleSiteApi(request, env, url) {
+  const path = url.pathname;
+  if (path === "/api/_site/contact") {
+    if (request.method === "GET") return Response.redirect(new URL("/contact/", url.origin).href, 302);
+    if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "GET, POST" } });
+    if (!env.DB) return jsonResponse({ error: "storage_unavailable" }, 503);
+    const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+    if (contactRateLimited(ip)) return jsonResponse({ error: "rate_limited" }, 429);
+    const body = await readJson(request);
+    const email = typeof body?.email === "string" ? body.email.trim() : "";
+    const message = typeof body?.message === "string" ? body.message.trim() : "";
+    const name = typeof body?.name === "string" ? body.name.trim().slice(0, 200) : "";
+    if (!EMAIL_RE.test(email) || email.length > 320 || !message || message.length > 10_000) {
+      return jsonResponse({ error: "invalid_input" }, 400);
+    }
+    try {
+      await env.DB
+        .prepare("INSERT INTO shipsite_contact_messages (name, email, message) VALUES (?, ?, ?)")
+        .bind(name || null, email, message)
+        .run();
+    } catch (error) {
+      console.warn(`contact-store-failed: ${error?.message ?? error}`);
+      return jsonResponse({ error: "storage_unavailable" }, 503);
+    }
+    return jsonResponse({ ok: true }, 200);
+  }
+  if (path === "/api/_site/events") {
+    if (request.method === "GET") return Response.redirect(new URL("/contact/", url.origin).href, 302);
+    if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "GET, POST" } });
+    // Aggregate mode: the kit's {name, path, props, sid} is accepted and
+    // counted; sid is never read or stored, the body is dropped here.
+    await readJson(request);
+    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  }
+  return null; // any other /api path falls through to the asset layer's 404 page
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600", ...(env.SHIPSITE_ENVIRONMENT !== "production" ? { "X-Robots-Tag": "noindex, nofollow" } : {}) } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const requestUrl = new URL(request.url);
+    if (requestUrl.pathname.startsWith("/api/")) {
+      const apiResponse = await handleSiteApi(request, env, requestUrl);
+      if (apiResponse) {
+        const apiHeaders = new Headers(apiResponse.headers);
+        apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+        apiHeaders.set("X-Content-Type-Options", "nosniff");
+        apiHeaders.set("Referrer-Policy", referrerPolicyFor(request.url));
+        if (env.SHIPSITE_ENVIRONMENT !== "production") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
+        return new Response(apiResponse.body, {
+          status: apiResponse.status,
+          statusText: apiResponse.statusText,
+          headers: apiHeaders,
+        });
+      }
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -220,6 +315,9 @@ export default {
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
+    // A preview (any non-production deployment) is never indexed; the header
+    // rides on pages and API answers alike, matching the build's robots meta.
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
