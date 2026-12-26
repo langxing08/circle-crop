@@ -28,7 +28,7 @@ function LegalDoc({ route, content, config, updated }: NativeRouteProps & { upda
   const secondary = content.ctas.find((cta) => !cta.primary);
   return (
     <>
-      <SiteHeader config={config} route={route} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main" className="cc-doc">
         <DocHead h1={content.h1 ?? content.title} lede={content.heroText ?? ""} date={updated} />
         <article className="ss-article ss-lines">

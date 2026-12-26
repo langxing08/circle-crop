@@ -4,7 +4,7 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { ReactNode } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { CircleCropTool } from "./CircleCropTool";
-import { renderInline } from "./render-inline";
+import { renderInline, toPoints } from "./render-inline";
 
 /**
  * /circle-crop-png/ — the transparent-PNG variant of the tool. The same
@@ -55,15 +55,19 @@ export function CircleCropPngPage({ route, content, config }: NativeRouteProps) 
 
   const presentation: Record<string, (section: PngSection) => ReactNode> = {
     "why-png": (section) => (
-      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)} />
+      <Section key={section.id} id={section.id} title={section.title}>
+        <p>{renderInline(section.body)}</p>
+      </Section>
     ),
     "how-to-export": (section) => (
-      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
-        <Points ordered items={section.steps ?? section.items ?? []} />
+      <Section key={section.id} id={section.id} title={section.title}>
+        <p>{renderInline(section.body)}</p>
+        <Points ordered items={toPoints(section.steps ?? section.items)} />
       </Section>
     ),
     "format-comparison": (section) => (
-      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
+      <Section key={section.id} id={section.id} title={section.title}>
+        <p>{renderInline(section.body)}</p>
         {section.table ? (
           <div className="ss-scroll">
             <table className="data-table">
@@ -116,13 +120,15 @@ export function CircleCropPngPage({ route, content, config }: NativeRouteProps) 
       </Section>
     ),
     "circle-border": (section) => (
-      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)} />
+      <Section key={section.id} id={section.id} title={section.title}>
+        <p>{renderInline(section.body)}</p>
+      </Section>
     ),
   };
 
   return (
     <>
-      <SiteHeader config={config} route={route} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <HeroTool id="tool" title={content.h1 ?? content.title} lead={renderInline(content.heroText)}>
           <CircleCropTool

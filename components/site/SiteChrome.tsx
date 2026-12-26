@@ -1,5 +1,8 @@
+"use client";
+
 import { Brand, Footer, Header } from "@/components/Layout";
-import type { Route, SiteConfig } from "@/lib/site-config";
+import type { SiteConfig } from "@/lib/site-config";
+import { usePathname } from "next/navigation";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 /**
@@ -8,10 +11,26 @@ import { uiStringsFor } from "@/lib/ui-strings";
  * <SiteFooter /> as the last thing inside <main>'s sibling position. The
  * platform paints none of this: the look lives in the site's stylesheets,
  * the words in lib/ui-strings.ts, the links in lib/site-config.json.
+ *
+ * The header is a client component so aria-current follows the real path
+ * (usePathname); a page may still pass currentPath explicitly.
  */
 
-export function SiteHeader({ config, route }: { config: SiteConfig; route?: Route }) {
+/** "/circle-crop-png/" and "/circle-crop-png" name the same page. */
+function normPath(path: string): string {
+  return path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+}
+
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+}) {
   const t = uiStringsFor(config.language);
+  const pathname = usePathname();
+  const path = normPath(currentPath ?? pathname ?? "/");
   return (
     <>
       <a className="ss-skip" href="#main">{t.skipToContent}</a>
@@ -22,7 +41,7 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route?: Rout
           <a
             key={link.href}
             href={link.href}
-            aria-current={route && route.path === link.href ? "page" : undefined}
+            aria-current={normPath(link.href) === path ? "page" : undefined}
           >
             {link.label}
           </a>

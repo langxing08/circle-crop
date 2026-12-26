@@ -4,7 +4,7 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { ReactNode } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { CircleCropTool } from "./CircleCropTool";
-import { renderInline } from "./render-inline";
+import { renderInline, toPoints } from "./render-inline";
 
 /**
  * The home page. The tool is the first screen under one compact line; the
@@ -25,15 +25,17 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
   const body = sections.filter((section) => section !== closing);
 
   const sampleFigure = (
-    <figure className="crop-figure checkerboard" data-shipsite-sample>
-      <img
-        src="/images/sample-circle.png"
-        alt={t.figureAlt}
-        width={1024}
-        height={1024}
-        loading="lazy"
-        decoding="async"
-      />
+    <figure className="crop-figure" data-shipsite-sample>
+      <div className="crop-figure-media checkerboard">
+        <img
+          src="/images/sample-circle.png"
+          alt={t.figureAlt}
+          width={1024}
+          height={1024}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <figcaption className="crop-figure-caption">{t.figureCaption}</figcaption>
       <p className="crop-figure-credit">{t.sampleCredit}</p>
     </figure>
@@ -41,8 +43,9 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
 
   const presentation: Record<string, (section: HomeSection) => ReactNode> = {
     "how-it-works": (section) => (
-      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
-        <Points ordered items={section.steps ?? section.items ?? []} />
+      <Section key={section.id} id={section.id} title={section.title}>
+        <p>{renderInline(section.body)}</p>
+        <Points ordered items={toPoints(section.steps ?? section.items)} />
       </Section>
     ),
     "use-cases": (section) => (
@@ -50,17 +53,17 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         key={section.id}
         id={section.id}
         title={section.title}
-        lead={renderInline(section.body)}
         aside={sampleFigure}
       >
-        <Points items={section.items ?? section.steps ?? []} />
+        <p>{renderInline(section.body)}</p>
+        <Points items={toPoints(section.items ?? section.steps)} />
       </Section>
     ),
   };
 
   return (
     <>
-      <SiteHeader config={config} route={route} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <HeroTool id="tool" title={content.h1 ?? content.title} lead={renderInline(content.heroText)}>
           <CircleCropTool

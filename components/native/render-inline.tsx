@@ -23,3 +23,20 @@ export function renderInline(text: string): ReactNode[] {
   if (last < text.length) nodes.push(text.slice(last));
   return nodes;
 }
+
+/**
+ * The approved content's list items are {title, body}; the layout kit's
+ * Points take {title, text}. Map at the page so no approved body is lost,
+ * rendering inline links through renderInline on the way.
+ */
+export function toPoints(
+  items?: readonly { title?: string; body?: string }[],
+): { title?: ReactNode; text?: ReactNode; key?: string }[] {
+  return (items ?? [])
+    .filter((item) => item?.title)
+    .map((item) => ({
+      title: item.title,
+      text: item.body ? renderInline(item.body) : undefined,
+      key: item.title,
+    }));
+}

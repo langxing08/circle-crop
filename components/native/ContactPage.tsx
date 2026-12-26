@@ -3,7 +3,7 @@ import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { ContactForm } from "./ContactForm";
-import { renderInline } from "./render-inline";
+import { renderInline, toPoints } from "./render-inline";
 
 /**
  * /contact/ — the way to reach the owner is the page's centre of gravity:
@@ -19,7 +19,7 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader config={config} route={route} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main" className="cc-doc">
         <header className="page-head">
           <h1>{content.h1 ?? content.title}</h1>
@@ -32,7 +32,7 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
         {sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             {section.body ? <p>{renderInline(section.body)}</p> : null}
-            {section.items?.length ? <Points items={section.items} /> : null}
+            {section.items?.length ? <Points items={toPoints(section.items)} /> : null}
           </Section>
         ))}
         {primary ? (

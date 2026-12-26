@@ -366,15 +366,20 @@ main li a:not(.ss-primary) {
 .ss-hero-tool .ss-tool .ss-drop { min-block-size: clamp(12rem, 30svh, 19rem); }
 .crop-sample { margin-block-end: 16px; }
 
-/* The sample figure on the page: the tool's real output over transparency. */
+/* The sample figure on the page: the tool's real output in a checkerboard
+   frame of its own. The frame paints only around the image, so the
+   transparent PNG is what the checkerboard reads through; the caption and
+   credit sit below the frame, on the column's text edge. */
 .crop-figure {
   margin: 0;
+}
+.crop-figure-media {
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
-  border: 1px solid var(--line);
   background-color: var(--surface-alt);
 }
-.crop-figure img {
+.crop-figure-media img {
   display: block;
   width: 100%;
   height: auto;
@@ -388,6 +393,21 @@ main li a:not(.ss-primary) {
   color: var(--text-muted);
   font-size: 0.82rem;
   margin: 0.25rem 0 0;
+}
+
+/* One content edge: sections that follow the tool keep the page's left
+   edge (frame.css centres a post-hero reading column; here every section
+   shares the hero's edge, and the prose inside stays measure-limited). */
+main > .ss-hero ~ .ss-section:not([data-reading]) > .ss-container {
+  inline-size: auto;
+  margin-inline: 0;
+}
+/* Reading sections after the tool (the FAQ, one-paragraph sections) take
+   the content column: same left edge as everything else, prose measure. */
+main > .ss-hero ~ .ss-section[data-reading] > .ss-container {
+  grid-column: content;
+  inline-size: auto;
+  margin-inline: 0;
 }
 
 /* ---------- Contact form ---------- */
@@ -520,6 +540,13 @@ main.cc-doc > .cc-form-row > * {
   grid-column: 1;
 }
 
+/* Document pages: a section's own lines grid re-measures with the doc's
+   68ch and folds the page gutter back in front of its container (36px at
+   1440); a plain block keeps title, body and index on one edge. */
+main.cc-doc .ss-section.ss-lines {
+  display: block;
+}
+
 /* Keep step lists and FAQ answers on the reading measure wherever they sit. */
 .ss-points,
 .ss-faq {
@@ -534,6 +561,13 @@ main.cc-doc > .cc-form-row > * {
 }
 .ss-faq-item {
   border-block-end: 0;
+}
+
+/* Trio columns: the title stacks over its description, so a description
+   reads at the column's width (the kit's trio comment counts on ~35
+   characters a line; the side-by-side flex leaves it half of that). */
+.ss-points[data-trio="columns"] > li > .ss-point {
+  flex-direction: column;
 }
 
 /* Definition-style term lists on the legal pages. */
