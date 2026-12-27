@@ -222,6 +222,29 @@ function contactRateLimited(ip, now = Date.now()) {
   return false;
 }
 
+// The beacon's own limiter: a browser posts at most a handful of batches per
+// session, so a far higher ceiling than the contact form's is enough to stop
+// an abuse flood while real visitors never see 429.
+const eventRate = new Map(); // per-isolate: ip -> timestamps inside the window
+const EVENT_RATE_WINDOW_MS = 10 * 60 * 1000;
+const EVENT_RATE_MAX = 240;
+
+function eventRateLimited(ip, now = Date.now()) {
+  const hits = (eventRate.get(ip) ?? []).filter((at) => now - at < EVENT_RATE_WINDOW_MS);
+  if (hits.length >= EVENT_RATE_MAX) {
+    eventRate.set(ip, hits);
+    return true;
+  }
+  hits.push(now);
+  eventRate.set(ip, hits);
+  if (eventRate.size > 5000) {
+    for (const [key, stamps] of eventRate) {
+      if (stamps.every((at) => now - at >= EVENT_RATE_WINDOW_MS)) eventRate.delete(key);
+    }
+  }
+  return false;
+}
+
 async function readJson(request) {
   try {
     const body = await request.json();
@@ -267,9 +290,50 @@ async function handleSiteApi(request, env, url) {
   if (path === "/api/_site/events") {
     if (request.method === "GET") return Response.redirect(new URL("/contact/", url.origin).href, 302);
     if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "GET, POST" } });
-    // Aggregate mode: the kit's {name, path, props, sid} is accepted and
-    // counted; sid is never read or stored, the body is dropped here.
-    await readJson(request);
+    // Aggregate measurement mode: every event is an anonymous count. sid,
+    // attempt_id and checkout references are never read or stored; retry,
+    // probe and funnel tags stay in props. The Worker's own server-side
+    // events (purchase, refund, checkout_*, ...) are written elsewhere with
+    // an evs_ id — a browser may never post them here.
+    if (!env.DB) return jsonResponse({ error: "storage_unavailable" }, 503);
+    if (eventRateLimited(request.headers.get("CF-Connecting-IP") ?? "unknown")) {
+      return jsonResponse({ error: "rate_limited" }, 429);
+    }
+    const body = await readJson(request);
+    const events = Array.isArray(body?.events) ? body.events : [body];
+    if (events.length > 20) return jsonResponse({ error: "too_many_events" }, 400);
+    const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+    const SERVER_ONLY = new Set([
+      "purchase", "refund", "paid_task", "checkout_started", "checkout_completed",
+      "checkout_expired", "payment_failed", "checkout_error",
+    ]);
+    const rows = [];
+    for (const one of events) {
+      const name = typeof one?.name === "string" ? one.name.trim() : "";
+      if (!EVENT_NAME.test(name)) return jsonResponse({ error: "invalid_event" }, 400);
+      if (SERVER_ONLY.has(name)) return jsonResponse({ error: "reserved_event" }, 400);
+      const props = {};
+      const source = one?.props && typeof one.props === "object" ? one.props : {};
+      for (const [field, value] of Object.entries(source)) {
+        if (field === "attempt_id" || field === "ref") continue;
+        if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+          props[field] = value;
+        }
+      }
+      const bytes = crypto.getRandomValues(new Uint8Array(8));
+      const id = `evt_${Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")}`;
+      rows.push(
+        env.DB
+          .prepare("INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
+          .bind(id, name, typeof one?.path === "string" ? one.path.slice(0, 300) : null, JSON.stringify(props), new Date().toISOString()),
+      );
+    }
+    try {
+      await env.DB.batch(rows);
+    } catch (error) {
+      console.warn(`event-store-failed: ${error?.message ?? error}`);
+      return jsonResponse({ error: "storage_unavailable" }, 503);
+    }
     return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   }
   return null; // any other /api path falls through to the asset layer's 404 page

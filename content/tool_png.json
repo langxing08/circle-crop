@@ -5,14 +5,9 @@
   "heroText": "This is [Circle Crop](/) set up for one job: a transparent circular PNG you can post or ship right away. Upload any photo, frame the part you want, and download with the corners fully transparent. The editor runs in your browser, so the file stays on your device, and it is free with no sign-up. The PNG you get drops onto any background without a white box around it.",
   "ctas": [
     {
-      "label": "Download a transparent PNG",
-      "href": "/circle-crop-png/",
+      "label": "Choose image",
+      "href": "#tool",
       "primary": true
-    },
-    {
-      "label": "Back to the main editor",
-      "href": "/",
-      "primary": false
     }
   ],
   "sections": [
@@ -59,33 +54,28 @@
       ]
     },
     {
-      "id": "three-steps",
-      "title": "Three steps: open the tool, drag the circle, export",
-      "body": "The whole job is three moves, and you can crop circle PNG online right here — no app to install and no upload, because the editor runs entirely in your browser.",
+      "id": "worked-example",
+      "title": "A worked example: 4000×3000 JPG in, 800×800 PNG out",
+      "body": "The tool's own editable example runs this exact job — try it on the sample, then repeat it with your file.",
       "steps": [
         {
-          "title": "Open the tool",
-          "body": "Upload any jpg, png, webp or gif. Portrait, landscape or square — any aspect ratio loads, and nothing leaves your device."
+          "title": "Open a 4000×3000 JPG",
+          "body": "Yours, or the built-in sample the tool loads with one click."
         },
         {
-          "title": "Drag the circle",
-          "body": "Drag the circle center over your subject and resize it with the Zoom slider, from 10% to 400% of the shorter side. Offset X and Y accept exact numbers if you would rather type than drag."
+          "title": "Frame the subject",
+          "body": "Drag the circle center onto it and size the circle with the Zoom slider until the framing is right."
         },
         {
-          "title": "Export the PNG",
-          "body": "Pick a preset from 128 to 1024 pixels or type a custom size from 16 to 4096, then download a transparent PNG straight from the browser."
+          "title": "Type 800 and download",
+          "body": "An 800×800 PNG lands in your folder: square, the photo cut to the circle, the four corners fully transparent."
         }
       ]
     },
     {
-      "id": "worked-example",
-      "title": "A worked example: 4000×3000 JPG in, 800×800 PNG out",
-      "body": "This runs exactly like the tool's own editable example: open a 4000×3000 JPG photo — yours, or the built-in sample the tool loads with one click — drag the circle center onto the subject, and size the circle with the Zoom slider until the framing is right. Type 800 into the custom export field and download: the file that lands in your folder is an 800×800 PNG, square, with the photo cut to the circle. The four corners are transparent. Check them by opening the file on a dark background — where a JPG would show four white triangles, this PNG shows your dark background straight through, because the corners hold no pixels at all."
-    },
-    {
       "id": "jpg-vs-png",
       "title": "Why a JPG cannot store transparent corners",
-      "body": "The JPG format has no alpha channel, so it has nowhere to record an empty pixel. When an image with transparency is saved as JPG, the corners are filled with a solid color — usually white — and that fill is baked in for good. A circle crop PNG transparent at the corners is therefore not a stricter setting; it is simply what the PNG format stores and the JPG format cannot. Save the same crop as a JPG and the transparency is gone the moment the file is written, with no way to get it back out of that file."
+      "body": "The JPG format has no alpha channel, so it has nowhere to record an empty pixel. When an image with transparency is saved as JPG, the corners are filled with a solid color — usually white — and that fill is baked in for good. A circle crop PNG with transparent corners is not a stricter setting; it is simply what the PNG format stores and the JPG format cannot."
     },
     {
       "id": "when-jpg-when-png",
@@ -126,25 +116,6 @@
       ]
     },
     {
-      "id": "why-png",
-      "title": "Why PNG",
-      "body": "The transparent corners are the whole point of this format.",
-      "items": [
-        {
-          "title": "Transparency",
-          "body": "A PNG keeps the area outside the circle empty, so the image sits directly on whatever is behind it."
-        },
-        {
-          "title": "What a JPEG would do",
-          "body": "A JPEG has no transparency: the corners would be filled with solid color, usually white."
-        },
-        {
-          "title": "Smooth edges",
-          "body": "Export at the size you will actually display, and the edge stays smooth instead of fuzzy from upscaling."
-        }
-      ]
-    },
-    {
       "id": "circle-border",
       "title": "Circle border",
       "body": "A border is optional, and it is drawn on the circle, not around a square.",
@@ -160,25 +131,6 @@
         {
           "title": "Same export",
           "body": "The bordered result downloads as the same transparent PNG."
-        }
-      ]
-    },
-    {
-      "id": "sizes",
-      "title": "Size presets and custom sizes",
-      "body": "One size never fits every use.",
-      "items": [
-        {
-          "title": "Presets",
-          "body": "Built-in presets cover the common avatar, icon and post sizes — 128, 256, 512 and 1024 pixels — so most jobs need no typing."
-        },
-        {
-          "title": "Custom",
-          "body": "Type any pixel size from 16 to 4096 and the tool exports exactly that."
-        },
-        {
-          "title": "Small sizes",
-          "body": "For icons and favicons, export small; large exports stay available for prints and posters."
         }
       ]
     },

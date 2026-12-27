@@ -876,17 +876,22 @@ a.ss-primary {
   margin-inline: 0 !important;
 }
 /* Sample frames: the picture gets its own painted box so the label never sits
-   on the checkerboard, and the round corners clip the box, not the PNG itself. */
+   on the checkerboard, and the round corners clip the box, not the PNG itself.
+   Both frames share one square box (the tool's output frame), so a 4:3
+   original letterboxes centred inside it and the Original / Circle PNG pair
+   and their labels line up. */
 .crop-sample-media {
-  display: block;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
   inline-size: 100%;
-  line-height: 0;
   border-radius: var(--radius);
   overflow: hidden;
 }
 .crop-sample-media img {
   inline-size: 100%;
-  block-size: auto;
+  block-size: 100%;
+  object-fit: contain;
   border-radius: 0;
 }
 
