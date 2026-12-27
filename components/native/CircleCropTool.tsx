@@ -2,444 +2,645 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Dropzone, Field, Fields, PrimaryAction } from "@/components/Layout";
-import { SiteEvents } from "@/components/SiteEvents";
 import { track } from "@/lib/shipsite-events";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 /**
- * The circle crop tool: the site's product. Everything runs in the visitor's
- * browser — the image is decoded here, framed in a circle here and exported
- * here; nothing is uploaded. The DOM contract: the root section carries
- * data-capability + data-operation + data-state (idle → working → success,
- * error names the cause), the controls carry their labels, and SiteEvents
- * reads the state changes for the funnel (task_start / task_complete /
- * task_error) while export-attempt / export / image-loaded / example-press
- * are tracked in their actions.
+ * The circle crop bench. The visitor gives an image; a circle sits on it,
+ * sized with the slider, moved by dragging (or the arrow keys) so any
+ * aspect-ratio photo can be framed exactly; the export renders the
+ * circle's inside at the chosen size, corners transparent, into a PNG.
+ * Everything runs on this page: no upload, no model — the only wait is
+ * reading the file itself.
+ *
+ * The DOM contract the plan fixes (tool-specs.json): the root carries
+ * data-capability="circle-crop-tool" and data-operation="tool-spec"; each
+ * spec input carries data-tool-input; the one element that carries the
+ * result text carries data-tool-output.
  */
 
-const MAX_BYTES = 25 * 1024 * 1024;
-const ACCEPTED = ["image/png", "image/jpeg", "image/webp", "image/gif"];
-const BORDER_PX = { none: 0, thin: 4, wide: 10 } as const;
-type BorderKey = keyof typeof BORDER_PX;
-type ToolState = "idle" | "working" | "success" | "error";
-type Format = "png" | "jpeg" | "webp";
-const SIZE_PRESETS = [256, 512, 1024, 2048];
+const MAX_BYTES = 16 * 1024 * 1024;
+const SIZE_PRESETS = ["256", "512", "1024", "2048"];
+const MIN_CUSTOM = 16;
+const MAX_CUSTOM = 4096;
+const ACCEPT = "image/png,image/jpeg,image/webp,image/gif";
+const SAMPLE_EVENT = "cc:load-sample";
 
-const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
+type Source = ImageBitmap | HTMLImageElement;
+type ToolState = "idle" | "working" | "ready" | "result" | "error";
+type Circle = { cx: number; cy: number; d: number };
+type Dims = { w: number; h: number };
+type ErrorKind = "no-file" | "bad-type" | "too-large" | "decode-failed" | "custom-range" | "export-failed" | "sample-failed";
+
+function sourceSize(source: Source): Dims {
+  if ("naturalWidth" in source) {
+    return { w: source.naturalWidth, h: source.naturalHeight };
+  }
+  return { w: source.width, h: source.height };
+}
+
+/** Keep the circle inside the picture and no wider than its smaller side. */
+function clampCircle(circle: Circle, dims: Dims): Circle {
+  const d = Math.max(1, Math.min(circle.d, Math.min(dims.w, dims.h)));
+  const cx = Math.min(Math.max(circle.cx, d / 2), dims.w - d / 2);
+  const cy = Math.min(Math.max(circle.cy, d / 2), dims.h - d / 2);
+  return { cx: Math.max(cx, d / 2), cy: Math.max(cy, d / 2), d };
+}
+
+/** "#ab12" stays invalid; "#b01", "b01250" and "#b01250" come back as "#B01250"-shaped hex. */
+function parseHex(input: string): string | null {
+  const raw = input.trim().replace(/^#/, "");
+  if (/^[0-9a-f]{6}$/i.test(raw)) return `#${raw.toLowerCase()}`;
+  if (/^[0-9a-f]{3}$/i.test(raw)) return `#${raw[0]}${raw[0]}${raw[1]}${raw[1]}${raw[2]}${raw[2]}`;
+  return null;
+}
 
 export function CircleCropTool({
   strings: t,
   sampleSrc,
-  sampleName = "sample.jpg",
+  sampleName,
 }: {
   strings: UiStrings;
-  /** The site's own sample image: pressing it runs the real flow on a real file. */
   sampleSrc?: string;
   sampleName?: string;
 }) {
   const [state, setState] = useState<ToolState>("idle");
-  const [error, setError] = useState("");
-  const [exportError, setExportError] = useState("");
-  const [fileName, setFileName] = useState("");
-  const [bitmap, setBitmap] = useState<ImageBitmap | null>(null);
-  const [zoom, setZoom] = useState(100);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const [border, setBorder] = useState<BorderKey>("none");
-  const [format, setFormat] = useState<Format>("png");
-  const [preset, setPreset] = useState(1024);
-  const [customSize, setCustomSize] = useState("");
-  const [dropping, setDropping] = useState(false);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const inputRef = useRef<HTMLInputElement | null>(null);
-  const dragRef = useRef<{ pointer: number; x: number; y: number; ox: number; oy: number } | null>(null);
+  const [errorKind, setErrorKind] = useState<ErrorKind | null>(null);
+  const [fileName, setFileName] = useState<string | null>(null);
+  const [dims, setDims] = useState<Dims | null>(null);
+  const [circle, setCircle] = useState<Circle | null>(null);
+  const [size, setSize] = useState("512");
+  const [customSize, setCustomSize] = useState("1024");
+  const [borderColor, setBorderColor] = useState("");
+  const [borderWidth, setBorderWidth] = useState("0");
+  const [over, setOver] = useState(false);
 
-  const size = customSize.trim()
-    ? clamp(Number.parseInt(customSize, 10) || 1024, 16, 4096)
-    : preset;
-  const ready = state === "success" && bitmap !== null;
+  const fileRef = useRef<HTMLInputElement>(null);
+  const customRef = useRef<HTMLInputElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const bitmapRef = useRef<Source | null>(null);
+  const previewRef = useRef<HTMLCanvasElement | null>(null);
+  const dragRef = useRef<{ x0: number; y0: number; cx0: number; cy0: number } | null>(null);
+  const loadingRef = useRef(false);
 
-  /** Draw the framed preview: cover-fit, zoomed and panned, clipped to the circle. */
+  const customNumber = Number.parseInt(customSize, 10);
+  const customValid =
+    size !== "custom" ||
+    (Number.isFinite(customNumber) && customNumber >= MIN_CUSTOM && customNumber <= MAX_CUSTOM);
+  const effSize = size === "custom" ? (customValid ? customNumber : 0) : Number.parseInt(size, 10);
+  const borderHex = borderColor.trim() ? parseHex(borderColor) : null;
+  const borderValid = !borderColor.trim() || borderHex !== null;
+  const borderPx = Math.max(
+    0,
+    Math.min(Math.floor(effSize / 2) || 0, Math.round(Number(borderWidth)) || 0),
+  );
+  const ready = dims !== null && customValid && effSize >= MIN_CUSTOM;
+  const zoomPct = dims && circle ? Math.round((circle.d / Math.min(dims.w, dims.h)) * 100) : 100;
+
+  const statusText =
+    state === "error"
+      ? errorKind === "no-file"
+        ? t.addImage
+        : errorKind === "bad-type" || errorKind === "decode-failed"
+          ? t.errorBadType
+          : errorKind === "too-large"
+            ? t.errorTooLarge
+            : errorKind === "custom-range"
+              ? t.customRange
+              : errorKind === "export-failed"
+                ? t.exportFailed
+                : t.sampleFailed
+      : state === "working"
+        ? t.decoding
+        : ready && dims
+          ? borderPx > 0 && borderHex
+            ? `${effSize} × ${effSize} · ${formatMessage(t.statusBorder, { width: borderPx })} · ${t.statusTail}`
+            : `${effSize} × ${effSize} · ${t.statusTail}`
+          : "";
+
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !bitmap) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const css = canvas.clientWidth || 480;
-    const S = Math.max(64, Math.round(css * dpr));
-    if (canvas.width !== S) {
+    const preview = previewRef.current;
+    const source = bitmapRef.current;
+    if (!canvas || !preview || !source || !dims || !circle) return;
+    const cssWidth = canvas.getBoundingClientRect().width || canvas.clientWidth || 480;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const S = Math.max(360, Math.min(1024, Math.round(cssWidth * dpr)));
+    if (canvas.width !== S || canvas.height !== S) {
       canvas.width = S;
       canvas.height = S;
     }
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const k = Math.min(S / dims.w, S / dims.h);
+    const dw = dims.w * k;
+    const dh = dims.h * k;
+    const dx = (S - dw) / 2;
+    const dy = (S - dh) / 2;
     ctx.clearRect(0, 0, S, S);
-    const z = zoom / 100;
-    const scale = Math.max(S / bitmap.width, S / bitmap.height) * z;
-    const dw = bitmap.width * scale;
-    const dh = bitmap.height * scale;
-    const dx = (S - dw) / 2 + (offset.x * S) / 2;
-    const dy = (S - dh) / 2 + (offset.y * S) / 2;
-    const r = S / 2;
-    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(preview, 0, 0, preview.width, preview.height, dx, dy, dw, dh);
+    const cx = dx + circle.cx * k;
+    const cy = dy + circle.cy * k;
+    const r = (circle.d / 2) * k;
+    ctx.globalCompositeOperation = "destination-in";
     ctx.beginPath();
-    ctx.arc(r, r, r, 0, Math.PI * 2);
-    ctx.clip();
-    ctx.drawImage(bitmap, dx, dy, dw, dh);
-    ctx.restore();
-    const borderPx = (BORDER_PX[border] / 1024) * S;
-    if (borderPx > 0) {
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalCompositeOperation = "source-over";
+    const b = borderPx * (S / effSize);
+    if (b >= 0.5 && borderHex) {
       ctx.beginPath();
-      ctx.arc(r, r, r - borderPx / 2, 0, Math.PI * 2);
-      ctx.lineWidth = borderPx;
-      ctx.strokeStyle = "#ffffff";
+      ctx.arc(cx, cy, Math.max(1, r - b / 2), 0, Math.PI * 2);
+      ctx.lineWidth = b;
+      ctx.strokeStyle = borderHex;
       ctx.stroke();
     }
-  }, [bitmap, zoom, offset, border]);
+  }, [dims, circle, borderPx, borderHex, effSize]);
 
   useEffect(() => {
     draw();
   }, [draw, state]);
 
   useEffect(() => {
-    const onResize = () => draw();
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    const stage = stageRef.current;
+    if (!stage || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => draw());
+    observer.observe(stage);
+    return () => observer.disconnect();
   }, [draw]);
 
-  const load = useCallback(
-    async (blob: Blob, name: string) => {
-      setError("");
-      setExportError("");
-      if (!ACCEPTED.includes(blob.type)) {
+  /** Decode the visitor's file (EXIF orientation honoured), keep a
+   * downscaled copy for smooth preview drags, and keep the full one for
+   * the export. The visitor's size and border settings survive (P26). */
+  const loadSource = useCallback(
+    async (file: File) => {
+      if (loadingRef.current) return;
+      const okType = ["image/png", "image/jpeg", "image/webp", "image/gif"].includes(file.type);
+      if (!okType) {
+        setErrorKind("bad-type");
         setState("error");
-        setError(t.errorBadType);
         return;
       }
-      if (blob.size > MAX_BYTES) {
+      if (file.size > MAX_BYTES) {
+        setErrorKind("too-large");
         setState("error");
-        setError(t.errorTooLarge);
         return;
       }
+      loadingRef.current = true;
+      setErrorKind(null);
       setState("working");
       try {
-        const next = await createImageBitmap(blob);
-        setBitmap((previous) => {
-          previous?.close();
-          return next;
-        });
-        setFileName(name);
-        setOffset({ x: 0, y: 0 });
-        setState("success");
-        track("image-loaded", { operation: "file-transform" });
+        let source: Source;
+        if (typeof createImageBitmap === "function") {
+          source = await createImageBitmap(file, { imageOrientation: "from-image" });
+        } else {
+          const url = URL.createObjectURL(file);
+          try {
+            const image = new Image();
+            image.src = url;
+            await image.decode();
+            source = image;
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        }
+        const next = sourceSize(source);
+        if (!next.w || !next.h) throw new Error("empty image");
+        const previous = bitmapRef.current;
+        if (previous && typeof ImageBitmap !== "undefined" && previous instanceof ImageBitmap) {
+          previous.close();
+        }
+        bitmapRef.current = source;
+        const scale = Math.min(1, 1400 / Math.max(next.w, next.h));
+        const preview = document.createElement("canvas");
+        preview.width = Math.max(1, Math.round(next.w * scale));
+        preview.height = Math.max(1, Math.round(next.h * scale));
+        const pctx = preview.getContext("2d");
+        if (pctx) {
+          pctx.imageSmoothingEnabled = true;
+          pctx.imageSmoothingQuality = "high";
+          pctx.drawImage(source, 0, 0, preview.width, preview.height);
+        }
+        previewRef.current = preview;
+        setFileName(file.name);
+        setDims(next);
+        setCircle({ cx: next.w / 2, cy: next.h / 2, d: Math.min(next.w, next.h) });
+        setState("ready");
+        track("image-loaded", { bytes: file.size, width: next.w, height: next.h });
       } catch {
+        setErrorKind("decode-failed");
         setState("error");
-        setError(t.errorBadType);
+      } finally {
+        loadingRef.current = false;
       }
     },
-    [t],
+    [],
   );
 
-  // A pasted image enters the same flow as a chosen one.
-  useEffect(() => {
-    const onPaste = (event: ClipboardEvent) => {
-      const item = Array.from(event.clipboardData?.items ?? []).find((entry) => ACCEPTED.includes(entry.type));
-      const file = item?.getAsFile();
-      if (file) void load(file, file.name || "pasted-image.png");
-    };
-    document.addEventListener("paste", onPaste);
-    return () => document.removeEventListener("paste", onPaste);
-  }, [load]);
-
   const loadSample = useCallback(async () => {
-    if (!sampleSrc) return;
-    track("example-press", { operation: "file-transform" });
+    if (!sampleSrc || loadingRef.current) return;
     try {
       const response = await fetch(sampleSrc);
       if (!response.ok) throw new Error(String(response.status));
       const blob = await response.blob();
-      await load(blob, sampleName);
+      const file = new File([blob], sampleName ?? "circle-crop-sample.jpg", {
+        type: blob.type || "image/jpeg",
+      });
+      await loadSource(file);
+      track("sample-press");
     } catch {
+      setErrorKind("sample-failed");
       setState("error");
-      setError(t.sampleFailed);
     }
-  }, [load, sampleName, sampleSrc, t]);
+  }, [sampleSrc, sampleName, loadSource]);
+
+  useEffect(() => {
+    const handler = () => void loadSample();
+    window.addEventListener(SAMPLE_EVENT, handler);
+    return () => window.removeEventListener(SAMPLE_EVENT, handler);
+  }, [loadSample]);
+
+  useEffect(() => {
+    const handler = (event: ClipboardEvent) => {
+      const file = event.clipboardData?.files?.[0];
+      if (file) void loadSource(file);
+    };
+    window.addEventListener("paste", handler);
+    return () => window.removeEventListener("paste", handler);
+  }, [loadSource]);
 
   const startOver = useCallback(() => {
-    setBitmap((previous) => {
-      previous?.close();
-      return null;
-    });
-    setFileName("");
-    setOffset({ x: 0, y: 0 });
-    setZoom(100);
+    const previous = bitmapRef.current;
+    if (previous && typeof ImageBitmap !== "undefined" && previous instanceof ImageBitmap) {
+      previous.close();
+    }
+    bitmapRef.current = null;
+    previewRef.current = null;
+    dragRef.current = null;
+    setFileName(null);
+    setDims(null);
+    setCircle(null);
+    setErrorKind(null);
+    setPendingPress(false);
     setState("idle");
-    setError("");
-    setExportError("");
-    if (inputRef.current) inputRef.current.value = "";
+    if (fileRef.current) fileRef.current.value = "";
   }, []);
 
-  const exportImage = useCallback(async () => {
-    if (!bitmap) {
-      inputRef.current?.focus();
+  /** A press that lands while a file is still decoding is held and runs the
+   * moment the decode lands, with the settings the visitor has now. */
+  const [pendingPress, setPendingPress] = useState(false);
+
+  useEffect(() => {
+    if (!pendingPress) return;
+    if (!ready || !dims || !circle) return;
+    setPendingPress(false);
+    void exportPng();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingPress, ready, dims, circle, effSize, borderPx, borderHex, fileName]);
+
+  const press = useCallback(() => {
+    if (loadingRef.current) {
+      setPendingPress(true);
       return;
     }
-    setExportError("");
-    track("export-attempt", { operation: "file-transform" });
+    if (ready) {
+      void exportPng();
+      return;
+    }
+    if (!dims) {
+      setErrorKind("no-file");
+      setState("error");
+      fileRef.current?.focus();
+      return;
+    }
+    setErrorKind("custom-range");
+    setState("error");
+    customRef.current?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, dims]);
+
+  async function exportPng() {
+    const source = bitmapRef.current;
+    if (!source || !dims || !circle || !ready) return;
     try {
+      const out = effSize;
       const canvas = document.createElement("canvas");
-      canvas.width = size;
-      canvas.height = size;
+      canvas.width = out;
+      canvas.height = out;
       const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("no-context");
-      const z = zoom / 100;
-      const scale = Math.max(size / bitmap.width, size / bitmap.height) * z;
-      const dw = bitmap.width * scale;
-      const dh = bitmap.height * scale;
-      const dx = (size - dw) / 2 + (offset.x * size) / 2;
-      const dy = (size - dh) / 2 + (offset.y * size) / 2;
-      const r = size / 2;
-      if (format === "jpeg") {
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, size, size);
-      }
+      if (!ctx) throw new Error("no 2d context");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
       ctx.save();
       ctx.beginPath();
-      ctx.arc(r, r, r, 0, Math.PI * 2);
+      ctx.arc(out / 2, out / 2, out / 2, 0, Math.PI * 2);
       ctx.clip();
-      ctx.drawImage(bitmap, dx, dy, dw, dh);
+      ctx.drawImage(
+        source,
+        circle.cx - circle.d / 2,
+        circle.cy - circle.d / 2,
+        circle.d,
+        circle.d,
+        0,
+        0,
+        out,
+        out,
+      );
       ctx.restore();
-      const borderPx = (BORDER_PX[border] / 1024) * size;
-      if (borderPx > 0) {
+      if (borderPx > 0 && borderHex) {
         ctx.beginPath();
-        ctx.arc(r, r, r - borderPx / 2, 0, Math.PI * 2);
+        ctx.arc(out / 2, out / 2, Math.max(1, out / 2 - borderPx / 2), 0, Math.PI * 2);
         ctx.lineWidth = borderPx;
-        ctx.strokeStyle = "#ffffff";
+        ctx.strokeStyle = borderHex;
         ctx.stroke();
       }
-      const mime = format === "png" ? "image/png" : format === "jpeg" ? "image/jpeg" : "image/webp";
-      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, mime, 0.92));
-      if (!blob || blob.size === 0) throw new Error("empty-blob");
-      const stem = (fileName || "image").replace(/\.[^.]+$/, "") || "image";
-      const url = URL.createObjectURL(blob);
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (!blob) throw new Error("no blob");
+      const stem = (fileName ?? "image").replace(/\.[^.]+$/, "") || "image";
       const link = document.createElement("a");
-      link.href = url;
-      link.download = `${stem}-circle.${format}`;
+      link.href = URL.createObjectURL(blob);
+      link.download = `${stem}-circle.png`;
       document.body.appendChild(link);
       link.click();
       link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      track("export", { operation: "file-transform", format });
+      window.setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+      setErrorKind(null);
+      setState("result");
+      track("export", { format: "png", size: out });
     } catch {
-      setExportError(t.exportFailed);
+      setErrorKind("export-failed");
+      setState("error");
     }
-  }, [bitmap, border, fileName, format, offset, size, t, zoom]);
+  }
 
-  const onPointerDown = (event: React.PointerEvent<HTMLCanvasElement>) => {
-    event.currentTarget.setPointerCapture(event.pointerId);
-    dragRef.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY, ox: offset.x, oy: offset.y };
-  };
-  const onPointerMove = (event: React.PointerEvent<HTMLCanvasElement>) => {
+  function onPointerDown(event: React.PointerEvent<HTMLCanvasElement>) {
+    if (!dims || !circle) return;
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    dragRef.current = { x0: event.clientX, y0: event.clientY, cx0: circle.cx, cy0: circle.cy };
+  }
+
+  function onPointerMove(event: React.PointerEvent<HTMLCanvasElement>) {
     const drag = dragRef.current;
-    if (!drag || drag.pointer !== event.pointerId) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    setOffset({
-      x: clamp(drag.ox + ((event.clientX - drag.x) / rect.width) * 2, -1, 1),
-      y: clamp(drag.oy + ((event.clientY - drag.y) / rect.height) * 2, -1, 1),
-    });
-  };
-  const onPointerEnd = () => {
+    const canvas = canvasRef.current;
+    if (!drag || !dims || !canvas || !circle) return;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width) return;
+    const k = Math.min(canvas.width / dims.w, canvas.height / dims.h);
+    const perCss = canvas.width / rect.width / k;
+    setCircle(
+      clampCircle(
+        {
+          cx: drag.cx0 + (event.clientX - drag.x0) * perCss,
+          cy: drag.cy0 + (event.clientY - drag.y0) * perCss,
+          d: circle.d,
+        },
+        dims,
+      ),
+    );
+  }
+
+  function onPointerUp(event: React.PointerEvent<HTMLCanvasElement>) {
     dragRef.current = null;
-  };
+    event.currentTarget.releasePointerCapture?.(event.pointerId);
+  }
+
+  function onKeyDown(event: React.KeyboardEvent<HTMLCanvasElement>) {
+    if (!dims || !circle) return;
+    const step = Math.max(2, Math.min(dims.w, dims.h) * (event.shiftKey ? 0.1 : 0.02));
+    let { cx, cy } = circle;
+    if (event.key === "ArrowLeft") cx -= step;
+    else if (event.key === "ArrowRight") cx += step;
+    else if (event.key === "ArrowUp") cy -= step;
+    else if (event.key === "ArrowDown") cy += step;
+    else if (event.key === "Escape") {
+      event.currentTarget.blur();
+      return;
+    } else return;
+    event.preventDefault();
+    setCircle(clampCircle({ cx, cy, d: circle.d }, dims));
+  }
+
+  function resetCircle() {
+    if (!dims) return;
+    setCircle({ cx: dims.w / 2, cy: dims.h / 2, d: Math.min(dims.w, dims.h) });
+  }
+
+  function onZoom(event: React.ChangeEvent<HTMLInputElement>) {
+    if (!dims || !circle) return;
+    const pct = Number.parseInt(event.target.value, 10);
+    if (!Number.isFinite(pct)) return;
+    const d = (Math.max(10, Math.min(100, pct)) / 100) * Math.min(dims.w, dims.h);
+    setCircle(clampCircle({ cx: circle.cx, cy: circle.cy, d }, dims));
+  }
 
   return (
     <section
-      className="ss-tool ss-lines"
-      data-capability="circle-crop-png"
-      data-operation="file-transform"
+      className="ss-tool"
+      data-capability="circle-crop-tool"
+      data-operation="tool-spec"
       data-state={state}
-      data-error={state === "error" ? "input-invalid" : undefined}
+      data-task-reason={state === "error" ? errorKind ?? undefined : undefined}
       aria-label={t.toolLabel}
     >
-      <SiteEvents />
-      <div className="ss-tool-body" data-split="input">
-        <div className="ss-tool-part">
-          <div
-            onDragOver={(event) => {
-              event.preventDefault();
-              setDropping(true);
-            }}
-            onDragLeave={() => setDropping(false)}
-            onDrop={(event) => {
-              event.preventDefault();
-              setDropping(false);
-              const file = event.dataTransfer.files?.[0];
-              if (file) void load(file, file.name);
-            }}
+      <div className="ss-tool-body">
+        <div
+          className="ss-tool-part"
+          onDragOver={(event) => {
+            event.preventDefault();
+            setOver(true);
+          }}
+          onDragLeave={() => setOver(false)}
+          onDrop={(event) => {
+            event.preventDefault();
+            setOver(false);
+            const file = event.dataTransfer?.files?.[0];
+            if (file) void loadSource(file);
+          }}
+        >
+          <Dropzone
+            over={over}
+            choose={<span>{t.chooseImage}</span>}
+            file={
+              <input
+                ref={fileRef}
+                id="crop-file"
+                className="ss-file-input"
+                type="file"
+                accept={ACCEPT}
+                data-tool-input="source"
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (file) void loadSource(file);
+                }}
+              />
+            }
           >
-            <Dropzone
-              over={dropping}
-              choose={t.chooseImage}
-              file={
-                <input
-                  ref={inputRef}
-                  type="file"
-                  accept={ACCEPTED.join(",")}
-                  onChange={(event) => {
-                    const file = event.target.files?.[0];
-                    if (file) void load(file, file.name);
-                  }}
-                />
+            <span className="crop-file-name">{fileName ?? t.dropHint}</span>
+            <span className="crop-file-hint">{t.fileTypeHint}</span>
+          </Dropzone>
+        </div>
+
+        <div className="ss-tool-part">
+          <Fields columns={3}>
+            <Field
+              label={t.exportSize}
+              htmlFor="crop-size"
+              value={
+                <span>
+                  {effSize >= MIN_CUSTOM ? effSize : "—"} {t.pixels}
+                </span>
               }
             >
-              {t.dropHint}
-            </Dropzone>
-          </div>
-          <p className="crop-hint">{t.fileTypeHint}</p>
-          {error ? (
-            <p className="crop-error" role="alert">
-              {error}
-            </p>
-          ) : null}
-          {sampleSrc ? (
-            <div className="crop-sample" data-shipsite-sample>
-              <button type="button" className="ss-secondary" onClick={() => void loadSample()}>
-                {t.trySample}
-              </button>
-              <span className="crop-sample-badge">{t.sampleBadge}</span>
-              <p className="crop-credit">{t.sampleCredit}</p>
-            </div>
-          ) : null}
-        </div>
-        <div className="ss-tool-part">
-          {state === "working" ? (
-            <p className="crop-status" role="status">
-              {t.decoding}
-            </p>
-          ) : null}
-          {ready ? (
-            <>
-              <div className="crop-stage checkerboard">
-                <canvas
-                  ref={canvasRef}
-                  className="crop-canvas"
-                  role="img"
-                  aria-label={t.previewAria}
-                  onPointerDown={onPointerDown}
-                  onPointerMove={onPointerMove}
-                  onPointerUp={onPointerEnd}
-                  onPointerCancel={onPointerEnd}
-                  onDoubleClick={startOver}
+              <div className="cc-size-row">
+                <span className="ss-select-wrap">
+                  <select
+                    id="crop-size"
+                    data-tool-input="size"
+                    value={size}
+                    onChange={(event) => setSize(event.target.value)}
+                  >
+                    {SIZE_PRESETS.map((preset) => (
+                      <option key={preset} value={preset}>
+                        {preset} px
+                      </option>
+                    ))}
+                    <option value="custom">{t.sizeCustom}</option>
+                  </select>
+                </span>
+                <input
+                  ref={customRef}
+                  id="crop-custom"
+                  className="cc-custom-size"
+                  type="number"
+                  inputMode="numeric"
+                  min={MIN_CUSTOM}
+                  max={MAX_CUSTOM}
+                  step={1}
+                  placeholder={t.sizePlaceholder}
+                  aria-label={t.customSizeLabel}
+                  data-tool-input="custom-size"
+                  value={customSize}
+                  onChange={(event) => {
+                    setCustomSize(event.target.value);
+                    setSize("custom");
+                  }}
                 />
               </div>
-              <p className="crop-caption">{formatMessage(t.resultReady, { name: fileName })}</p>
-            </>
+            </Field>
+            <Field
+              label={t.borderColor}
+              htmlFor="crop-border-color"
+              value={
+                <span className="cc-border-value">
+                  <span
+                    className="cc-swatch"
+                    style={{ background: borderHex ?? "transparent" }}
+                    aria-hidden="true"
+                  />
+                  {borderHex ? borderHex.toUpperCase() : "—"}
+                </span>
+              }
+            >
+              <input
+                id="crop-border-color"
+                type="text"
+                spellCheck={false}
+                autoComplete="off"
+                placeholder={t.borderPlaceholder}
+                data-tool-input="border-color"
+                value={borderColor}
+                onChange={(event) => setBorderColor(event.target.value)}
+              />
+            </Field>
+            <Field label={t.borderWidth} htmlFor="crop-border-width" value={<span>{borderPx} {t.pixels}</span>}>
+              <input
+                id="crop-border-width"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={1024}
+                step={1}
+                data-tool-input="border-width"
+                value={borderWidth}
+                onChange={(event) => setBorderWidth(event.target.value)}
+              />
+            </Field>
+          </Fields>
+          {!customValid ? (
+            <p className="crop-error" role="alert">
+              {t.customRange}
+            </p>
+          ) : null}
+          {!borderValid ? (
+            <p className="crop-error" role="alert">
+              {t.borderColorBad}
+            </p>
           ) : null}
         </div>
-      </div>
-      {/* Zoom and border shape the crop, so they exist once there is a crop to shape. */}
-      {bitmap ? (
-      <Fields columns={2}>
-        <Field label={t.zoom} htmlFor="crop-zoom">
-          <span className="crop-zoom-row">
-            <input
-              id="crop-zoom"
-              type="range"
-              min={100}
-              max={300}
-              step={5}
-              value={zoom}
-              onChange={(event) => setZoom(Number(event.target.value))}
-              aria-valuetext={`${zoom}${t.zoomUnit}`}
-            />
-            <output htmlFor="crop-zoom" className="crop-value">
-              {zoom}
-              {t.zoomUnit}
-            </output>
-          </span>
-        </Field>
-        <Field label={t.borderWidth} htmlFor="crop-border">
-          <select
-            id="crop-border"
-            value={border}
-            onChange={(event) => setBorder(event.target.value as BorderKey)}
-          >
-            <option value="none">{t.borderNone}</option>
-            <option value="thin">{t.borderThin}</option>
-            <option value="wide">{t.borderWide}</option>
-          </select>
-        </Field>
-      </Fields>
-      ) : null}
-      <details className="ss-tool-more">
-        <summary>{t.moreOptions}</summary>
-        <Fields columns={3}>
-          <Field label={t.exportSize} htmlFor="crop-preset">
-            <select
-              id="crop-preset"
-              value={customSize.trim() ? "custom" : String(preset)}
-              onChange={(event) => {
-                const value = event.target.value;
-                if (value === "custom") {
-                  setCustomSize((current) => current.trim() || "800");
-                } else {
-                  setCustomSize("");
-                  setPreset(Number(value));
-                }
-              }}
-            >
-              {SIZE_PRESETS.map((option) => (
-                <option key={option} value={String(option)}>
-                  {option} × {option}
-                </option>
-              ))}
-              <option value="custom">{t.exactPixels}</option>
-            </select>
-          </Field>
-          <Field label={t.exactPixels} htmlFor="crop-custom">
-            <input
-              id="crop-custom"
-              type="number"
-              inputMode="numeric"
-              min={16}
-              max={4096}
-              placeholder={t.sizePlaceholder}
-              value={customSize}
-              onChange={(event) => setCustomSize(event.target.value)}
-            />
-          </Field>
-          <Field label={t.format} htmlFor="crop-format">
-            <select id="crop-format" value={format} onChange={(event) => setFormat(event.target.value as Format)}>
-              <option value="png">{t.formatPng}</option>
-              <option value="jpeg">{t.formatJpeg}</option>
-              <option value="webp">{t.formatWebp}</option>
-            </select>
-          </Field>
-        </Fields>
-      </details>
-      <div className="crop-actions">
-        <PrimaryAction
-          type="button"
-          aria-disabled={!ready}
-          onClick={() => void exportImage()}
-        >
-          {ready
-            ? format === "png"
-              ? t.download
-              : format === "jpeg"
-                ? t.downloadJpeg
-                : t.downloadWebp
-            : t.notReadyCta}
-        </PrimaryAction>
-        {ready ? (
-          <button type="button" className="ss-secondary" onClick={startOver}>
-            {t.startOver}
-          </button>
+
+        {dims && circle ? (
+          <div className="ss-tool-part">
+            <div ref={stageRef} className="crop-stage checkerboard">
+              <canvas
+                ref={canvasRef}
+                className="crop-canvas"
+                tabIndex={0}
+                role="img"
+                aria-label={t.previewAria}
+                onPointerDown={onPointerDown}
+                onPointerMove={onPointerMove}
+                onPointerUp={onPointerUp}
+                onPointerCancel={onPointerUp}
+                onDoubleClick={resetCircle}
+                onKeyDown={onKeyDown}
+              />
+            </div>
+            <div className="crop-zoom-row">
+              <label htmlFor="crop-zoom">{t.circleSize}</label>
+              <input
+                id="crop-zoom"
+                className="ss-slider"
+                type="range"
+                min={10}
+                max={100}
+                step={1}
+                value={zoomPct}
+                onChange={onZoom}
+                aria-valuetext={`${zoomPct}%`}
+              />
+              <output className="crop-value" htmlFor="crop-zoom">
+                {zoomPct}
+                {t.zoomUnit}
+              </output>
+            </div>
+            <p className="crop-hint">{t.canvasHint}</p>
+            {fileName ? (
+              <p className="crop-caption">{formatMessage(t.resultReady, { name: fileName })}</p>
+            ) : null}
+          </div>
         ) : null}
-      </div>
-      {exportError ? (
-        <p className="crop-error" role="alert">
-          {exportError}
+
+        <div className="ss-tool-part crop-actions capability-actions">
+          <PrimaryAction
+            className={!ready ? "primary ss-primary-waiting" : "primary"}
+            onClick={press}
+          >
+            {ready ? t.download : t.notReadyCta}
+          </PrimaryAction>
+          {dims ? (
+            <button type="button" className="quiet-link" onClick={startOver}>
+              {t.startOver}
+            </button>
+          ) : null}
+        </div>
+
+        <p className="crop-status ss-status" data-tool-output data-state={state} role="status" aria-live="polite">
+          {statusText}
         </p>
-      ) : null}
+      </div>
     </section>
   );
 }

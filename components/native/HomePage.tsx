@@ -8,11 +8,12 @@ import { renderInline, toPoints } from "./render-inline";
 
 /**
  * The home page. The tool is the first screen under one compact line; the
- * short answer sits directly under it, then the sections answer the
- * visitor's questions in order — how the crop works, what people crop
- * (beside the tool's own sample output), the questions they ask, and one
- * closing action in the tool's own verb. Sections render in the approved
- * copy's order; only each known section's presentation is fixed here.
+ * tool's own sample run (original square photo and the circle the tool cut
+ * from it, produced end-to-end like a visitor's run) sits directly below it,
+ * then the sections answer the visitor's questions in order — how the crop
+ * works beside who it is for, the questions they ask, and one closing action
+ * in the tool's own verb. Sections render in the approved copy's order; only
+ * each known section's presentation is fixed here.
  */
 type HomeSection = NonNullable<NativeRouteProps["content"]["sections"]>[number];
 
@@ -24,17 +25,37 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
   const closing = sections.find((section) => section.id === "closing");
   const body = sections.filter((section) => section !== closing);
 
+  /**
+   * The sample pair: the original square photo on the left, the tool's circle
+   * output on the right, over the transparency checkerboard so the clear
+   * corners are visible. The tool's own "try the sample" button loads this
+   * exact input, so the pair can be reproduced and edited live.
+   */
   const sampleFigure = (
-    <figure className="crop-figure" data-shipsite-sample>
-      <div className="crop-figure-media checkerboard">
-        <img
-          src="/images/sample-circle.png"
-          alt={t.figureAlt}
-          width={1024}
-          height={1024}
-          loading="lazy"
-          decoding="async"
-        />
+    <figure className="crop-sample" data-shipsite-sample>
+      <div className="crop-sample-frames">
+        <div className="crop-sample-frame">
+          <img
+            src="/images/sample-source.jpg"
+            alt={t.sampleSourceAlt}
+            width={512}
+            height={512}
+            loading="lazy"
+            decoding="async"
+          />
+          <span className="crop-sample-label">{t.sampleBefore}</span>
+        </div>
+        <div className="crop-sample-frame checkerboard">
+          <img
+            src="/images/sample-circle.png"
+            alt={t.figureAlt}
+            width={512}
+            height={512}
+            loading="lazy"
+            decoding="async"
+          />
+          <span className="crop-sample-label">{t.sampleAfter}</span>
+        </div>
       </div>
       <figcaption className="crop-figure-caption">{t.figureCaption}</figcaption>
       <p className="crop-figure-credit">{t.sampleCredit}</p>
@@ -43,19 +64,12 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
 
   const presentation: Record<string, (section: HomeSection) => ReactNode> = {
     "how-it-works": (section) => (
-      <Section key={section.id} id={section.id} title={section.title}>
-        <p>{renderInline(section.body)}</p>
+      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
         <Points ordered items={toPoints(section.steps ?? section.items)} />
       </Section>
     ),
     "use-cases": (section) => (
-      <Section
-        key={section.id}
-        id={section.id}
-        title={section.title}
-        aside={sampleFigure}
-      >
-        <p>{renderInline(section.body)}</p>
+      <Section key={section.id} id={section.id} title={section.title}>
         <Points items={toPoints(section.items ?? section.steps)} />
       </Section>
     ),
@@ -72,13 +86,16 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             sampleName="dusk-lake-sample.jpg"
           />
         </HeroTool>
-        {body.map((section) =>
-          presentation[section.id]?.(section) ?? (
-            <Section key={section.id} id={section.id} title={section.title}>
-              {section.body ? <p>{renderInline(section.body)}</p> : null}
-            </Section>
-          ),
-        )}
+        {sampleFigure}
+        <div className="crop-duo">
+          {body.map((section) =>
+            presentation[section.id]?.(section) ?? (
+              <Section key={section.id} id={section.id} title={section.title}>
+                {section.body ? <p>{renderInline(section.body)}</p> : null}
+              </Section>
+            ),
+          )}
+        </div>
         {content.faq?.length ? (
           <Section id="questions" title={t.faqHeading}>
             <Faq

@@ -8,42 +8,15 @@ import { renderInline, toPoints } from "./render-inline";
 
 /**
  * /circle-crop-png/ — the transparent-PNG variant of the tool. The same
- * matte tool card leads (PNG is already the tool's default export), then
- * the page answers the export questions in order: why PNG keeps the round
- * corners, the four steps, the format comparison as a real table, the
- * preset sizes as tiles with code-drawn circular swatches, the border
- * option, the questions visitors ask, and one closing action back at the
- * tool. Sections render in the approved copy's order; only each known
- * section's presentation is fixed here.
+ * circle-crop bench leads (PNG is already the tool's default export), then
+ * the page answers the export questions in order: why the corners are
+ * transparent (with the tool's own circle output shown over two backgrounds
+ * so the clear corners are visible), the four export steps, how to choose a
+ * size, where the PNG goes, the questions visitors ask, and one closing
+ * action back at the tool. Sections render in the approved copy's order;
+ * only each known section's presentation is fixed here.
  */
 type PngSection = NonNullable<NativeRouteProps["content"]["sections"]>[number];
-
-/**
- * Code-drawn circular size swatches for the preset tiles: a circle over the
- * transparency checkerboard, sized to the use — a filled avatar disc, a tiny
- * favicon dot, an exact-pixel circle with its measuring ticks.
- */
-function PresetSwatch({ r, ticks = false }: { r: number; ticks?: boolean }) {
-  return (
-    <svg viewBox="0 0 48 48" width={48} height={48} aria-hidden="true" className="cc-swatch checkerboard">
-      <circle cx="24" cy="24" r={r} />
-      {ticks ? (
-        <>
-          <line x1="24" y1="3" x2="24" y2="9" />
-          <line x1="24" y1="39" x2="24" y2="45" />
-          <line x1="3" y1="24" x2="9" y2="24" />
-          <line x1="39" y1="24" x2="45" y2="24" />
-        </>
-      ) : null}
-    </svg>
-  );
-}
-
-const PRESET_SWATCHES: { r: number; ticks?: boolean }[] = [
-  { r: 19 },
-  { r: 8 },
-  { r: 13, ticks: true },
-];
 
 export function CircleCropPngPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -53,75 +26,67 @@ export function CircleCropPngPage({ route, content, config }: NativeRouteProps) 
   const closing = sections.find((section) => section.id === "closing");
   const body = sections.filter((section) => section !== closing);
 
+  /**
+   * The tool's own circle output (the sample run, generated end-to-end like
+   * a visitor's run) over two backgrounds at once: the transparency
+   * checkerboard on the left, a solid page colour on the right. Where the
+   * PNG has no pixels — the corners — both show through. The dashed ring is
+   * the crop guide the tool draws while you position the circle.
+   */
+  const alphaFigure = (
+    <figure className="crop-alpha" data-shipsite-sample>
+      <div className="crop-alpha-stage">
+        <span className="crop-alpha-half checkerboard" aria-hidden="true" />
+        <span className="crop-alpha-half crop-alpha-solid" aria-hidden="true" />
+        <svg className="crop-alpha-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <circle cx="50" cy="50" r="46.5" />
+        </svg>
+        <img
+          src="/images/sample-circle.png"
+          alt={t.alphaAlt}
+          width={512}
+          height={512}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption className="crop-figure-caption">{t.alphaCaption}</figcaption>
+      <p className="crop-figure-credit">{t.sampleCredit}</p>
+    </figure>
+  );
+
   const presentation: Record<string, (section: PngSection) => ReactNode> = {
-    "why-png": (section) => (
-      <Section key={section.id} id={section.id} title={section.title}>
-        <p>{renderInline(section.body)}</p>
+    "why-transparent": (section) => (
+      <Section
+        key={section.id}
+        id={section.id}
+        title={section.title}
+        lead={renderInline(section.body)}
+        aside={alphaFigure}
+      >
+        <Points items={toPoints(section.items)} />
       </Section>
     ),
     "how-to-export": (section) => (
-      <Section key={section.id} id={section.id} title={section.title}>
-        <p>{renderInline(section.body)}</p>
+      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
         <Points ordered items={toPoints(section.steps ?? section.items)} />
       </Section>
     ),
-    "format-comparison": (section) => (
-      <Section key={section.id} id={section.id} title={section.title}>
-        <p>{renderInline(section.body)}</p>
-        {section.table ? (
-          <div className="ss-scroll">
-            <table className="data-table">
-              {section.table.caption ? <caption>{section.table.caption}</caption> : null}
-              <thead>
-                <tr>
-                  {section.table.columns.map((column) => (
-                    <th key={column} scope="col">
-                      {column}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {section.table.rows.map((row) => (
-                  <tr key={row.cells[0]}>
-                    {row.cells.map((cell, index) =>
-                      index === 0 ? (
-                        <th key={index} scope="row">
-                          {cell}
-                        </th>
-                      ) : (
-                        <td key={index}>{cell}</td>
-                      ),
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : null}
-      </Section>
-    ),
-    "size-presets": (section) => (
+    "choosing-size": (section) => (
       <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
-        <div className="cc-presets">
-          {(section.items ?? []).map((item, index) => {
-            const swatch = PRESET_SWATCHES[index % PRESET_SWATCHES.length]!;
-            return (
-              <div className="cc-preset" key={item.title}>
-                <PresetSwatch r={swatch.r} ticks={swatch.ticks} />
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{renderInline(item.body)}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <Points items={toPoints(section.items)} />
       </Section>
     ),
-    "circle-border": (section) => (
-      <Section key={section.id} id={section.id} title={section.title}>
-        <p>{renderInline(section.body)}</p>
+    "where-to-use": (section) => (
+      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
+        <div className="crop-cards">
+          {(section.items ?? []).map((item) => (
+            <article className="crop-card" key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{renderInline(item.body)}</p>
+            </article>
+          ))}
+        </div>
       </Section>
     ),
   };
