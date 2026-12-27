@@ -117,6 +117,11 @@ export function CircleCropPngPage({ route, content, config }: NativeRouteProps) 
       <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
         {sizeTable}
         <Points items={toPoints(section.items)} />
+        <p>
+          Using these presets for a profile picture? The same editor walks the
+          round-profile-picture job step by step in{" "}
+          <a href="/circle-crop-avatar/">Circle Crop Avatar: How to Make a Round Profile Picture</a>.
+        </p>
       </Section>
     ),
   };

@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import { HomePage } from "./HomePage";
 import { CircleCropPngPage } from "./CircleCropPngPage";
+import { CircleCropAvatarPage } from "./CircleCropAvatarPage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./LegalPages";
 import { PrivacyPage } from "./LegalPages";
@@ -24,6 +25,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/circle-crop-png/": CircleCropPngPage,
+  "/circle-crop-avatar/": CircleCropAvatarPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/privacy/": PrivacyPage,

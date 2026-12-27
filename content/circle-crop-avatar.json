@@ -1,0 +1,183 @@
+{
+  "title": "Circle Crop Avatar – Round Profile Picture Guide",
+  "description": "Crop any photo into a circular avatar in your browser. Drag and resize the circle, add an optional border, and export a transparent PNG sized for your profile picture.",
+  "h1": "Circle Crop Avatar: How to Make a Round Profile Picture",
+  "heroText": "A round avatar takes one pass through [Circle Crop](/): pick a photo, drag the circle over your face, size it, and download a PNG whose corners are already transparent. Most platforms display profile pictures as a circle, so cropping to that shape yourself means what you upload is exactly what other people see. Everything runs in your browser — the photo never leaves your device — and this guide walks the whole job on the site's own first-screen tool, from picking the file to checking the finished file.",
+  "ctas": [
+    {
+      "label": "Crop your avatar now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the transparent PNG guide",
+      "href": "/circle-crop-png/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-crop",
+      "title": "How to circle crop an avatar, step by step",
+      "body": "The whole job happens on one screen of the home page editor. Open it, and follow the five steps below — no account, no upload wait, nothing to install.",
+      "items": [
+        {
+          "title": "1. Open the editor",
+          "body": "Go to the [home page](/) and the circular crop tool is ready at the top of the screen. There is nothing to configure before you start."
+        },
+        {
+          "title": "2. Pick your photo",
+          "body": "Choose a jpg, png, webp or gif from your device. Any shape works — portrait, landscape or square — because the circle is yours to place, not the photo's."
+        },
+        {
+          "title": "3. Drag the circle over the face",
+          "body": "Click or touch inside the circle and drag it until the center sits on the middle of the face. The area inside the circle is what your avatar will be."
+        },
+        {
+          "title": "4. Resize with the Zoom slider or arrow keys",
+          "body": "The Zoom slider scales the circle from 10% to 400% of the image's shorter side: lower values show more of the scene, higher values tighten in on the head. For fine placement, nudge the circle with the arrow keys instead of dragging."
+        },
+        {
+          "title": "5. Pick a size and download",
+          "body": "Choose an export size, add a border if you want one, and save the PNG. The file is ready to upload as a profile picture the moment it lands in your downloads."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, input to checked output",
+      "body": "Say you start with a 4000 × 3000 phone photo of yourself at a table, slightly off-center to the left.",
+      "items": [
+        {
+          "title": "Place and scale",
+          "body": "The circle starts centered, which lands on your jacket rather than your face. Drag it right until the center sits between your eyes, then push the Zoom slider up to about 150% so the circle wraps the head with a little space above the hair."
+        },
+        {
+          "title": "Fine-tune",
+          "body": "Drag got you close, but the chin is clipped. Tap the arrow keys a few times — each press nudges the circle a small step — until the whole head fits with margin all round."
+        },
+        {
+          "title": "Export and check",
+          "body": "Pick the 512 preset and download. To check the result, open the PNG against a dark background (most image viewers or a dark browser tab do): the corners show as empty, the edge is smooth, and the face sits centered. If the avatar will be shown small, the same file works — nothing about the crop changes with display size."
+        }
+      ]
+    },
+    {
+      "id": "framing-faces",
+      "title": "Framing a face well",
+      "body": "Most platforms show avatars as a circle, and they also show them small — often as a dot next to your name. Framing choices that look fine at full size can vanish at that scale.",
+      "items": [
+        {
+          "title": "Center the circle on the face, not the photo",
+          "body": "The circle's center is the anchor: put it midway between the eyes, or slightly below if hair takes up the top of the frame. Since the export is already a circle, no platform crops anything further — what you frame is the whole avatar."
+        },
+        {
+          "title": "Leave breathing room",
+          "body": "Let the circle sit just outside the hairline rather than skin-tight. On a round avatar, corners of a face pressed against the edge read as crowded once the image shrinks."
+        },
+        {
+          "title": "Zoom out a little for shoulders, in for heads",
+          "body": "At 100% the circle spans the shorter side of the photo — good for a head-and-shoulders shot. Zoom past that to make a tighter head crop; zoom below it only when the photo has useful context around you."
+        },
+        {
+          "title": "Judge it small",
+          "body": "Before downloading, squint or zoom your browser out: if you can still tell it is you, the framing works. If the face is a smudge, zoom in further."
+        }
+      ]
+    },
+    {
+      "id": "avatar-sizes",
+      "title": "What size to export your avatar",
+      "body": "Communities and chat apps — Discord, Slack, GitHub and similar — all take a square image and display it as a circle, and they scale your upload down to whatever each surface needs. That means one well-made file serves every platform: export larger than the smallest place it appears and the app does the shrinking.",
+      "items": [
+        {
+          "title": "Use the presets",
+          "body": "The tool's export presets are 128, 256, 512 and 1024 pixels. For a profile picture, 512 is a comfortable default: detailed enough for large displays, modest as a file."
+        },
+        {
+          "title": "Or type a custom size",
+          "body": "If a platform or a design file names an exact size, type it — the tool exports any custom size from 16 to 4096 pixels."
+        },
+        {
+          "title": "Sharpness comes from sizing down, not up",
+          "body": "Exporting larger than needed is safe; the platform downscales cleanly. Exporting smaller than the display size is what makes an avatar look soft, so when in doubt take the next preset up."
+        }
+      ]
+    },
+    {
+      "id": "border",
+      "title": "Adding a border to the avatar",
+      "body": "A ring around the circle sets the avatar apart from busy backgrounds and gives it a finished look. It is optional, and it is drawn on the circle itself — never as a square frame around the image.",
+      "items": [
+        {
+          "title": "Pick the color",
+          "body": "Choose any color. Match a brand color, or pick white or black for a neutral edge that reads on any background."
+        },
+        {
+          "title": "Set the thickness",
+          "body": "The ring runs from 1 to 20 pixels. One or two pixels give a subtle edge; thicker rings make the avatar read as a badge. Remember a thick border eats into the picture area, so leave extra room when framing."
+        },
+        {
+          "title": "Or leave it off",
+          "body": "Without a border the export is simply the circle and transparent corners. Many platforms draw their own subtle ring around avatars anyway, which is reason enough to skip one."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Exporting and where your photo goes",
+      "body": "The export is a PNG with the corners outside the circle fully transparent, so the avatar sits directly on whatever a platform puts behind it — light, dark or patterned — with no white box. To check it yourself, open the downloaded file on any dark surface before uploading.",
+      "items": [
+        {
+          "title": "Nothing is uploaded",
+          "body": "Every step — decoding the photo, positioning the circle, drawing the export — runs entirely in your browser. No copy of your image reaches this site or any server."
+        },
+        {
+          "title": "Same tool, other jobs",
+          "body": "If you also need circular images for slides, buttons or stickers rather than a profile picture, the [circle crop PNG guide](/circle-crop-png/) covers the same editor aimed at that output."
+        }
+      ]
+    },
+    {
+      "id": "other-tools",
+      "title": "Doing the same crop in heavier tools",
+      "body": "You may already have one of these open, and each can produce a circular avatar. The steps here stay brief — the detail belongs to those tools' own documentation.",
+      "items": [
+        {
+          "title": "Canva",
+          "body": "Create a design, upload your photo, place it inside a circular frame element, and download as PNG with transparent background turned on."
+        },
+        {
+          "title": "PowerPoint",
+          "body": "Insert the picture, use Crop to Shape and choose the oval, then right-click and Save as Picture in PNG format to keep the corners transparent."
+        },
+        {
+          "title": "Photoshop",
+          "body": "Draw a circular selection with the Elliptical Marquee tool, delete or mask everything outside it, and export as PNG with transparency."
+        }
+      ]
+    },
+    {
+      "id": "get-your-avatar",
+      "title": "Make yours now",
+      "body": "Open the [editor](/), frame the face, pick a preset size, and the file is yours in under a minute. If the framing looks right at thumbnail size, it is right."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why do platforms crop avatars to a circle?",
+      "answer": "Circles became the standard because they read consistently at every size — from a large profile page down to a small dot beside a comment — and cut every photo the same way, regardless of its original shape. Cropping to a circle yourself means the upload needs no second pass: what you framed is what appears."
+    },
+    {
+      "question": "What size should I export my avatar?",
+      "answer": "Take one of the export presets and let the platform scale it down — a file larger than its smallest display stays sharp, while one smaller turns soft. The size section above covers when to reach for the custom range instead."
+    },
+    {
+      "question": "How does the transparent PNG behave on any background?",
+      "answer": "The area outside the circle is empty, so the avatar sits directly on light, dark or patterned surfaces with no white box. A rare app flattens uploads to JPEG and fills the corners with a solid color — that happens after you post and does not change the file you downloaded."
+    },
+    {
+      "question": "Will the platform crop my avatar again?",
+      "answer": "No. The export is already a circle in a square canvas, so there is nothing further to cut. Framing still matters: keep the face centered in the circle, since that circle is the whole visible avatar."
+    }
+  ]
+}
