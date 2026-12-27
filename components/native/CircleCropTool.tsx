@@ -20,7 +20,11 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
  */
 
 const MAX_BYTES = 16 * 1024 * 1024;
-const SIZE_PRESETS = ["256", "512", "1024", "2048"];
+const SIZE_PRESETS = ["128", "256", "512", "1024"];
+const MIN_CUSTOM = 16;
+const MAX_CUSTOM = 4096;
+const MIN_ZOOM = 10;
+const MAX_ZOOM = 400;
 const MIN_CUSTOM = 16;
 const MAX_CUSTOM = 4096;
 const ACCEPT = "image/png,image/jpeg,image/webp,image/gif";
@@ -39,12 +43,16 @@ function sourceSize(source: Source): Dims {
   return { w: source.width, h: source.height };
 }
 
-/** Keep the circle inside the picture and no wider than its smaller side. */
+/** The circle's centre stays on the picture. From 100% zoom up, the rim may
+ * run past the picture's edge; the export fills that with transparency. */
 function clampCircle(circle: Circle, dims: Dims): Circle {
-  const d = Math.max(1, Math.min(circle.d, Math.min(dims.w, dims.h)));
-  const cx = Math.min(Math.max(circle.cx, d / 2), dims.w - d / 2);
-  const cy = Math.min(Math.max(circle.cy, d / 2), dims.h - d / 2);
-  return { cx: Math.max(cx, d / 2), cy: Math.max(cy, d / 2), d };
+  const d = Math.max(
+    1,
+    Math.min(circle.d, (dims.w * MAX_ZOOM) / 100, (dims.h * MAX_ZOOM) / 100),
+  );
+  const cx = Math.min(Math.max(circle.cx, 0), dims.w);
+  const cy = Math.min(Math.max(circle.cy, 0), dims.h);
+  return { cx, cy, d };
 }
 
 /** "#ab12" stays invalid; "#b01", "b01250" and "#b01250" come back as "#B01250"-shaped hex. */
@@ -71,8 +79,9 @@ export function CircleCropTool({
   const [circle, setCircle] = useState<Circle | null>(null);
   const [size, setSize] = useState("512");
   const [customSize, setCustomSize] = useState("1024");
+  const [borderOn, setBorderOn] = useState("off");
   const [borderColor, setBorderColor] = useState("");
-  const [borderWidth, setBorderWidth] = useState("0");
+  const [borderWidth, setBorderWidth] = useState("8");
   const [over, setOver] = useState(false);
 
   const fileRef = useRef<HTMLInputElement>(null);
@@ -91,10 +100,20 @@ export function CircleCropTool({
   const effSize = size === "custom" ? (customValid ? customNumber : 0) : Number.parseInt(size, 10);
   const borderHex = borderColor.trim() ? parseHex(borderColor) : null;
   const borderValid = !borderColor.trim() || borderHex !== null;
-  const borderPx = Math.max(
-    0,
-    Math.min(Math.floor(effSize / 2) || 0, Math.round(Number(borderWidth)) || 0),
-  );
+  /** The ring's colour: the typed hex, or the page's ink when the ring is on
+   * and no colour was typed — the job never blocks on an empty field. */
+  const ringHex = borderOn === "on" ? (borderHex ?? "#241d0e") : null;
+  const borderPx =
+    borderOn === "on"
+      ? Math.max(
+          1,
+          Math.min(
+            Math.floor(effSize / 2) || 1,
+            Math.round(Number(borderWidth)) || 8,
+            20,
+          ),
+        )
+      : 0;
   const ready = dims !== null && customValid && effSize >= MIN_CUSTOM;
   const zoomPct = dims && circle ? Math.round((circle.d / Math.min(dims.w, dims.h)) * 100) : 100;
 
@@ -114,7 +133,7 @@ export function CircleCropTool({
       : state === "working"
         ? t.decoding
         : ready && dims
-          ? borderPx > 0 && borderHex
+          ? borderPx > 0 && ringHex
             ? `${effSize} × ${effSize} · ${formatMessage(t.statusBorder, { width: borderPx })} · ${t.statusTail}`
             : `${effSize} × ${effSize} · ${t.statusTail}`
           : "";
@@ -151,14 +170,14 @@ export function CircleCropTool({
     ctx.fill();
     ctx.globalCompositeOperation = "source-over";
     const b = borderPx * (S / effSize);
-    if (b >= 0.5 && borderHex) {
+    if (b >= 0.5 && ringHex) {
       ctx.beginPath();
       ctx.arc(cx, cy, Math.max(1, r - b / 2), 0, Math.PI * 2);
       ctx.lineWidth = b;
-      ctx.strokeStyle = borderHex;
+      ctx.strokeStyle = ringHex;
       ctx.stroke();
     }
-  }, [dims, circle, borderPx, borderHex, effSize]);
+  }, [dims, circle, borderPx, ringHex, effSize]);
 
   useEffect(() => {
     draw();
@@ -299,7 +318,7 @@ export function CircleCropTool({
     setPendingPress(false);
     void exportPng();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pendingPress, ready, dims, circle, effSize, borderPx, borderHex, fileName]);
+  }, [pendingPress, ready, dims, circle, effSize, borderPx, ringHex, fileName]);
 
   const press = useCallback(() => {
     if (loadingRef.current) {
@@ -350,11 +369,11 @@ export function CircleCropTool({
         out,
       );
       ctx.restore();
-      if (borderPx > 0 && borderHex) {
+      if (borderPx > 0 && ringHex) {
         ctx.beginPath();
         ctx.arc(out / 2, out / 2, Math.max(1, out / 2 - borderPx / 2), 0, Math.PI * 2);
         ctx.lineWidth = borderPx;
-        ctx.strokeStyle = borderHex;
+        ctx.strokeStyle = ringHex;
         ctx.stroke();
       }
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
@@ -432,9 +451,30 @@ export function CircleCropTool({
     if (!dims || !circle) return;
     const pct = Number.parseInt(event.target.value, 10);
     if (!Number.isFinite(pct)) return;
-    const d = (Math.max(10, Math.min(100, pct)) / 100) * Math.min(dims.w, dims.h);
+    const d = (Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, pct)) / 100) * Math.min(dims.w, dims.h);
     setCircle(clampCircle({ cx: circle.cx, cy: circle.cy, d }, dims));
   }
+
+  /** Offset X/Y: the circle's centre as −100..100 across the picture, 0
+   * centred. The drag and these fields drive the same circle, so each
+   * follows the other — the owner asked for both. */
+  function setOffset(axis: "x" | "y", raw: string) {
+    if (!dims || !circle) return;
+    const value = Number.parseFloat(raw);
+    if (!Number.isFinite(value)) return;
+    const clamped = Math.max(-100, Math.min(100, value));
+    const span = axis === "x" ? dims.w : dims.h;
+    const at = ((clamped + 100) / 200) * span;
+    setCircle(
+      clampCircle(axis === "x" ? { ...circle, cx: at } : { ...circle, cy: at }, dims),
+    );
+  }
+
+  const offsetReadout = (axis: "x" | "y"): number => {
+    if (!dims || !circle) return 0;
+    const at = axis === "x" ? circle.cx / dims.w : circle.cy / dims.h;
+    return Math.round(at * 200 - 100);
+  };
 
   return (
     <section
@@ -470,7 +510,7 @@ export function CircleCropTool({
                 className="ss-file-input"
                 type="file"
                 accept={ACCEPT}
-                data-tool-input="source"
+                data-tool-input="image"
                 onChange={(event) => {
                   const file = event.target.files?.[0];
                   if (file) void loadSource(file);
@@ -484,7 +524,7 @@ export function CircleCropTool({
         </div>
 
         <div className="ss-tool-part">
-          <Fields columns={3}>
+          <Fields columns={2}>
             <Field
               label={t.exportSize}
               htmlFor="crop-size"
@@ -521,7 +561,7 @@ export function CircleCropTool({
                   step={1}
                   placeholder={t.sizePlaceholder}
                   aria-label={t.customSizeLabel}
-                  data-tool-input="custom-size"
+                  data-tool-input="customSize"
                   value={customSize}
                   onChange={(event) => {
                     setCustomSize(event.target.value);
@@ -529,6 +569,23 @@ export function CircleCropTool({
                   }}
                 />
               </div>
+            </Field>
+            <Field
+              label={t.borderToggle}
+              htmlFor="crop-border"
+              value={<span>{borderOn === "on" ? t.borderOn : t.borderOff}</span>}
+            >
+              <span className="ss-select-wrap">
+                <select
+                  id="crop-border"
+                  data-tool-input="border"
+                  value={borderOn}
+                  onChange={(event) => setBorderOn(event.target.value)}
+                >
+                  <option value="off">{t.borderOff}</option>
+                  <option value="on">{t.borderOn}</option>
+                </select>
+              </span>
             </Field>
             <Field
               label={t.borderColor}
@@ -550,7 +607,7 @@ export function CircleCropTool({
                 spellCheck={false}
                 autoComplete="off"
                 placeholder={t.borderPlaceholder}
-                data-tool-input="border-color"
+                data-tool-input="borderColor"
                 value={borderColor}
                 onChange={(event) => setBorderColor(event.target.value)}
               />
@@ -560,10 +617,10 @@ export function CircleCropTool({
                 id="crop-border-width"
                 type="number"
                 inputMode="numeric"
-                min={0}
-                max={1024}
+                min={1}
+                max={20}
                 step={1}
-                data-tool-input="border-width"
+                data-tool-input="borderThickness"
                 value={borderWidth}
                 onChange={(event) => setBorderWidth(event.target.value)}
               />
@@ -583,7 +640,7 @@ export function CircleCropTool({
 
         {dims && circle ? (
           <div className="ss-tool-part">
-            <div ref={stageRef} className="crop-stage checkerboard">
+            <div ref={stageRef} className="crop-stage" data-canvas-stage>
               <canvas
                 ref={canvasRef}
                 className="crop-canvas"
@@ -604,17 +661,46 @@ export function CircleCropTool({
                 id="crop-zoom"
                 className="ss-slider"
                 type="range"
-                min={10}
-                max={100}
+                min={MIN_ZOOM}
+                max={MAX_ZOOM}
                 step={1}
-                value={zoomPct}
+                value={Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoomPct))}
                 onChange={onZoom}
                 aria-valuetext={`${zoomPct}%`}
+                data-tool-input="zoom"
               />
               <output className="crop-value" htmlFor="crop-zoom">
                 {zoomPct}
                 {t.zoomUnit}
               </output>
+            </div>
+            <div className="crop-offset-row">
+              <label htmlFor="crop-offset-x">{t.offsetX}</label>
+              <input
+                id="crop-offset-x"
+                className="cc-offset-input"
+                type="number"
+                inputMode="numeric"
+                min={-100}
+                max={100}
+                step={1}
+                data-tool-input="offsetX"
+                value={offsetReadout("x")}
+                onChange={(event) => setOffset("x", event.target.value)}
+              />
+              <label htmlFor="crop-offset-y">{t.offsetY}</label>
+              <input
+                id="crop-offset-y"
+                className="cc-offset-input"
+                type="number"
+                inputMode="numeric"
+                min={-100}
+                max={100}
+                step={1}
+                data-tool-input="offsetY"
+                value={offsetReadout("y")}
+                onChange={(event) => setOffset("y", event.target.value)}
+              />
             </div>
             <p className="crop-hint">{t.canvasHint}</p>
             {fileName ? (

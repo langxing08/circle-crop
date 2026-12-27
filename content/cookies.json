@@ -1,36 +1,63 @@
 {
-  "title": "Cookie Policy – Circle Crop",
-  "description": "How Circle Crop handles cookies and local storage. Your images stay in your browser and nothing is uploaded, so only analytics cookies may be set.",
-  "h1": "Cookie Policy",
-  "heroText": "Circle Crop sets as few cookies as it can. Your images never leave your browser, and the crop itself uses no cookies at all.",
+  "title": "Cookies – Circle Crop",
+  "description": "How Circle Crop uses cookies and browser storage. The tool runs in your browser with nothing uploaded, so no image data is ever stored or tracked.",
+  "h1": "Cookies",
+  "heroText": "",
   "ctas": [
     {
-      "label": "Crop an image now",
+      "label": "Crop an image into a circle",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-we-use",
-      "title": "What this site stores",
-      "body": "When you crop an image into a circle with a border, the picture is processed in your browser and saved only if you choose to export it. Nothing is uploaded, so no image-related data reaches a server or a cookie."
+      "id": "cookies-we-use",
+      "title": "Cookies this site uses",
+      "body": "Circle Crop is a lightweight tool: you open the page, crop an image into a circle, and download it. The site sets no advertising or profiling cookies and runs no cross-site trackers. Any storage the site uses is limited to keeping the tool working in your browser, such as remembering your last chosen size preset."
     },
     {
-      "id": "analytics",
-      "title": "Analytics cookies",
-      "body": "The site may set small, anonymous analytics cookies to count visits and see which pages are used. These cookies record no image content, no email address and no identity. You can block or delete them in your browser settings, and the tool will still work exactly the same. Details of everything collected are in the [privacy policy](/privacy/)."
+      "id": "browser-storage",
+      "title": "Browser storage, not servers",
+      "body": "Your cropped image never becomes data on our side. Because nothing is uploaded, the tool keeps no copies of your logo, avatar, or photo — the transparent PNG you export goes straight from your browser to your device. Site preferences, if any, are stored locally on your device and can be cleared at any time from your browser settings."
     },
     {
-      "id": "your-controls",
-      "title": "Your choices",
-      "body": "Clearing your browser's cookies and site data removes everything this site has stored. Because cropping a webp, a JPEG or a transparent background PNG never contacts a server, clearing storage cannot affect any image you have cropped or exported."
+      "id": "third-parties",
+      "title": "Third parties",
+      "body": "The site aims to keep third-party requests to a minimum. If an analytics or hosting service ever sets a cookie, this page will list it here with its purpose. Nothing is uploaded from your images to any third party."
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies in your browser",
+      "body": "Every browser lets you block or delete cookies in its settings. Blocking site storage does not break the tool: cropping runs locally, so a circle crop of any aspect ratio, an oval crop, or a transparent-background export works the same with all storage cleared."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If this site's cookie use changes, this page is updated first. Check back here for the current list; the date below shows the latest revision."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Circle Crop track my images?",
+      "answer": "No. The tool runs entirely in your browser and nothing is uploaded, so there is no image data to track. The file you crop stays on your device from start to download."
+    },
+    {
+      "question": "Do I need to accept cookies to use the tool?",
+      "answer": "No. Cropping works with cookies blocked entirely. The tool needs no account and stores no image, so the circle crop works the same either way."
+    },
+    {
+      "question": "Can I delete what the site stores?",
+      "answer": "Yes. Any stored preference lives in your own browser, not on a server. Clearing your browser's site data removes it. Your images were never stored in the first place."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy – Circle Crop",
-    "url": "https://site.example/cookies/"
+    "name": "Cookies – Circle Crop",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Circle Crop"
+    }
   }
 }

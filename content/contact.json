@@ -1,44 +1,53 @@
 {
-  "title": "Contact Circle Crop",
-  "description": "Reach the person who runs Circle Crop: report a wrong result, suggest a missing feature, or send a privacy question through the message form.",
-  "h1": "Contact",
-  "heroText": "",
+  "title": "Contact Circle Crop – send a message about the tool",
+  "description": "Write to Circle Crop about a result that looks wrong, a missing size or format, or a privacy request. Say what you did and what you expected.",
+  "h1": "Contact Circle Crop",
+  "heroText": "This page reaches the person who runs Circle Crop directly. Every message is read by the site's owner, and a reply comes through the same form.",
   "ctas": [],
   "sections": [
     {
-      "id": "write-to-us",
+      "id": "write-about",
       "title": "What to write about",
-      "body": "The form below reaches the person who runs this site, and every message is read. Whatever you write, include the page you were on and what you did, so the message can be acted on.",
+      "body": "Any question about the tool is welcome, and these come up most. If the job is a straightforward transparent circle, the [circle crop PNG tool](/circle-crop-png/) already covers it — no message needed.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Tell us the image you started from and the result you expected, and we will check whether the crop, border or export size went wrong and fix it if it did."
+          "body": "Say what you uploaded, what you did, and what you expected instead. That is what makes a wrong result possible to check and fix."
         },
         {
-          "title": "A missing feature",
-          "body": "Say what you were trying to do and what you expected the tool to offer. Requests decide what gets built next."
+          "title": "A missing size, format or feature",
+          "body": "Describe the job you could not finish, in your own words."
         },
         {
-          "title": "A privacy or other question",
-          "body": "Privacy requests and anything else about how the site works come through the same form; see the [privacy policy](/privacy/) for what the tool does and does not keep."
+          "title": "A privacy request",
+          "body": "Ask what is kept about you, or ask for it to be deleted."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "What we cannot help with",
-      "body": "We cannot give legal advice about images you crop, confirm that you hold the rights to a picture, or recover a file you did not save: results are produced on your own device, and if you closed the page without downloading, the image is gone from our side too."
-    },
-    {
-      "id": "closing",
-      "title": "Elsewhere on the site",
-      "body": "Most questions about how the tool works are answered on the [home page](/) and its [circle PNG guide](/circle-crop-png/)."
+      "id": "what-this-site-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "A small tool site has real limits, and it is more honest to name them.",
+      "items": [
+        {
+          "title": "Recovering images",
+          "body": "Nothing you crop is stored here, so a closed tab means the image is gone. Start again from your own copy."
+        },
+        {
+          "title": "Rights disputes",
+          "body": "The site cannot judge who owns an image; its role ends at cropping. Privacy questions are covered on the [privacy page](/privacy/)."
+        },
+        {
+          "title": "Other sites' problems",
+          "body": "A question about another website or app is best asked there."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Contact – Circle Crop",
+    "headline": "Contact Circle Crop",
     "publisher": {
       "@type": "Organization",
       "name": "Circle Crop"

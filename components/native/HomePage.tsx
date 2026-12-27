@@ -8,12 +8,12 @@ import { renderInline, toPoints } from "./render-inline";
 
 /**
  * The home page. The tool is the first screen under one compact line; the
- * tool's own sample run (original square photo and the circle the tool cut
- * from it, produced end-to-end like a visitor's run) sits directly below it,
- * then the sections answer the visitor's questions in order — how the crop
- * works beside who it is for, the questions they ask, and one closing action
- * in the tool's own verb. Sections render in the approved copy's order; only
- * each known section's presentation is fixed here.
+ * approved drawing then answers the visitor's questions in order: how the
+ * crop works as the lead under the tool, a row that sets who it is for (the
+ * situation cards, each led by the site's ring glyph) beside the tool's own
+ * sample run (produced end-to-end like a visitor's run), the questions they
+ * ask, and one closing action in the tool's own verb. Sections render in the
+ * approved copy's order; only each known section's presentation is fixed here.
  */
 type HomeSection = NonNullable<NativeRouteProps["content"]["sections"]>[number];
 
@@ -22,8 +22,13 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
   const primary = content.ctas.find((cta) => cta.primary) ?? content.ctas[0];
   const secondary = content.ctas.find((cta) => cta !== primary && !cta.primary);
   const sections = content.sections ?? [];
-  const closing = sections.find((section) => section.id === "closing");
-  const body = sections.filter((section) => section !== closing);
+  const closing = sections.find(
+    (section) => section.id === "closing" || section.id === "start-cropping",
+  );
+  const leadSection = sections.find((section) => section.id === "how-it-works");
+  const rowSections = sections.filter(
+    (section) => section.id !== "how-it-works" && section !== closing,
+  );
 
   /**
    * The sample pair: the original square photo on the left, the tool's circle
@@ -73,8 +78,16 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
       </Section>
     ),
     "use-cases": (section) => (
-      <Section key={section.id} id={section.id} title={section.title}>
-        <Points items={toPoints(section.items ?? section.steps)} />
+      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
+        <div className="crop-cards">
+          {(section.items ?? []).map((item) => (
+            <article className="crop-card" key={item.title}>
+              <span className="crop-card-ring" aria-hidden="true" />
+              <h3>{item.title}</h3>
+              <p>{renderInline(item.body)}</p>
+            </article>
+          ))}
+        </div>
       </Section>
     ),
   };
@@ -90,15 +103,18 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             sampleName="dusk-lake-sample.jpg"
           />
         </HeroTool>
-        {sampleFigure}
-        <div className="crop-duo">
-          {body.map((section) =>
-            presentation[section.id]?.(section) ?? (
-              <Section key={section.id} id={section.id} title={section.title}>
-                {section.body ? <p>{renderInline(section.body)}</p> : null}
-              </Section>
-            ),
-          )}
+        {leadSection ? presentation["how-it-works"]?.(leadSection) : null}
+        <div className="crop-row">
+          <div className="crop-row-main">
+            {rowSections.map((section) =>
+              presentation[section.id]?.(section) ?? (
+                <Section key={section.id} id={section.id} title={section.title}>
+                  {section.body ? <p>{renderInline(section.body)}</p> : null}
+                </Section>
+              ),
+            )}
+          </div>
+          <aside className="crop-row-side">{sampleFigure}</aside>
         </div>
         {content.faq?.length ? (
           <Section id="questions" title={t.faqHeading}>

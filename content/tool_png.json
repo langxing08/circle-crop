@@ -1,0 +1,188 @@
+{
+  "title": "Circle Crop PNG – Free Transparent Circle PNG Maker",
+  "description": "Make a transparent circle PNG from any photo, free and without sign-up. Choose a preset or custom size, add an optional border, download in seconds.",
+  "h1": "Circle crop PNG maker",
+  "heroText": "This is [Circle Crop](/) set up for one job: a transparent circular PNG you can post or ship right away. Upload any photo, frame the part you want, and download with the corners fully transparent. The editor runs in your browser, so the file stays on your device, and it is free with no sign-up. The PNG you get drops onto any background without a white box around it.",
+  "ctas": [
+    {
+      "label": "Download a transparent PNG",
+      "href": "/circle-crop-png/",
+      "primary": true
+    },
+    {
+      "label": "Back to the main editor",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-export",
+      "title": "How to export",
+      "body": "From photo to finished file in four steps.",
+      "steps": [
+        {
+          "title": "Upload",
+          "body": "Bring in your jpg, png or webp image. Any shape works: the editor does not ask for a square."
+        },
+        {
+          "title": "Frame the circle",
+          "body": "Drag the circle over the subject and resize it until the framing looks right."
+        },
+        {
+          "title": "Choose the export size",
+          "body": "Pick a size preset, or type a custom size in pixels. The circle stays circular at any size."
+        },
+        {
+          "title": "Download",
+          "body": "Save the transparent PNG straight to your device. The corners stay transparent and nothing else is added."
+        }
+      ]
+    },
+    {
+      "id": "why-png",
+      "title": "Why PNG",
+      "body": "The transparent corners are the whole point of this format.",
+      "items": [
+        {
+          "title": "Transparency",
+          "body": "A PNG keeps the area outside the circle empty, so the image sits directly on whatever is behind it."
+        },
+        {
+          "title": "What a JPEG would do",
+          "body": "A JPEG has no transparency: the corners would be filled with solid color, usually white."
+        },
+        {
+          "title": "Smooth edges",
+          "body": "Export at the size you will actually display, and the edge stays smooth instead of fuzzy from upscaling."
+        }
+      ]
+    },
+    {
+      "id": "circle-border",
+      "title": "Circle border",
+      "body": "A border is optional, and it is drawn on the circle, not around a square.",
+      "items": [
+        {
+          "title": "Color",
+          "body": "Choose any color for the ring around the image."
+        },
+        {
+          "title": "Thickness",
+          "body": "Set how thick the ring is: thin for a subtle edge, thicker for a sticker look."
+        },
+        {
+          "title": "Same export",
+          "body": "The bordered result downloads as the same transparent PNG."
+        }
+      ]
+    },
+    {
+      "id": "sizes",
+      "title": "Size presets and custom sizes",
+      "body": "One size never fits every use.",
+      "items": [
+        {
+          "title": "Presets",
+          "body": "Built-in size presets cover the common avatar, icon and post sizes, so most jobs need no typing."
+        },
+        {
+          "title": "Custom",
+          "body": "Type any pixel size and the tool exports exactly that."
+        },
+        {
+          "title": "Small sizes",
+          "body": "For icons and favicons, export small; large exports stay available for prints and posters."
+        }
+      ]
+    },
+    {
+      "id": "get-your-png",
+      "title": "Get your PNG",
+      "body": "Frame it once and the file is yours in seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I upload a JPEG and still get a transparent PNG?",
+      "answer": "Yes. The JPEG opens normally, and the export is a PNG, so the corners come out transparent regardless of the file you started with."
+    },
+    {
+      "question": "Where are my images kept?",
+      "answer": "Nowhere. The crop runs in your browser and nothing is uploaded, so there is no copy of your image on this site. The [privacy page](/privacy/) has the details."
+    },
+    {
+      "question": "Why does the circle show a white square on some platforms?",
+      "answer": "Some apps convert uploads to JPEG and fill transparent areas with white. That happens after you post; the file you downloaded is still transparent."
+    },
+    {
+      "question": "Is there a watermark?",
+      "answer": "No. Exports carry nothing added by this site."
+    },
+    {
+      "question": "What if a size preset is missing?",
+      "answer": "Type the size you need as a custom export, or ask on the [contact page](/contact/) and the preset may be added."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Circle Crop PNG",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I upload a JPEG and still get a transparent PNG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The JPEG opens normally, and the export is a PNG, so the corners come out transparent regardless of the file you started with."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are my images kept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nowhere. The crop runs in your browser and nothing is uploaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the circle show a white square on some platforms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Some apps convert uploads to JPEG and fill transparent areas with white. That happens after you post; the file you downloaded is still transparent."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Exports carry nothing added by this site."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a size preset is missing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Type the size you need as a custom export, or ask on the contact page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

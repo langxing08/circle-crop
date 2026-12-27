@@ -1,30 +1,69 @@
 {
-  "title": "Privacy Policy – Circle Crop",
-  "description": "How Circle Crop handles your data: images are processed in your own browser, nothing is uploaded or stored, and no tracking cookies are used.",
-  "h1": "Privacy policy",
-  "heroText": "",
+  "title": "Circle Crop privacy – your images never leave your device",
+  "description": "Circle Crop processes images entirely in your browser: nothing is uploaded, nothing is stored, and the contact form is the only message the site keeps.",
+  "h1": "Circle Crop privacy",
+  "heroText": "This page explains what happens to the things you give this site. The short version: your images never leave your device, and the only information the site keeps is a message you send through the contact form.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-process",
-      "title": "What the tool processes",
-      "body": "Circle Crop is a browser tool: every crop, border and export happens on your own device. Images you open in the tool are never uploaded to a server, never stored by us, and never seen by anyone but you. Closing the page or loading a new image leaves nothing behind on our side, because nothing was sent to us in the first place."
+      "id": "what-stays-on-your-device",
+      "title": "What stays on your device",
+      "body": "Your images are processed by your own browser, on your own device. They are never uploaded to a server, and no copy remains when you close the page.",
+      "items": [
+        {
+          "title": "Nothing uploaded",
+          "body": "The crop is done by the browser you are using, so the file never crosses the network."
+        },
+        {
+          "title": "Nothing stored",
+          "body": "Close the tab and the image is gone; the site holds no gallery and no history."
+        },
+        {
+          "title": "No accounts",
+          "body": "There is no sign-up, so the site never collects an email address or a name to use the tool."
+        }
+      ]
     },
     {
-      "id": "cookies",
-      "title": "Cookies and tracking",
-      "body": "The site sets no advertising or tracking cookies and runs no cross-site trackers. Only what the page itself needs to work is kept in your browser, and clearing your browser's data removes it. Details of what each cookie category does sit on the [cookies page](/cookies/)."
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (sizes, settings, timing) so the tool can be improved; no copy of your image exists on any server, and closing the tab is the end of it."
+    },
+    {
+      "id": "contact-messages",
+      "title": "Messages you send",
+      "body": "The contact form is the only information this site keeps.",
+      "items": [
+        {
+          "title": "What it keeps",
+          "body": "The message you write, plus whatever you put in it, so the site can reply."
+        },
+        {
+          "title": "How long",
+          "body": "Only as long as it takes to answer you, then it is deleted."
+        }
+      ]
     },
     {
       "id": "your-rights",
-      "title": "Your rights and questions",
-      "body": "Because the tool keeps no data about you, there is ordinarily nothing to access, correct or delete. If you believe otherwise, or have a privacy question, write to us through the form on the [contact page](/contact/) and describe what you saw and when. The [terms of service](/terms/) cover the rules for using the site."
+      "title": "Your rights and this site",
+      "body": "You can ask what is kept about you, ask for it to be deleted, or question these rules at any time through the [contact page](/contact/).",
+      "items": [
+        {
+          "title": "Independent site",
+          "body": "Circle Crop is an independent site run by its owner, and it is not affiliated with any platform or brand named on it. The [terms page](/terms/) states this in full."
+        },
+        {
+          "title": "Cookies",
+          "body": "The pages work without advertising or tracking cookies. The [cookie notice](/cookies/) explains what remains."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Privacy policy – Circle Crop",
+    "headline": "Circle Crop privacy",
     "publisher": {
       "@type": "Organization",
       "name": "Circle Crop"

@@ -1,16 +1,16 @@
 {
-  "title": "Circle Crop – Crop Images into Circles Online",
-  "description": "Crop an image into a circle online, free and with no sign-up. Add a circle border, pick a size preset, and export a transparent PNG right in your browser.",
-  "h1": "Circle Crop",
-  "heroText": "Crop an image into a circle and download it as a transparent PNG, right here on this page. It is free, needs no account, and runs entirely in your browser: your picture never leaves your device. Add an optional circle border, pick a preset or custom size, and the result is ready in seconds.",
+  "title": "Circle Crop – Crop Any Image Into a Circle Online",
+  "description": "Crop any image into a circle in your browser. Resize and drag the circle, add an optional border, and download a transparent PNG. Free, no sign-up.",
+  "h1": "Circle crop your image",
+  "heroText": "Circle Crop turns any photo — square, portrait or landscape — into a clean circle in your browser. Drag the circle to pick the exact area, resize it to frame the subject, add an optional border, and download the result as a transparent PNG. Nothing is uploaded: the crop runs on your device, so your image never leaves it. Free, with no sign-up. For a finished, ready-to-post file, open the [circle crop PNG tool](/circle-crop-png/).",
   "ctas": [
     {
-      "label": "Crop an image into a circle",
+      "label": "Crop an image now",
       "href": "/",
       "primary": true
     },
     {
-      "label": "Export a transparent circle PNG",
+      "label": "Make a transparent PNG",
       "href": "/circle-crop-png/",
       "primary": false
     }
@@ -18,68 +18,72 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the circle crop works",
-      "body": "Three steps take a picture on your device to a finished round image, and nothing is fixed until you download: every setting can be changed again.",
+      "title": "How it works",
+      "body": "Four steps, no learning curve, and every step runs on your device. The whole job takes under a minute.",
       "steps": [
         {
-          "title": "Add your image",
-          "body": "Drop a file onto the tool or choose one from your device. Any shape works — square, portrait or landscape — and a 12-megapixel phone photo is as welcome as a small avatar. The picture opens straight in the editor and never leaves your device."
+          "title": "Upload your image",
+          "body": "Bring in a jpg, png or webp file from your device. Square, portrait or landscape all work; the editor does not ask for a square."
         },
         {
-          "title": "Frame the circle",
-          "body": "Drag the circle to place its centre — the arrow keys move it too — and set the circle size slider until it holds exactly the part of the picture you want. Turn on a border and pick its colour and thickness; the preview updates as you adjust."
+          "title": "Position the circle",
+          "body": "Drag the circle to the area you want and pull its edge to make it bigger or smaller. You see exactly what the export will contain."
         },
         {
-          "title": "Export the round image",
-          "body": "Pick a size preset — 256, 512, 1024 or 2048 pixels — or type a custom value, then download a transparent PNG. Everything outside the circle stays clear, so the round image drops onto any background without a white box."
+          "title": "Add a border, if you want one",
+          "body": "Pick a color and a thickness, or skip this step. The border follows the circle exactly."
+        },
+        {
+          "title": "Download the PNG",
+          "body": "Export at a preset or custom size with transparent corners, straight to your device."
         }
       ]
     },
     {
       "id": "use-cases",
-      "title": "What people use it for",
-      "body": "Most pictures that end up in a round frame start as a square or rectangle. Cutting the circle yourself is the only way to control what shows inside it.",
+      "title": "What people crop into circles",
+      "body": "A circular image is the standard shape in many places, and these are the jobs visitors bring here most. If yours is missing, ask on the [contact page](/contact/).",
       "items": [
         {
-          "title": "Round profile pictures",
-          "body": "Avatars on social media, chat apps and forums are shown as circles. A dedicated profile picture crop keeps your face centred instead of trusting the app's automatic cut."
+          "title": "Profile picture",
+          "body": "Most platforms crop avatars to a circle. Crop your photo to the shape they will actually show, so the framing is yours, not theirs."
         },
         {
-          "title": "Posts and slides",
-          "body": "A circular cutout lifts a photo out of a busy layout on social media, in a deck or on a website. Because the export is a transparent PNG, it sits on any background without a white box around it."
+          "title": "Social media posts",
+          "body": "A circle with transparent corners sits cleanly on any post background, next to round avatars in the feed."
         },
         {
-          "title": "Badges, logos and stickers",
-          "body": "Add a circle border to turn a square logo into a round badge, or cut a clean circle for a sticker. A plain JPEG cannot hold the transparent edge; PNG does."
+          "title": "Logos and stickers",
+          "body": "Put a logo, badge or sticker on a transparent circle and it drops onto slides, packaging mock-ups or chats without a white box around it."
+        },
+        {
+          "title": "Icons and favicons",
+          "body": "Export at a small pixel size and the same circle works as an app icon or favicon."
         }
       ]
     },
     {
-      "id": "closing",
-      "title": "Ready when you are",
-      "body": "Need the result specifically as a transparent PNG in a chosen size? The [circle crop PNG](/circle-crop-png/) page sets the tool up for it. Otherwise [crop an image into a circle now](#tool) — the tool is at the top of this page, free and without sign-up."
+      "id": "start-cropping",
+      "title": "Start cropping",
+      "body": "Your image is one drag away from a clean circle."
     }
   ],
   "faq": [
     {
-      "question": "Is the circle crop tool really free?",
-      "answer": "Yes. Every feature on the page is free: cropping, the optional border, the size presets and the transparent PNG export. There is no account, no watermark and no limit on how many images you crop."
+      "question": "What file formats can I upload?",
+      "answer": "Jpg, png and webp all open in the editor. The result is always a PNG, because only PNG keeps the corners transparent."
     },
     {
-      "question": "Does my image get uploaded anywhere?",
-      "answer": "No. The whole job runs in your browser on your own device, so the picture never leaves it. Nothing is stored, and there is nothing to delete later because nothing was sent anywhere."
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The same editor runs in a phone browser: drag the circle with your finger, then download. There is no app to install."
     },
     {
-      "question": "Does the picture have to be square?",
-      "answer": "No. The tool accepts any image shape and size, from a small avatar to a full-resolution phone photo. The circle is independent of the source proportions: drag its centre and set its size until the frame holds what you want, then export."
+      "question": "Can I use the cropped image anywhere?",
+      "answer": "The image is yours, and the crop changes nothing about your rights to it. The [terms page](/terms/) covers the details."
     },
     {
-      "question": "What formats can I export?",
-      "answer": "The tool exports a transparent PNG in a preset (256, 512, 1024 or 2048 pixels) or any custom size you type — the details are on the [circle PNG page](/circle-crop-png/). Formats without transparency, like JPEG, would fill the area outside the circle with a solid color instead."
-    },
-    {
-      "question": "Can I add a border to the circle?",
-      "answer": "Yes. Turn the border on, pick its colour and set the thickness, and the preview shows exactly how the finished round image will look before you download."
+      "question": "Do you use cookies?",
+      "answer": "The pages work without advertising or tracking cookies. The [cookie notice](/cookies/) explains what remains."
     }
   ],
   "schema": {
@@ -89,47 +93,46 @@
         "@type": "SoftwareApplication",
         "name": "Circle Crop",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any (runs in the browser)",
+        "operatingSystem": "Any modern browser",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        },
-        "description": "Free online tool that crops an image into a circle with an optional border and exports a transparent PNG in a preset or custom size, entirely in the visitor's browser."
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is the circle crop tool really free?",
+            "name": "What file formats can I upload?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every feature on the page is free: cropping, the optional border, the size presets and the transparent PNG export. There is no account, no watermark and no limit on how many images you crop."
+              "text": "Jpg, png and webp all open in the editor. The result is always a PNG, because only PNG keeps the corners transparent."
             }
           },
           {
             "@type": "Question",
-            "name": "Does my image get uploaded anywhere?",
+            "name": "Does it work on a phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The whole job runs in your browser on your own device, so the picture never leaves it."
+              "text": "Yes. The same editor runs in a phone browser: drag the circle with your finger, then download. There is no app to install."
             }
           },
           {
             "@type": "Question",
-            "name": "What formats can I export?",
+            "name": "Can I use the cropped image anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The tool exports a transparent PNG in a preset or custom pixel size."
+              "text": "The image is yours, and the crop changes nothing about your rights to it."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I add a border to the circle?",
+            "name": "Do you use cookies?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. You can give the circle a border of your chosen color and thickness before you export."
+              "text": "The pages work without advertising or tracking cookies."
             }
           }
         ]

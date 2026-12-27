@@ -7,7 +7,7 @@
    (imported first, by app/layout.tsx and components/Layout.tsx) sets the
    page's lines, spacing and type scale. The block below is the Tailwind
    theme mapping: our token names to Tailwind's. The values themselves —
-   "ring on rose": a rose field, a white bench card, one raspberry ring. */
+   "ring on marigold": a marigold field, a white bench card, one deep-teal ring. */
 
 @theme inline {
   --color-background: var(--background);
@@ -40,15 +40,7 @@
   --radius-control: var(--radius-control);
 }
 
-/* ---------- The site's look (Circle Crop: ring on rose) ---------- */
-
-@font-face {
-  font-family: "Karla";
-  src: url("/fonts/karla.woff2") format("woff2");
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-}
+/* ---------- The site's look (Circle Crop: ring on marigold) ---------- */
 
 @font-face {
   font-family: "Gantari";
@@ -59,19 +51,22 @@
 }
 
 :root {
-  --background: #f7e9ee;
+  --background: #ffc94d;
   --surface: #ffffff;
-  --surface-alt: #efdce6;
-  --text: #2b1420;
-  --text-muted: #7a5568;
-  --line: #d9c3cd;
-  --accent: #b01250;
+  --surface-alt: #ffe59a;
+  --text: #241d0e;
+  --text-muted: #5c5340;
+  --text-quiet: #5c5340;
+  --line: #e0b23e;
+  --accent: #0b5351;
   --on-accent: #ffffff;
-  --accent-soft: rgba(176, 18, 80, 0.1);
-  --accent-line: rgba(176, 18, 80, 0.35);
-  --secondary: #14555a;
-  --secondary-soft: rgba(20, 85, 90, 0.1);
-  --secondary-line: rgba(20, 85, 90, 0.35);
+  --accent-soft: rgba(11, 83, 81, 0.1);
+  --accent-line: rgba(11, 83, 81, 0.35);
+  --secondary: #0b5351;
+  --secondary-soft: rgba(11, 83, 81, 0.08);
+  --secondary-line: rgba(11, 83, 81, 0.3);
+  --checker: #f3ede0;
+  --checker-ink: #d9d2c2;
   --ok: #1b7a45;
   --ok-ink: #ffffff;
   --ok-soft: rgba(27, 122, 69, 0.12);
@@ -84,9 +79,10 @@
   --bad-ink: #ffffff;
   --bad-soft: rgba(179, 38, 30, 0.1);
   --bad-line: rgba(179, 38, 30, 0.4);
-  --radius: 14px;
+  --radius: 10px;
+  --radius-lg: 16px;
   --radius-control: 10px;
-  --font-text: "Karla", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Gantari", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Gantari", var(--font-text), sans-serif;
   --ss-measure: 68ch;
 }
@@ -408,7 +404,7 @@ h1, h2, h3, h4 {
    (.ss-section:not(.ss-band) + .ss-section:not(.ss-band), (0,4,0)) strips
    the second column's top padding, which drops its heading a full padding
    step below its neighbour's. Outrank it and put it back. */
-.crop-duo > .ss-section:not(.ss-band) + .ss-section:not(.ss-band) {
+.crop-row-main > .ss-section:not(.ss-band) + .ss-section:not(.ss-band) {
   padding-block-start: var(--ss-section);
 }
 .cc-doc p,
@@ -677,9 +673,10 @@ a.ss-primary {
   font-size: var(--step-1) !important;
   line-height: 1.45 !important;
 }
-/* The duo of sections under the home tool sits on the feature line like every
-   other block (the kit's :has(> .ss-lines) rule otherwise spans it full-bleed). */
-.crop-duo {
+/* The row under the home tool (situation cards and the sample figure) sits
+   on the feature line like every other block (the kit's :has(> .ss-lines)
+   rule otherwise spans it full-bleed). */
+.crop-row {
   grid-column: feature;
 }
 /* Sample frames: the picture gets its own painted box so the label never sits
@@ -695,4 +692,198 @@ a.ss-primary {
   inline-size: 100%;
   block-size: auto;
   border-radius: 0;
+}
+
+/* The transparency checker: warm-gray squares behind anything that shows
+   through (the sample's clear frame, the alpha figure's left half). */
+.checkerboard {
+  background-image: conic-gradient(
+    var(--checker-ink) 25%,
+    var(--checker) 0 50%,
+    var(--checker-ink) 0 75%,
+    var(--checker) 0
+  );
+  background-size: 16px 16px;
+}
+
+/* ---------- Sample figure, home row, situation cards, alpha figure ---------- */
+
+/* The sample figure (the tool's own before/after run): two labelled frames,
+   a caption and the credit under them. */
+.crop-sample {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.crop-sample-frames {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.crop-sample-frame {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.crop-sample-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.crop-figure-caption {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.crop-figure-credit {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* The sample figure on the row's right column: at the column's width. */
+.crop-row-side .crop-sample {
+  margin: 0;
+}
+
+/* The row: the situation cards left (7), the sample figure right (5). */
+.crop-row {
+  display: grid;
+  gap: var(--space-l);
+  align-items: start;
+}
+@media (min-width: 64rem) {
+  .crop-row {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-xl);
+  }
+}
+
+/* The situation cards, each led by the site's one glyph, the ring. */
+.crop-cards {
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 40em) {
+  .crop-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.crop-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.crop-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+.crop-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.crop-card-ring {
+  display: inline-block;
+  inline-size: 14px;
+  block-size: 14px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  margin-block-end: 10px;
+}
+
+/* The ring controls under the stage: zoom and the offset fields that follow
+   the drag. */
+.crop-offset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 10px;
+}
+.crop-offset-row label {
+  font-weight: 600;
+}
+.cc-offset-input {
+  inline-size: 6.5ch;
+}
+
+/* The transparency figure: the tool's own circle output over a checkerboard
+   and a solid ground, the corners clear on both. */
+.crop-alpha-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--checker);
+}
+.crop-alpha-half {
+  display: block;
+}
+.crop-alpha-half.crop-alpha-solid {
+  background: var(--accent);
+}
+.crop-alpha-ring {
+  position: absolute;
+  inset: 3%;
+  inline-size: 94%;
+  block-size: 94%;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2.5;
+}
+.crop-alpha-stage img {
+  position: absolute;
+  inset: 3%;
+  inline-size: 94%;
+  block-size: 94%;
+}
+
+/* The PNG page's size table: a true table on desktop; on a phone each row
+   becomes a labelled block. */
+.cc-size-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.cc-size-table th,
+.cc-size-table td {
+  text-align: left;
+  padding: 8px 12px 8px 0;
+  border-block-end: 1px solid var(--line);
+}
+.cc-size-table thead th {
+  font-weight: 700;
+}
+.cc-size-table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 40em) {
+  .cc-size-table thead {
+    display: none;
+  }
+  .cc-size-table,
+  .cc-size-table tbody,
+  .cc-size-table tr,
+  .cc-size-table th,
+  .cc-size-table td {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+  .cc-size-table tr {
+    padding: 10px 0;
+    border-block-end: 1px solid var(--line);
+  }
+  .cc-size-table td::before {
+    content: attr(data-th) ": ";
+    font-weight: 600;
+  }
 }

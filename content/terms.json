@@ -1,57 +1,83 @@
 {
-  "title": "Terms of Service – Circle Crop",
-  "description": "Terms for using Circle Crop, a free browser tool that crops images into circles. Read the rules that apply when nothing is uploaded.",
-  "h1": "Terms of Service",
-  "heroText": "Circle Crop is a free tool that crops an uploaded image into a circle, optionally with a border, and exports it as a transparent PNG in your browser. These terms explain what you may do with it and what you keep.",
+  "title": "Terms of Use – Circle Crop",
+  "description": "The rules for using Circle Crop, the free browser tool that crops images into circles. Nothing is uploaded; you keep full rights to your own images.",
+  "h1": "Terms of Use",
+  "heroText": "",
   "ctas": [
     {
-      "label": "Crop an image now",
+      "label": "Crop an image into a circle",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "using-the-tool",
-      "title": "Using the tool",
-      "body": "Anyone may use Circle Crop free of charge, without an account. The tool runs entirely in your browser: nothing is uploaded to a server, and every crop happens on your own device."
+      "id": "what-this-covers",
+      "title": "What these terms cover",
+      "body": "These terms govern your use of Circle Crop, a free online tool that crops any image into a circle, oval, or other rounded shape. By using the site you accept them."
     },
     {
-      "id": "your-images",
-      "title": "Your images",
-      "body": "You keep every right to the images you crop. The site never receives, stores or copies them. If you crop a photo of yourself into an avatar, or turn a logo into a circle crop, you are still the owner of that file and responsible for having the right to use it."
+      "id": "how-the-tool-works",
+      "title": "How the tool works",
+      "body": "Circle Crop runs entirely in your browser. Your image is processed on your own device and nothing is uploaded to a server. Because no file is collected, we never see, store, or share the images you crop — whether that is a logo, an avatar, a portrait for a Discord avatar size preset, or a photo of any aspect ratio.",
+      "items": [
+        {
+          "title": "Your images stay yours",
+          "body": "You keep every right to the files you crop, whether you start from a JPEG, a WebP, or a PNG. The transparent PNG file you export is yours alone."
+        },
+        {
+          "title": "No accounts",
+          "body": "Circle Crop is free and needs no sign-up, subscription, or account of any kind."
+        }
+      ]
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Do not use the tool on images you have no right to process, and do not use an exported image to impersonate a person, a brand or an organisation. Nominative use of a product name, such as cropping an oval crop from a screenshot to explain something about it, is up to you to assess against the rights holder's terms."
+      "body": "Only crop images you have the right to use. Before you crop someone else's photo, a brand's logo, or artwork found online, check that your use is permitted by its owner or license. Using the tool does not grant you rights to any image you did not create or license."
     },
     {
       "id": "export-formats",
-      "title": "Exports and sizes",
-      "body": "The tool exports a transparent PNG; webp and JPEG images you upload are supported as inputs. Preset and custom sizes are offered for common jobs, such as a discord avatar size or a profile picture, but the site does not guarantee any third party will accept a particular export."
+      "title": "Export formats and outputs",
+      "body": "The tool exports a transparent background PNG in a preset or custom size, with an optional border in a color and thickness you choose. Output options are described on the tool page and may be updated; we do not promise a specific format beyond what the current tool offers."
     },
     {
       "id": "no-warranty",
       "title": "No warranty",
-      "body": "Circle Crop is provided as is, with no promise of availability, fitness for a particular purpose or freedom from errors. If a result looks wrong, tell us through the form on the [contact page](/contact/) and we will look into it."
+      "body": "Circle Crop is provided as is, without warranties of any kind. We do not guarantee that the tool will be available at all times, that every image or browser will work, or that results will fit every purpose. You use the site at your own risk."
+    },
+    {
+      "id": "liability",
+      "title": "Limitation of liability",
+      "body": "To the fullest extent the law allows, the site's owner is not liable for any loss or damage arising from your use of Circle Crop, including any claim about the images you crop or the files you export."
     },
     {
       "id": "changes",
       "title": "Changes to these terms",
-      "body": "These terms may be updated as the tool changes. The date at the top of this page shows the current version. Continued use after a change means you accept the updated terms. How the site handles data is described in the [privacy policy](/privacy/)."
+      "body": "These terms may be updated as the tool changes. The date of the current version appears below; continued use of the site after a change means you accept the updated terms."
     }
   ],
   "faq": [
     {
-      "question": "Do I need an account to accept these terms?",
-      "answer": "No. Circle Crop has no accounts, no subscriptions and no sign-in. Using the free tool in your browser is all there is, and these terms apply to that use."
+      "question": "Do I need an account to use Circle Crop?",
+      "answer": "No. Circle Crop is free and works without sign-up. Open the tool, choose your image, adjust the circle, and download the result. Nothing is uploaded, so there is nothing to sign in for."
+    },
+    {
+      "question": "Can I crop images I found online?",
+      "answer": "Only if you have the right to use them. The tool itself claims no rights over your images and grants you none over anyone else's. For logos or photos owned by others, get permission or check the license before you crop and reuse the result."
+    },
+    {
+      "question": "What file formats can I export?",
+      "answer": "The tool exports transparent PNG files, which keep a transparent background so your circle blends into any design. Export options are described on the tool page and may change as the tool is updated."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Service – Circle Crop",
-    "url": "https://site.example/terms/"
+    "name": "Terms of Use – Circle Crop",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Circle Crop"
+    }
   }
 }
