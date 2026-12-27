@@ -893,7 +893,9 @@
     }
   ],
   "footerNote": "Circle Crop is a free, independent tool. Your images are processed in your browser and never uploaded.",
+  "attribution": false,
   "analyticsTags": {
-    "ga4": "G-LP50X2CKTZ"
+    "ga4": "G-LP50X2CKTZ",
+    "clarity": "zzmtqk8in7"
   }
 }
