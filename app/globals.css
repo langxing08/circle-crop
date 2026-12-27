@@ -620,19 +620,19 @@ a.ss-primary {
   gap: 12px;
   margin: 0;
 }
-.cc-term-list > div {
+.cc-term-list li {
   display: grid;
   grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr);
   gap: 4px 16px;
 }
-.cc-term-list dt {
+.cc-term-list li strong {
   font-weight: 700;
 }
-.cc-term-list dd {
-  margin: 0;
+.cc-term-list li span {
+  min-width: 0;
 }
 @media (max-width: 40em) {
-  .cc-term-list > div {
+  .cc-term-list li {
     grid-template-columns: minmax(0, 1fr);
   }
 }
