@@ -8,6 +8,8 @@
 import "./frame.css";
 import "./globals.css";
 
+import AnalyticsTags from "@/components/AnalyticsTags";
+
 export const metadata = {
   // Native home pages can bypass PageRenderer. Stamp the shared layout once.
   other: { "shipsite-version": process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned" },
@@ -16,5 +18,11 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      {children}
+      {/* The owner's analytics tags: production builds only, mounts once in the body. */}
+      <AnalyticsTags />
+    </>
+  );
 }
