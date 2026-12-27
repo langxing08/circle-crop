@@ -337,6 +337,21 @@ h1, h2, h3, h4 {
     overflow-wrap: anywhere;
   }
 }
+/* Very narrow phones (320–360): the ready label "Export transparent PNG" plus
+   "Start over" exceed one row, so the row wraps — Export takes the line, the
+   quiet link sits under it. No label is ever cut off. */
+@media (max-width: 22.5rem) {
+  .crop-shell .crop-actions {
+    flex-wrap: wrap;
+  }
+  .crop-shell .crop-actions > .ss-action {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .crop-shell .crop-actions .quiet-link {
+    flex: 0 0 auto;
+  }
+}
 
 /* Border color: the hex field and its parsed swatch share one row. */
 .cc-color-row {
@@ -840,11 +855,14 @@ a.ss-primary {
 .crop-row {
   grid-column: feature;
 }
-/* Sections rendered inside the row keep the page's one content edge: the
-   kit's standalone .ss-container centres a narrower box inside its column
-   (a gutter on both sides), which would indent the row's headings a gutter
-   right of the edge every other block on the page reads from. */
+/* Sections rendered inside the row keep the page's one content edge. Two kit
+   facts meet here: a container is an item of its section's lines grid, so
+   inline-size: 100% resolves against the feature TRACK (the section width
+   minus one gutter each side), and the reading rules place that track one
+   gutter in. Placing the container on the full span puts its edge back on
+   x=120/16, the edge every other block on the page reads from. */
 .crop-row .ss-container {
+  grid-column: full !important;
   inline-size: 100% !important;
   max-inline-size: none !important;
   margin-inline: 0 !important;
