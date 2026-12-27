@@ -19,19 +19,19 @@
     {
       "id": "how-to-export",
       "title": "How to export",
-      "body": "From photo to finished file in four steps.",
+      "body": "From photo to finished file in four steps, all on one screen.",
       "steps": [
         {
           "title": "Upload",
-          "body": "Bring in your jpg, png or webp image. Any shape works: the editor does not ask for a square."
+          "body": "Bring in your jpg, png, webp or gif image. Any shape works: portrait, landscape or square — the editor does not ask for a square."
         },
         {
           "title": "Frame the circle",
-          "body": "Drag the circle over the subject and resize it until the framing looks right."
+          "body": "Drag the circle over the subject and set its size with the Zoom slider, from 10% to 400% of the shorter side. Offset X and Y fields let you type the exact position if you prefer numbers to dragging."
         },
         {
           "title": "Choose the export size",
-          "body": "Pick a size preset, or type a custom size in pixels. The circle stays circular at any size."
+          "body": "Pick a preset — 128, 256, 512 or 1024 pixels — or type a custom size from 16 to 4096. The circle stays circular at any size."
         },
         {
           "title": "Download",
@@ -69,7 +69,7 @@
         },
         {
           "title": "Thickness",
-          "body": "Set how thick the ring is: thin for a subtle edge, thicker for a sticker look."
+          "body": "Set how thick the ring is, from 1 to 20 pixels: thin for a subtle edge, thicker for a sticker look."
         },
         {
           "title": "Same export",
@@ -84,11 +84,11 @@
       "items": [
         {
           "title": "Presets",
-          "body": "Built-in size presets cover the common avatar, icon and post sizes, so most jobs need no typing."
+          "body": "Built-in presets cover the common avatar, icon and post sizes — 128, 256, 512 and 1024 pixels — so most jobs need no typing."
         },
         {
           "title": "Custom",
-          "body": "Type any pixel size and the tool exports exactly that."
+          "body": "Type any pixel size from 16 to 4096 and the tool exports exactly that."
         },
         {
           "title": "Small sizes",
@@ -112,6 +112,10 @@
       "answer": "Nowhere. The crop runs in your browser and nothing is uploaded, so there is no copy of your image on this site. The [privacy page](/privacy/) has the details."
     },
     {
+      "question": "Is this the same editor as the home page?",
+      "answer": "Yes — one tool, set up here for the transparent PNG. Searches like circle crop png, circle crop image, crop circle image or circle image crop all land on this editor: upload, frame the circle, pick a size, download."
+    },
+    {
       "question": "Why does the circle show a white square on some platforms?",
       "answer": "Some apps convert uploads to JPEG and fill transparent areas with white. That happens after you post; the file you downloaded is still transparent."
     },
@@ -121,7 +125,7 @@
     },
     {
       "question": "What if a size preset is missing?",
-      "answer": "Type the size you need as a custom export, or ask on the [contact page](/contact/) and the preset may be added."
+      "answer": "Type the size you need as a custom export from 16 to 4096 pixels, or ask on the [contact page](/contact/) and the preset may be added."
     }
   ],
   "schema": {
@@ -155,6 +159,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Nowhere. The crop runs in your browser and nothing is uploaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this the same editor as the home page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — one tool, set up here for the transparent PNG. Searches like circle crop png, circle crop image, crop circle image or circle image crop all land on this editor: upload, frame the circle, pick a size, download."
             }
           },
           {

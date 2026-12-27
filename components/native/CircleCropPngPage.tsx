@@ -53,7 +53,7 @@ export function CircleCropPngPage({ route, content, config }: NativeRouteProps) 
         />
       </div>
       <figcaption className="crop-figure-caption">{t.alphaCaption}</figcaption>
-      <p className="crop-figure-credit">{t.sampleCredit}</p>
+      <p className="crop-figure-credit" data-shipsite-example-credit>{t.sampleCredit}</p>
     </figure>
   );
 

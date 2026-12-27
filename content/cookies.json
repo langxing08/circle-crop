@@ -14,12 +14,12 @@
     {
       "id": "cookies-we-use",
       "title": "Cookies this site uses",
-      "body": "Circle Crop is a lightweight tool: you open the page, crop an image into a circle, and download it. The site sets no advertising or profiling cookies and runs no cross-site trackers. Any storage the site uses is limited to keeping the tool working in your browser, such as remembering your last chosen size preset."
+      "body": "Circle Crop is a lightweight tool: you open the page, crop an image into a circle, and download it. The site sets no advertising or profiling cookies and runs no cross-site trackers, and it writes no preferences of its own — nothing in your browser remembers your last crop."
     },
     {
       "id": "browser-storage",
       "title": "Browser storage, not servers",
-      "body": "Your cropped image never becomes data on our side. Because nothing is uploaded, the tool keeps no copies of your logo, avatar, or photo — the transparent PNG you export goes straight from your browser to your device. Site preferences, if any, are stored locally on your device and can be cleared at any time from your browser settings."
+      "body": "Your cropped image never becomes data on our side. Because nothing is uploaded, the tool keeps no copies of your logo, avatar, or photo — the transparent PNG you export goes straight from your browser to your device, and the site writes no preference into your browser's storage."
     },
     {
       "id": "third-parties",
@@ -29,7 +29,7 @@
     {
       "id": "managing-cookies",
       "title": "Managing cookies in your browser",
-      "body": "Every browser lets you block or delete cookies in its settings. Blocking site storage does not break the tool: cropping runs locally, so a circle crop of any aspect ratio, an oval crop, or a transparent-background export works the same with all storage cleared."
+      "body": "Every browser lets you block or delete cookies in its settings. Blocking site storage does not break the tool: cropping runs locally, so a circle crop of any aspect ratio or a transparent-background export works the same with all storage cleared."
     },
     {
       "id": "changes",

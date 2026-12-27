@@ -14,12 +14,12 @@
     {
       "id": "what-this-covers",
       "title": "What these terms cover",
-      "body": "These terms govern your use of Circle Crop, a free online tool that crops any image into a circle, oval, or other rounded shape. By using the site you accept them."
+      "body": "These terms govern your use of Circle Crop, a free online tool that crops any image into a circle — a round mask with transparent corners — entirely in your browser. By using the site you accept them."
     },
     {
       "id": "how-the-tool-works",
       "title": "How the tool works",
-      "body": "Circle Crop runs entirely in your browser. Your image is processed on your own device and nothing is uploaded to a server. Because no file is collected, we never see, store, or share the images you crop — whether that is a logo, an avatar, a portrait for a Discord avatar size preset, or a photo of any aspect ratio.",
+      "body": "Circle Crop runs entirely in your browser. Your image is processed on your own device and nothing is uploaded to a server. Because no file is collected, we never see, store, or share the images you crop — whether that is a logo, an avatar, or a portrait framed for a profile picture.",
       "items": [
         {
           "title": "Your images stay yours",
@@ -39,7 +39,7 @@
     {
       "id": "export-formats",
       "title": "Export formats and outputs",
-      "body": "The tool exports a transparent background PNG in a preset or custom size, with an optional border in a color and thickness you choose. Output options are described on the tool page and may be updated; we do not promise a specific format beyond what the current tool offers."
+      "body": "The tool exports a transparent PNG in a preset or custom size — presets 128, 256, 512 and 1024 pixels, custom sizes from 16 to 4096 — with an optional border in a color and thickness you choose. Output options are described on the tool page and may be updated; we do not promise a specific format beyond what the current tool offers."
     },
     {
       "id": "no-warranty",

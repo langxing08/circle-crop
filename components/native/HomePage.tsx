@@ -67,7 +67,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         </div>
       </div>
       <figcaption className="crop-figure-caption">{t.figureCaption}</figcaption>
-      <p className="crop-figure-credit">{t.sampleCredit}</p>
+      <p className="crop-figure-credit" data-shipsite-example-credit>{t.sampleCredit}</p>
     </figure>
   );
 

@@ -337,7 +337,7 @@ export function CircleCropTool({
     setState("error");
     customRef.current?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, dims]);
+  }, [ready, dims, effSize, borderPx, ringHex, circle, fileName]);
 
   async function exportPng() {
     const source = bitmapRef.current;
@@ -476,7 +476,7 @@ export function CircleCropTool({
 
   return (
     <section
-      className="ss-tool"
+      className="ss-tool crop-shell"
       data-capability="circle-crop-tool"
       data-operation="tool-spec"
       data-state={state}
@@ -498,10 +498,30 @@ export function CircleCropTool({
             if (file) void loadSource(file);
           }}
         >
-          <Dropzone
-            over={over}
-            choose={<span>{t.chooseImage}</span>}
-            file={
+          {!dims ? (
+            <Dropzone
+              over={over}
+              choose={<span>{t.chooseImage}</span>}
+              file={
+                <input
+                  ref={fileRef}
+                  id="crop-file"
+                  className="ss-file-input"
+                  type="file"
+                  accept={ACCEPT}
+                  data-tool-input="image"
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    if (file) void loadSource(file);
+                  }}
+                />
+              }
+            >
+              <span className="crop-file-name">{t.dropHint}</span>
+              <span className="crop-file-hint">{t.fileTypeHint}</span>
+            </Dropzone>
+          ) : (
+            <label className="crop-filebar">
               <input
                 ref={fileRef}
                 id="crop-file"
@@ -514,24 +534,15 @@ export function CircleCropTool({
                   if (file) void loadSource(file);
                 }}
               />
-            }
-          >
-            <span className="crop-file-name">{fileName ?? t.dropHint}</span>
-            <span className="crop-file-hint">{t.fileTypeHint}</span>
-          </Dropzone>
+              <span className="crop-filebar-name">{fileName}</span>
+              <span className="crop-filebar-replace">{t.replaceImage}</span>
+            </label>
+          )}
         </div>
 
         <div className="ss-tool-part">
           <Fields columns={2}>
-            <Field
-              label={t.exportSize}
-              htmlFor="crop-size"
-              value={
-                <span>
-                  {effSize >= MIN_CUSTOM ? effSize : "—"} {t.pixels}
-                </span>
-              }
-            >
+            <Field label={t.exportSize} htmlFor="crop-size">
               <div className="cc-size-row">
                 <span className="ss-select-wrap">
                   <select
@@ -568,11 +579,7 @@ export function CircleCropTool({
                 />
               </div>
             </Field>
-            <Field
-              label={t.borderToggle}
-              htmlFor="crop-border"
-              value={<span>{borderOn === "on" ? t.borderOn : t.borderOff}</span>}
-            >
+            <Field label={t.borderToggle} htmlFor="crop-border">
               <span className="ss-select-wrap">
                 <select
                   id="crop-border"
@@ -585,20 +592,9 @@ export function CircleCropTool({
                 </select>
               </span>
             </Field>
-            <Field
-              label={t.borderColor}
-              htmlFor="crop-border-color"
-              value={
-                <span className="cc-border-value">
-                  <span
-                    className="cc-swatch"
-                    style={{ background: borderHex ?? "transparent" }}
-                    aria-hidden="true"
-                  />
-                  {borderHex ? borderHex.toUpperCase() : "—"}
-                </span>
-              }
-            >
+            {borderOn === "on" ? (
+            <Field label={t.borderColor} htmlFor="crop-border-color">
+              <span className="cc-color-row">
               <input
                 id="crop-border-color"
                 type="text"
@@ -609,8 +605,19 @@ export function CircleCropTool({
                 value={borderColor}
                 onChange={(event) => setBorderColor(event.target.value)}
               />
+              <span className="cc-border-value">
+                <span
+                  className="cc-swatch"
+                  style={{ background: borderHex ?? "transparent" }}
+                  aria-hidden="true"
+                />
+                {borderHex ? borderHex.toUpperCase() : ""}
+              </span>
+              </span>
             </Field>
-            <Field label={t.borderWidth} htmlFor="crop-border-width" value={<span>{borderPx} {t.pixels}</span>}>
+            ) : null}
+            {borderOn === "on" ? (
+            <Field label={t.borderWidth} htmlFor="crop-border-width">
               <input
                 id="crop-border-width"
                 type="number"
@@ -623,6 +630,7 @@ export function CircleCropTool({
                 onChange={(event) => setBorderWidth(event.target.value)}
               />
             </Field>
+            ) : null}
           </Fields>
           {!customValid ? (
             <p className="crop-error" role="alert">
@@ -637,7 +645,7 @@ export function CircleCropTool({
         </div>
 
         {dims && circle ? (
-          <div className="ss-tool-part">
+          <div className="ss-tool-part crop-workbench">
             <div ref={stageRef} className="crop-stage" data-canvas-stage>
               <canvas
                 ref={canvasRef}
@@ -711,6 +719,7 @@ export function CircleCropTool({
           <PrimaryAction
             className={!ready ? "primary ss-primary-waiting" : "primary"}
             onClick={press}
+            aria-disabled={!ready}
           >
             {ready ? t.download : t.notReadyCta}
           </PrimaryAction>
@@ -721,9 +730,25 @@ export function CircleCropTool({
           ) : null}
         </div>
 
-        <p className="crop-status ss-status" data-tool-output data-state={state} role="status" aria-live="polite">
-          {statusText}
-        </p>
+        <div className="crop-statusline">
+          <p
+            className="crop-status ss-status"
+            data-tool-output
+            data-state={state}
+            role={state === "error" ? "alert" : "status"}
+            aria-live={state === "error" ? undefined : "polite"}
+          >
+            {statusText}
+          </p>
+          <button
+            type="button"
+            className="quiet-link crop-sample-btn"
+            data-shipsite-example
+            onClick={() => void loadSample()}
+          >
+            {t.trySample}
+          </button>
+        </div>
       </div>
     </section>
   );

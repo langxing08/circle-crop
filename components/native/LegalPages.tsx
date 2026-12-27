@@ -1,4 +1,4 @@
-import { Section } from "@/components/Layout";
+import { Faq, Section } from "@/components/Layout";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
@@ -17,7 +17,7 @@ function DocHead({ h1, lede, date }: { h1: string; lede: string; date?: string }
   return (
     <header className="page-head">
       <h1>{h1}</h1>
-      <p className="ss-lede">{renderInline(lede)}</p>
+      {lede ? <p className="ss-lede">{renderInline(lede)}</p> : null}
       {date ? <p className="cc-doc-date">{formatMessage(t.lastUpdated, { date })}</p> : null}
     </header>
   );
@@ -47,6 +47,15 @@ function LegalDoc({ route, content, config, updated }: NativeRouteProps & { upda
             ) : null}
           </Section>
         ))}
+        {content.faq?.length ? (
+          <Faq
+            items={content.faq.map((entry) => ({
+              question: entry.question,
+              answer: renderInline(entry.answer),
+              key: entry.question,
+            }))}
+          />
+        ) : null}
         {primary || secondary ? (
           <footer className="cc-doc-foot">
             <p className="cc-doc-ctas">
