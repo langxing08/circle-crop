@@ -896,6 +896,10 @@
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-LP50X2CKTZ",
-    "clarity": "zzmtqk8in7"
+    "clarity": "zzmtqk8in7",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "circlecropapp.com"
+    }
   }
 }
