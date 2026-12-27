@@ -19,8 +19,6 @@ type HomeSection = NonNullable<NativeRouteProps["content"]["sections"]>[number];
 
 export function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const primary = content.ctas.find((cta) => cta.primary) ?? content.ctas[0];
-  const secondary = content.ctas.find((cta) => cta !== primary && !cta.primary);
   const sections = content.sections ?? [];
   const closing = sections.find(
     (section) => section.id === "closing" || section.id === "start-cropping",
@@ -133,18 +131,9 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             title={closing.title}
             line={renderInline(closing.body)}
             action={
-              <>
-                {primary ? (
-                  <a className="ss-primary" href={primary.href}>
-                    {primary.label}
-                  </a>
-                ) : null}
-                {secondary ? (
-                  <a className="quiet-link" href={secondary.href}>
-                    {secondary.label}
-                  </a>
-                ) : null}
-              </>
+              <a className="ss-primary" href="#tool">
+                {t.notReadyCta}
+              </a>
             }
           />
         ) : null}

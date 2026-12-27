@@ -615,6 +615,14 @@ a.ss-primary {
   opacity: 0.72;
   cursor: pointer;
 }
+/* Before an image is chosen, choosing one is the tool's only available step:
+   the dropzone's choose control takes the primary fill and the download
+   button waits until an image is loaded. */
+.ss-tool-part[data-phase="upload"] .ss-file {
+  background: var(--accent, CanvasText);
+  border-color: var(--accent, CanvasText);
+  color: var(--on-accent, Canvas);
+}
 .cc-term-list {
   display: grid;
   gap: 12px;

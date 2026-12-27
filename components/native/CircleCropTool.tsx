@@ -486,6 +486,7 @@ export function CircleCropTool({
       <div className="ss-tool-body">
         <div
           className="ss-tool-part"
+          data-phase={!dims ? "upload" : undefined}
           onDragOver={(event) => {
             event.preventDefault();
             setOver(true);
@@ -716,13 +717,15 @@ export function CircleCropTool({
         ) : null}
 
         <div className="ss-tool-part crop-actions capability-actions">
-          <PrimaryAction
-            className={!ready ? "primary ss-primary-waiting" : "primary"}
-            onClick={press}
-            aria-disabled={!ready}
-          >
-            {ready ? t.download : t.notReadyCta}
-          </PrimaryAction>
+          {dims ? (
+            <PrimaryAction
+              className="primary"
+              onClick={press}
+              aria-disabled={!ready}
+            >
+              {t.download}
+            </PrimaryAction>
+          ) : null}
           {dims ? (
             <button type="button" className="quiet-link" onClick={startOver}>
               {t.startOver}
