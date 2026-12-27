@@ -32,7 +32,7 @@
     {
       "id": "contact-messages",
       "title": "Messages you send",
-      "body": "The contact form is the only information this site keeps.",
+      "body": "A message only exists if you send one through the contact form; here is what happens to it.",
       "items": [
         {
           "title": "What it keeps",

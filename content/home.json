@@ -5,14 +5,9 @@
   "heroText": "Circle Crop turns any photo — square, portrait or landscape — into a clean circle in your browser. Drag the circle to pick the exact area, resize it to frame the subject, add an optional border, and download the result as a transparent PNG. Nothing is uploaded: the crop runs on your device, so your image never leaves it. Free, with no sign-up. For a finished, ready-to-post file, open the [circle crop PNG tool.](/circle-crop-png/)",
   "ctas": [
     {
-      "label": "Crop an image now",
-      "href": "/",
+      "label": "Choose an image to crop",
+      "href": "#tool",
       "primary": true
-    },
-    {
-      "label": "Make a transparent PNG",
-      "href": "/circle-crop-png/",
-      "primary": false
     }
   ],
   "sections": [
@@ -21,11 +16,11 @@
       "id": "how-it-works",
       "steps": [
         {
-          "body": "Pick a jpg, png, webp or gif from your device — square, portrait or landscape, any aspect ratio. The editor opens it at its real size and nothing is uploaded.",
+          "body": "Pick a jpg, png, webp or gif from your device — square, portrait or landscape, any aspect ratio. The editor opens it at its real size.",
           "title": "Upload your image"
         },
         {
-          "body": "Drag the circle over the part you want to keep. Make it bigger or smaller with the Zoom slider (10–400% of the shorter side), nudge it with the arrow keys, or type exact Offset X and Y values — the drag and the fields drive the same circle. Double-click resets it. What you see is exactly what the export will contain.",
+          "body": "Drag the circle over the part you want to keep. Resize it with the Zoom slider or nudge it with the arrow keys — what you see is exactly what the export will contain. The full zoom range and exact offsets are covered in [the questions](#questions) below.",
           "title": "Position the circle"
         },
         {
