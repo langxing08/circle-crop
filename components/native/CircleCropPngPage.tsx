@@ -97,6 +97,26 @@ export function CircleCropPngPage({ route, content, config }: NativeRouteProps) 
         <Points ordered items={toPoints(section.steps ?? section.items)} />
       </Section>
     ),
+    "why-transparent-corners": (section) => (
+      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
+        <Points items={toPoints(section.items)} />
+      </Section>
+    ),
+    "three-steps": (section) => (
+      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
+        <Points ordered items={toPoints(section.steps)} />
+      </Section>
+    ),
+    "when-jpg-when-png": (section) => (
+      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
+        <Points items={toPoints(section.items)} />
+      </Section>
+    ),
+    "export-sizes": (section) => (
+      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
+        <Points items={toPoints(section.items)} />
+      </Section>
+    ),
     "why-png": (section) => (
       <Section
         key={section.id}
