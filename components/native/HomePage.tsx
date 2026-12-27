@@ -35,25 +35,29 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
     <figure className="crop-sample" data-shipsite-sample>
       <div className="crop-sample-frames">
         <div className="crop-sample-frame">
-          <img
-            src="/images/sample-source.jpg"
-            alt={t.sampleSourceAlt}
-            width={512}
-            height={512}
-            loading="lazy"
-            decoding="async"
-          />
+          <span className="crop-sample-media">
+            <img
+              src="/images/sample-source.jpg"
+              alt={t.sampleSourceAlt}
+              width={512}
+              height={512}
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
           <span className="crop-sample-label">{t.sampleBefore}</span>
         </div>
-        <div className="crop-sample-frame checkerboard">
-          <img
-            src="/images/sample-circle.png"
-            alt={t.figureAlt}
-            width={512}
-            height={512}
-            loading="lazy"
-            decoding="async"
-          />
+        <div className="crop-sample-frame">
+          <span className="crop-sample-media checkerboard">
+            <img
+              src="/images/sample-circle.png"
+              alt={t.figureAlt}
+              width={512}
+              height={512}
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
           <span className="crop-sample-label">{t.sampleAfter}</span>
         </div>
       </div>

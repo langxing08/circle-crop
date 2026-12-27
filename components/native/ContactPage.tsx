@@ -20,7 +20,7 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
-      <main id="main" className="cc-doc">
+      <main id="main" className="cc-doc cc-doc-form">
         <header className="page-head">
           <h1>{content.h1 ?? content.title}</h1>
           <p className="ss-lede">{renderInline(content.heroText)}</p>

@@ -373,13 +373,43 @@ h1, h2, h3, h4 {
   outline-offset: 1px;
 }
 
-/* ---------- Documents (privacy, terms, cookies) ---------- */
+/* ---------- Documents (privacy, terms, cookies, contact) ---------- */
 
-.cc-doc {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-l);
-  max-inline-size: min(100%, var(--ss-measure));
+/* The kit's long-read rail (frame.css:758+) turns any page carrying three
+   or more reading sections into a prose-plus-index grid capped at
+   var(--ss-measure). These documents render no PageIndex, so column 2 is
+   an empty 16rem, and the 68ch cap tracks the container's own font, so the
+   prose landed at 366px — a phone-wide column beside a phantom rail. These
+   pages are plain reading: keep the kit's base section layout (prose on the
+   content track, the 36px section inset, ≈61 characters a line) and retire
+   the rail. */
+@media (min-width: 64rem) {
+  .cc-doc .ss-section[data-reading] > .ss-container {
+    display: flex !important;
+    grid-column: content !important;
+    grid-template-columns: none !important;
+    inline-size: auto;
+    margin-inline: 0;
+  }
+}
+
+/* The contact form row and the documents' CTA foot are direct children of
+   the article, so they skip the section gutters their neighbours carry.
+   Give them the same inset so every block on a document page shares one
+   content edge. */
+.cc-doc .cc-form-row,
+.cc-doc .cc-doc-foot {
+  padding-inline: var(--ss-gutter);
+  max-inline-size: none;
+  margin-inline: 0;
+}
+
+/* Duo columns are grid siblings, not stacked ones: the kit's sibling rule
+   (.ss-section:not(.ss-band) + .ss-section:not(.ss-band), (0,4,0)) strips
+   the second column's top padding, which drops its heading a full padding
+   step below its neighbour's. Outrank it and put it back. */
+.crop-duo > .ss-section:not(.ss-band) + .ss-section:not(.ss-band) {
+  padding-block-start: var(--ss-section);
 }
 .cc-doc p,
 .cc-doc li,
@@ -621,4 +651,48 @@ a.ss-primary {
 }
 .ss-faq-item {
   border-block-end: 0;
+}
+
+/* ── Layout corrections ─────────────────────────────────────────────────────
+   The kit narrows a section that pairs a lead with a wide body child (its
+   "wide" treatment: a 64rem centred container and a step-2 title). This site
+   keeps one left edge and one title size instead: sections without a reading
+   body stay on the feature line, and the FAQ keeps its own measure column. */
+/* The kit narrows a section that pairs a lead with a plain flow body to a
+   64rem centred container with a step-2 title (app/frame.css "wide section").
+   This site keeps one left edge and one title size instead: sections without
+   a reading body stay on the feature line at the site's step-3 title, so the
+   site's own decisions carry !important over the kit's :has() chain. */
+.ss-section:not([data-reading]) > .ss-container {
+  inline-size: auto !important;
+  margin-inline: 0 !important;
+  max-inline-size: none !important;
+}
+.ss-section:not([data-reading]) > .ss-container > .ss-head > h2 {
+  font-size: var(--step-3) !important;
+  max-inline-size: 100% !important;
+  line-height: 1.15 !important;
+}
+.ss-section:not([data-reading]) > .ss-container > .ss-head > .ss-lead {
+  font-size: var(--step-1) !important;
+  line-height: 1.45 !important;
+}
+/* The duo of sections under the home tool sits on the feature line like every
+   other block (the kit's :has(> .ss-lines) rule otherwise spans it full-bleed). */
+.crop-duo {
+  grid-column: feature;
+}
+/* Sample frames: the picture gets its own painted box so the label never sits
+   on the checkerboard, and the round corners clip the box, not the PNG itself. */
+.crop-sample-media {
+  display: block;
+  inline-size: 100%;
+  line-height: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.crop-sample-media img {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: 0;
 }

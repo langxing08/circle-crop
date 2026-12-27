@@ -19,19 +19,19 @@
     {
       "id": "how-it-works",
       "title": "How the circle crop works",
-      "body": "Three short steps stand between the picture on your device and a finished round image. Nothing is final until you download, so you can adjust freely.",
+      "body": "Three steps take a picture on your device to a finished round image, and nothing is fixed until you download: every setting can be changed again.",
       "steps": [
         {
           "title": "Add your image",
-          "body": "Drop a file onto the tool or choose one from your device. The picture opens straight in the editor and stays there: every step runs in your browser, with no upload to any server."
+          "body": "Drop a file onto the tool or choose one from your device. Any shape works — square, portrait or landscape — and a 12-megapixel phone photo is as welcome as a small avatar. The picture opens straight in the editor and never leaves your device."
         },
         {
           "title": "Frame the circle",
-          "body": "Drag and zoom until the circle holds exactly the part of the picture you want. Turn on a circle border and pick its color and thickness if the result needs a ring around the edge."
+          "body": "Drag the circle to place its centre — the arrow keys move it too — and set the circle size slider until it holds exactly the part of the picture you want. Turn on a border and pick its colour and thickness; the preview updates as you adjust."
         },
         {
           "title": "Export the round image",
-          "body": "Pick a size preset or type your own pixel value, then download a transparent PNG. The area outside the circle stays clear, so the image drops cleanly onto any background."
+          "body": "Pick a size preset — 256, 512, 1024 or 2048 pixels — or type a custom value, then download a transparent PNG. Everything outside the circle stays clear, so the round image drops onto any background without a white box."
         }
       ]
     },
@@ -57,7 +57,7 @@
     {
       "id": "closing",
       "title": "Ready when you are",
-      "body": "The tool is at the top of this page, free and without sign-up. Need the result specifically as a circle PNG? That page sets the tool up for it: [Circle crop PNG](/circle-crop-png/)."
+      "body": "Need the result specifically as a transparent PNG in a chosen size? The [circle crop PNG](/circle-crop-png/) page sets the tool up for it. Otherwise [crop an image into a circle now](#tool) — the tool is at the top of this page, free and without sign-up."
     }
   ],
   "faq": [
@@ -70,12 +70,16 @@
       "answer": "No. The whole job runs in your browser on your own device, so the picture never leaves it. Nothing is stored, and there is nothing to delete later because nothing was sent anywhere."
     },
     {
+      "question": "Does the picture have to be square?",
+      "answer": "No. The tool accepts any image shape and size, from a small avatar to a full-resolution phone photo. The circle is independent of the source proportions: drag its centre and set its size until the frame holds what you want, then export."
+    },
+    {
       "question": "What formats can I export?",
-      "answer": "The tool exports a transparent PNG in a preset or custom pixel size — the details are on the [circle PNG page](/circle-crop-png/). Formats without transparency, like JPEG, would fill the area outside the circle with a solid color instead."
+      "answer": "The tool exports a transparent PNG in a preset (256, 512, 1024 or 2048 pixels) or any custom size you type — the details are on the [circle PNG page](/circle-crop-png/). Formats without transparency, like JPEG, would fill the area outside the circle with a solid color instead."
     },
     {
       "question": "Can I add a border to the circle?",
-      "answer": "Yes. You can give the circle a border of your chosen color and thickness before you export, and the preview shows exactly how the finished round image will look."
+      "answer": "Yes. Turn the border on, pick its colour and set the thickness, and the preview shows exactly how the finished round image will look before you download."
     }
   ],
   "schema": {

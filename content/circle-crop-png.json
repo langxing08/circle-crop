@@ -37,15 +37,15 @@
       "steps": [
         {
           "title": "Add the image",
-          "body": "Drop your file into the tool at the top of this page or pick one from your device. The editor opens it on the spot, with no upload to any server."
+          "body": "Drop your file into the tool at the top of this page or pick one from your device. Any shape of image works, and the editor opens it on the spot with no upload to any server."
         },
         {
           "title": "Crop it into a circle",
-          "body": "Drag and zoom until the circle frames exactly the part of the picture you want. What sits outside the circle now is what will be transparent in the export."
+          "body": "Drag the circle to set its centre and size it with the slider until it frames exactly the part of the picture you want. What sits outside the circle now is what will be transparent in the export."
         },
         {
           "title": "Set the size and border",
-          "body": "Choose a size preset or type a custom pixel value. Add a circle border with your chosen color and thickness if you want a ring around the edge; the preview updates as you change it."
+          "body": "Choose a size preset — 256, 512, 1024 or 2048 pixels — or type a custom pixel value. Add a circle border with your chosen colour and thickness if you want a ring around the edge; the preview updates as you change it."
         },
         {
           "title": "Download the PNG",
@@ -60,7 +60,7 @@
       "items": [
         {
           "title": "Use a preset when one fits",
-          "body": "Size presets cover the pixel dimensions profile pictures and icons are usually asked for. Pick the one your destination names and the circle crop is scaled to match exactly."
+          "body": "The presets cover the pixel dimensions profile pictures and icons are usually asked for: 256, 512, 1024 and 2048. Pick the one your destination names and the circle crop is scaled to match exactly."
         },
         {
           "title": "Type a custom size",
@@ -90,7 +90,7 @@
     {
       "id": "closing",
       "title": "Your circle PNG, one crop away",
-      "body": "The tool is at the top of this page, free and without sign-up."
+      "body": "The tool is at the top of this page, free and without sign-up: [make a transparent circle PNG](#tool)."
     }
   ],
   "faq": [
@@ -104,7 +104,7 @@
     },
     {
       "question": "What size should I export my circle PNG at?",
-      "answer": "Match the size the destination asks for: a preset covers the usual profile picture and icon dimensions, and any custom pixel value works too. Exporting larger than needed is safe, because the destination can scale the image down without losing sharpness."
+      "answer": "Match the size the destination asks for: the presets cover the usual profile picture and icon dimensions (256, 512, 1024 and 2048 pixels), and any custom pixel value works too. Exporting larger than needed is safe, because the destination can scale the image down without losing sharpness."
     },
     {
       "question": "Can I put a border on the circle before exporting?",
