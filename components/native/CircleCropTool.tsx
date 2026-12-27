@@ -25,8 +25,6 @@ const MIN_CUSTOM = 16;
 const MAX_CUSTOM = 4096;
 const MIN_ZOOM = 10;
 const MAX_ZOOM = 400;
-const MIN_CUSTOM = 16;
-const MAX_CUSTOM = 4096;
 const ACCEPT = "image/png,image/jpeg,image/webp,image/gif";
 const SAMPLE_EVENT = "cc:load-sample";
 
