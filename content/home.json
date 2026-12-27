@@ -1,0 +1,135 @@
+{
+  "title": "Circle Crop – Crop Images into Circles Online",
+  "description": "Crop an image into a circle online, free and with no sign-up. Add a circle border, pick a size preset, and export a transparent PNG right in your browser.",
+  "h1": "Circle Crop",
+  "heroText": "Crop an image into a circle and download it as a transparent PNG, right here on this page. It is free, needs no account, and runs entirely in your browser: your picture never leaves your device. Add an optional circle border, pick a preset or custom size, and the result is ready in seconds.",
+  "ctas": [
+    {
+      "label": "Crop an image into a circle",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Export a transparent circle PNG",
+      "href": "/circle-crop-png/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the circle crop works",
+      "body": "Three short steps stand between the picture on your device and a finished round image. Nothing is final until you download, so you can adjust freely.",
+      "steps": [
+        {
+          "title": "Add your image",
+          "body": "Drop a file onto the tool or choose one from your device. The picture opens straight in the editor and stays there: every step runs in your browser, with no upload to any server."
+        },
+        {
+          "title": "Frame the circle",
+          "body": "Drag and zoom until the circle holds exactly the part of the picture you want. Turn on a circle border and pick its color and thickness if the result needs a ring around the edge."
+        },
+        {
+          "title": "Export the round image",
+          "body": "Pick a size preset or type your own pixel value, then download a transparent PNG. The area outside the circle stays clear, so the image drops cleanly onto any background."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "What people use it for",
+      "body": "Most pictures that end up in a round frame start as a square or rectangle. Cutting the circle yourself is the only way to control what shows inside it.",
+      "items": [
+        {
+          "title": "Round profile pictures",
+          "body": "Avatars on social media, chat apps and forums are shown as circles. A dedicated profile picture crop keeps your face centred instead of trusting the app's automatic cut."
+        },
+        {
+          "title": "Posts and slides",
+          "body": "A circular cutout lifts a photo out of a busy layout on social media, in a deck or on a website. Because the export is a transparent PNG, it sits on any background without a white box around it."
+        },
+        {
+          "title": "Badges, logos and stickers",
+          "body": "Add a circle border to turn a square logo into a round badge, or cut a clean circle for a sticker. A plain JPEG cannot hold the transparent edge; PNG does."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Ready when you are",
+      "body": "The tool is at the top of this page, free and without sign-up. Need the result specifically as a circle PNG? That page sets the tool up for it: [Circle crop PNG](/circle-crop-png/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the circle crop tool really free?",
+      "answer": "Yes. Every feature on the page is free: cropping, the optional border, the size presets and the transparent PNG export. There is no account, no watermark and no limit on how many images you crop."
+    },
+    {
+      "question": "Does my image get uploaded anywhere?",
+      "answer": "No. The whole job runs in your browser on your own device, so the picture never leaves it. Nothing is stored, and there is nothing to delete later because nothing was sent anywhere."
+    },
+    {
+      "question": "What formats can I export?",
+      "answer": "The tool exports a transparent PNG in a preset or custom pixel size — the details are on the [circle PNG page](/circle-crop-png/). Formats without transparency, like JPEG, would fill the area outside the circle with a solid color instead."
+    },
+    {
+      "question": "Can I add a border to the circle?",
+      "answer": "Yes. You can give the circle a border of your chosen color and thickness before you export, and the preview shows exactly how the finished round image will look."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Circle Crop",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (runs in the browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free online tool that crops an image into a circle with an optional border and exports a transparent PNG in a preset or custom size, entirely in the visitor's browser."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the circle crop tool really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every feature on the page is free: cropping, the optional border, the size presets and the transparent PNG export. There is no account, no watermark and no limit on how many images you crop."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my image get uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The whole job runs in your browser on your own device, so the picture never leaves it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What formats can I export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool exports a transparent PNG in a preset or custom pixel size."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I add a border to the circle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can give the circle a border of your chosen color and thickness before you export."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

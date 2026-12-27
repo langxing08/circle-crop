@@ -1,0 +1,33 @@
+{
+  "title": "Privacy Policy – Circle Crop",
+  "description": "How Circle Crop handles your data: images are processed in your own browser, nothing is uploaded or stored, and no tracking cookies are used.",
+  "h1": "Privacy policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-process",
+      "title": "What the tool processes",
+      "body": "Circle Crop is a browser tool: every crop, border and export happens on your own device. Images you open in the tool are never uploaded to a server, never stored by us, and never seen by anyone but you. Closing the page or loading a new image leaves nothing behind on our side, because nothing was sent to us in the first place."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies and tracking",
+      "body": "The site sets no advertising or tracking cookies and runs no cross-site trackers. Only what the page itself needs to work is kept in your browser, and clearing your browser's data removes it. Details of what each cookie category does sit on the [cookies page](/cookies/)."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and questions",
+      "body": "Because the tool keeps no data about you, there is ordinarily nothing to access, correct or delete. If you believe otherwise, or have a privacy question, write to us through the form on the [contact page](/contact/) and describe what you saw and when. The [terms of service](/terms/) cover the rules for using the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy policy – Circle Crop",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Circle Crop"
+    }
+  }
+}

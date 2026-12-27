@@ -1,0 +1,682 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   look here (the :root colour, font, radius and motion values, the base
+   styles, anything else). The geometry is the platform's: app/frame.css
+   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
+   page's lines, the spacing and type scale and the control sizes, and the
+   line above adds its names beside Tailwind's own (p-group, gap-related,
+   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
+   radius utilities after the site's CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …); a variable the site does not
+   define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+
+/* ---------- The site's look (Circle Crop: dark matte board, one mint circle) ---------- */
+
+:root {
+  --text-muted: #9db8c4;
+  --accent-soft: rgba(100, 226, 168, 0.13);
+  --accent-line: rgba(100, 226, 168, 0.42);
+  --secondary: #23435c;
+  --secondary-ink: #e2edf2;
+  --secondary-soft: #1b3648;
+  --secondary-line: #33566e;
+  --ok: #64e2a8;
+  --ok-ink: #0b241c;
+  --ok-soft: rgba(100, 226, 168, 0.13);
+  --ok-line: rgba(100, 226, 168, 0.42);
+  --warn: #e6c26a;
+  --warn-ink: #271d05;
+  --warn-soft: rgba(230, 194, 106, 0.13);
+  --warn-line: rgba(230, 194, 106, 0.42);
+  --bad: #f09e90;
+  --bad-ink: #2a0e08;
+  --bad-soft: rgba(240, 158, 144, 0.12);
+  --bad-line: rgba(240, 158, 144, 0.45);
+  --radius-control: 10px;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-text, "Public Sans"), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display, "Gabarito"), var(--font-text, "Public Sans"), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip link: off the page until a keyboard visitor reaches it. */
+.ss-skip {
+  position: absolute;
+  left: 1rem;
+  top: -3.5rem;
+  z-index: 50;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s ease-out;
+}
+.ss-skip:focus-visible {
+  top: 0.75rem;
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Secondary actions: one quiet button look across the site. */
+.ss-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.12s ease-out, color 0.12s ease-out;
+}
+.ss-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ss-secondary:active {
+  background: var(--surface-alt);
+}
+.ss-secondary[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.7;
+}
+
+/* Quiet links (footer, inline actions): underlined text, not a button. */
+a.quiet-link {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a.quiet-link:hover {
+  color: var(--text);
+}
+
+/* Inline links inside prose and lists are underlined, never colour-only. */
+main p a:not(.ss-primary),
+main li a:not(.ss-primary) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- The circle crop tool ---------- */
+
+/* One control family: every input, select and slider shares this look. */
+.ss-tool select,
+.ss-tool input[type="number"],
+.contact-form select,
+.contact-form input,
+.contact-form textarea {
+  appearance: none;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  min-height: 40px;
+  padding: 0.45rem 0.7rem;
+  font: inherit;
+}
+.ss-tool select,
+.contact-form select {
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239db8c4' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+}
+.ss-tool input[type="number"] {
+  max-width: 7.5rem;
+}
+.ss-tool input:hover,
+.ss-tool select:hover,
+.contact-form input:hover,
+.contact-form textarea:hover {
+  border-color: var(--secondary-line);
+}
+
+.ss-tool input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  min-height: 44px;
+  width: 100%;
+}
+.ss-tool input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.ss-tool input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--background);
+  margin-top: -8px;
+}
+.ss-tool input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.ss-tool input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--background);
+}
+/* Zoom: slider and its live value on one row, units paired with the number. */
+.crop-zoom-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+.crop-zoom-row input[type="range"] {
+  flex: 1;
+  min-width: 0;
+}
+.crop-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  min-width: 3.2rem;
+  text-align: right;
+}
+
+/* The circular preview: the image sits in a circle over transparency. */
+.crop-stage {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: var(--surface-alt);
+}
+.crop-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  animation: crop-in 0.22s ease-out;
+}
+.crop-canvas:active {
+  cursor: grabbing;
+}
+@keyframes crop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crop-canvas {
+    animation: none;
+  }
+}
+.crop-caption {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  margin: 0.5rem auto 0;
+  max-width: 34rem;
+  overflow-wrap: anywhere;
+}
+.crop-status {
+  color: var(--text-muted);
+  margin: 0;
+}
+.crop-error {
+  color: var(--bad);
+  margin: 0.4rem 0 0;
+}
+.crop-hint {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin: 0.5rem 0 0;
+}
+.crop-credit {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin: 0.45rem 0 0;
+}
+
+/* The sample card: secondary to the primary path, always available. */
+.crop-sample {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.crop-sample .crop-sample-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+
+/* Options fold: spacing only, no divider lines. */
+.ss-tool-more {
+  margin-top: 0.9rem;
+}
+.ss-tool-more summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  padding: 0.35rem 0;
+  list-style: none;
+}
+.ss-tool-more summary::-webkit-details-marker {
+  display: none;
+}
+.ss-tool-more summary::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.55rem;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: rotate(-45deg);
+  transition: transform 0.12s ease-out;
+}
+.ss-tool-more[open] summary::before {
+  transform: rotate(45deg);
+}
+.ss-tool-more summary:hover {
+  color: var(--text);
+}
+
+/* Action row: the primary download, then the quiet reset. */
+.crop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* First screen: idle tool fits its action under the fold; sample row keeps a seam from the fields below. */
+.ss-hero-tool .ss-tool .ss-drop { min-block-size: clamp(12rem, 30svh, 19rem); }
+.crop-sample { margin-block-end: 16px; }
+
+/* The sample figure on the page: the tool's real output in a checkerboard
+   frame of its own. The frame paints only around the image, so the
+   transparent PNG is what the checkerboard reads through; the caption and
+   credit sit below the frame, on the column's text edge. */
+.crop-figure {
+  margin: 0;
+}
+.crop-figure-media {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: var(--surface-alt);
+}
+.crop-figure-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.crop-figure-caption {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0.6rem 0 0;
+}
+.crop-figure-credit {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin: 0.25rem 0 0;
+}
+
+/* One content edge: sections that follow the tool keep the page's left
+   edge (frame.css centres a post-hero reading column; here every section
+   shares the hero's edge, and the prose inside stays measure-limited). */
+main > .ss-hero ~ .ss-section:not([data-reading]) > .ss-container {
+  inline-size: auto;
+  margin-inline: 0;
+}
+/* Reading sections after the tool (the FAQ, one-paragraph sections) take
+   the content column: same left edge as everything else, prose measure. */
+main > .ss-hero ~ .ss-section[data-reading] > .ss-container {
+  grid-column: content;
+  inline-size: auto;
+  margin-inline: 0;
+}
+
+/* ---------- Contact form ---------- */
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  max-width: 34rem;
+}
+.contact-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.contact-form textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+.contact-form .contact-status {
+  color: var(--text-muted);
+  margin: 0;
+  min-height: 1.2em;
+}
+.contact-form .contact-note {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* ---------- Footer groups ---------- */
+.ss-footer-group {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+.ss-footer-heading {
+  font-family: var(--font-display, "Gabarito"), sans-serif;
+  font-weight: 700;
+  color: var(--text);
+  font-size: 0.95rem;
+  margin: 0;
+}
+.ss-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.ss-footer-list a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.ss-footer-list a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* ---------- Type faces (self-hosted, variable) ---------- */
+@font-face {
+  font-family: "Public Sans";
+  src: url("/fonts/public-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gabarito";
+  src: url("/fonts/gabarito.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Reading pages (legal, contact): the kit's page-head pattern,
+   placed on the feature column so the head, form and closing share the
+   sections' left edge at every width. ---------- */
+
+main.cc-doc > .page-head {
+  grid-column: feature;
+  display: grid;
+  grid-template-columns: minmax(0, var(--ss-measure, 68ch)) minmax(0, 1fr);
+  column-gap: var(--space-l-xl, 2.5rem);
+  align-content: start;
+}
+main.cc-doc > .page-head > * {
+  grid-column: 1;
+}
+.cc-doc-date {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0.9rem 0 0;
+}
+
+/* The document pages read at the site's own measure (the kit default is
+   wider), and every paragraph on them keeps it. */
+main.cc-doc {
+  --ss-measure: 68ch;
+}
+main.cc-doc :where(p) {
+  max-inline-size: min(100%, var(--ss-measure));
+}
+main.cc-doc > article > .cc-doc-foot {
+  grid-column: feature;
+  display: grid;
+  grid-template-columns: minmax(0, var(--ss-measure, 68ch)) minmax(0, 1fr);
+  column-gap: var(--space-l-xl, 2.5rem);
+  padding-block: var(--space-l, 2.5rem) var(--ss-section, 4rem);
+}
+main.cc-doc > .cc-doc-foot > .cc-doc-ctas {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+}
+main.cc-doc > article > .cc-form-row {
+  grid-column: feature;
+  display: grid;
+  grid-template-columns: minmax(0, var(--ss-measure, 68ch)) minmax(0, 1fr);
+  column-gap: var(--space-l-xl, 2.5rem);
+  padding-block: var(--space-l, 2.5rem) 0;
+}
+main.cc-doc > .cc-form-row > * {
+  grid-column: 1;
+}
+
+/* Document pages: a section's own lines grid re-measures with the doc's
+   68ch and folds the page gutter back in front of its container (36px at
+   1440); a plain block keeps title, body and index on one edge. */
+main.cc-doc .ss-section.ss-lines {
+  display: block;
+}
+
+/* Keep step lists and FAQ answers on the reading measure wherever they sit. */
+.ss-points,
+.ss-faq {
+  max-inline-size: min(100%, var(--ss-measure, 68ch));
+}
+
+/* The kit separates FAQ entries with hairlines; this design separates with
+   space, so the thin rules come off. */
+.ss-faq {
+  border-block-start: 0;
+  gap: 0.45rem;
+}
+.ss-faq-item {
+  border-block-end: 0;
+}
+
+/* Trio columns: the title stacks over its description, so a description
+   reads at the column's width (the kit's trio comment counts on ~35
+   characters a line; the side-by-side flex leaves it half of that). */
+.ss-points[data-trio="columns"] > li > .ss-point {
+  flex-direction: column;
+}
+
+/* Definition-style term lists on the legal pages. */
+.cc-term-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.cc-term-list li {
+  display: grid;
+  gap: 0.15rem;
+  min-inline-size: 0;
+}
+.cc-term-list span {
+  color: var(--text-muted);
+}
+
+/* Preset sizes on the PNG page: the drawn swatch sits beside the use it
+   names — rows in the reading column, no card boxes. */
+.cc-presets {
+  display: grid;
+  gap: 1.1rem;
+  max-inline-size: min(100%, 44rem);
+}
+.cc-preset {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: center;
+}
+.cc-preset h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.cc-preset p {
+  margin: 0.2rem 0 0;
+  color: var(--text-muted);
+}
+.cc-swatch {
+  border-radius: 10px;
+  inline-size: 48px;
+  block-size: 48px;
+}
+.cc-swatch circle {
+  fill: rgba(100, 226, 168, 0.16);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.cc-swatch line {
+  stroke: var(--text-muted);
+  stroke-width: 2;
+}
+
+.contact-form h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+/* ── The loaded screen: crop, its settings, download ───────────────────
+   Idle, the tool is the input: dropzone, hint, sample, start button.
+   Once an image is loaded the dropzone steps aside (small, still the way
+   back to a new file) and the crop preview, its settings and the download
+   become the screen; on a phone they read top to bottom in that order,
+   with the rechoose row and the sample after them. */
+.ss-tool[data-state="success"] .ss-tool-part:first-child .ss-drop {
+  flex-grow: 0;
+  min-block-size: 7rem;
+}
+.ss-tool[data-state="success"] .crop-hint {
+  display: none;
+}
+
+@container ss-form (max-width: 45.99rem) {
+  .ss-tool[data-state="success"] .ss-tool-body {
+    display: contents;
+  }
+  .ss-tool[data-state="success"] .ss-tool-body > .ss-tool-part:nth-child(2) {
+    order: 1;
+  }
+  .ss-tool[data-state="success"] > .ss-fields {
+    order: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ss-tool[data-state="success"] > .crop-actions {
+    order: 4;
+  }
+  .ss-tool[data-state="success"] > .ss-tool-more {
+    order: 3;
+  }
+  .ss-tool[data-state="success"] .ss-tool-body > .ss-tool-part:first-child {
+    order: 5;
+  }
+  .ss-tool[data-state="success"] .crop-stage {
+    max-width: 19rem;
+  }
+}
+
+/* Phone: keep the primary action on the first screen — shallower drop, tighter seams. */
+@media (max-width: 640px) {
+  .ss-hero-tool .ss-tool .ss-drop {
+    min-block-size: clamp(10.5rem, 23svh, 15rem);
+  }
+  .crop-sample {
+    margin-block: 12px;
+  }
+  .crop-fields {
+    margin-top: 12px;
+  }
+}
+

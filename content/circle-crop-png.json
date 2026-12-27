@@ -1,0 +1,180 @@
+{
+  "title": "Circle Crop PNG – Export a Transparent Circle PNG",
+  "description": "Turn any image into a circle PNG with a clear background. Free, no sign-up: crop in your browser, choose a preset or custom size, and download the transparent PNG.",
+  "h1": "Circle crop PNG",
+  "heroText": "This page is set up for one result: a circle PNG with a transparent background, sized the way you need it. Crop an image into a circle, export a transparent PNG in a preset or a custom pixel size, and download it. It is free, needs no account, and runs in your browser, so your picture never leaves your device.",
+  "ctas": [
+    {
+      "label": "Make a transparent circle PNG",
+      "href": "/circle-crop-png/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-transparent",
+      "title": "Why a transparent PNG",
+      "body": "The whole point of a circle PNG is what surrounds it. A transparent background is what lets a round image sit on a page without carrying its original background along.",
+      "items": [
+        {
+          "title": "The corners stay clear",
+          "body": "A square photo pasted onto a slide or a post shows its corners. A transparent PNG keeps everything outside the circle clear, so only the round part is visible on any background color."
+        },
+        {
+          "title": "JPEG cannot do this",
+          "body": "JPEG has no transparency layer: it fills the corners with solid pixels, usually white or black. If the file lands on a colored page, the square edges give it away immediately."
+        },
+        {
+          "title": "PNG keeps the edge clean",
+          "body": "PNG stores each pixel's transparency, so the curved edge comes out smooth instead of jagged. That is why the tool exports PNG and not a format that flattens the background."
+        }
+      ]
+    },
+    {
+      "id": "how-to-export",
+      "title": "How to export your circle PNG",
+      "body": "From a picture on your device to a finished transparent circle PNG takes four steps. You can redo any of them before downloading; nothing is fixed until you save the file.",
+      "steps": [
+        {
+          "title": "Add the image",
+          "body": "Drop your file into the tool at the top of this page or pick one from your device. The editor opens it on the spot, with no upload to any server."
+        },
+        {
+          "title": "Crop it into a circle",
+          "body": "Drag and zoom until the circle frames exactly the part of the picture you want. What sits outside the circle now is what will be transparent in the export."
+        },
+        {
+          "title": "Set the size and border",
+          "body": "Choose a size preset or type a custom pixel value. Add a circle border with your chosen color and thickness if you want a ring around the edge; the preview updates as you change it."
+        },
+        {
+          "title": "Download the PNG",
+          "body": "Export the finished image as a transparent PNG and save it to your device. Drop it into an app, a slide or a web page and the round shape appears with no background box."
+        }
+      ]
+    },
+    {
+      "id": "choosing-size",
+      "title": "Choosing the export size",
+      "body": "The right size depends on where the circle PNG is going, and the tool covers both routes: a size preset for the common cases, or any custom pixel value you type.",
+      "items": [
+        {
+          "title": "Use a preset when one fits",
+          "body": "Size presets cover the pixel dimensions profile pictures and icons are usually asked for. Pick the one your destination names and the circle crop is scaled to match exactly."
+        },
+        {
+          "title": "Type a custom size",
+          "body": "When a page, a print layout or an app store asks for a size no preset covers, type any pixel value and the circle PNG is exported at that size."
+        },
+        {
+          "title": "Bigger is safer than smaller",
+          "body": "Exporting at a larger size than you need keeps the circle sharp when it is shown small; a small file stretched up goes blurry. When unsure, export larger and let the destination scale it down."
+        }
+      ]
+    },
+    {
+      "id": "where-to-use",
+      "title": "Where a circle PNG goes",
+      "body": "A round image with a clear background is the standard shape for identity and decoration across the web. The [home page](/) carries the same tool without this page's export setup.",
+      "items": [
+        {
+          "title": "Profile pictures",
+          "body": "Social media and chat apps show avatars in circles. Exporting your own circle PNG means you decide exactly what the frame holds, on social media and everywhere else the picture appears."
+        },
+        {
+          "title": "Design work",
+          "body": "Round badges, buttons, team photos on an about page and product shots in a catalogue all call for a circle PNG that drops onto the layout without masking work afterwards."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Your circle PNG, one crop away",
+      "body": "The tool is at the top of this page, free and without sign-up."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a circle crop PNG?",
+      "answer": "It is a normal PNG image where the visible part is a circle and everything around it is fully transparent. When you place the file on a slide, a web page or a post, only the round area shows, with no square background coming with it."
+    },
+    {
+      "question": "Why not save the circle as a JPEG?",
+      "answer": "JPEG cannot store transparency, so the area outside the circle would be filled with a solid color. On any background that is not exactly that color, the square edges of the file show. PNG keeps those pixels clear instead."
+    },
+    {
+      "question": "What size should I export my circle PNG at?",
+      "answer": "Match the size the destination asks for: a preset covers the usual profile picture and icon dimensions, and any custom pixel value works too. Exporting larger than needed is safe, because the destination can scale the image down without losing sharpness."
+    },
+    {
+      "question": "Can I put a border on the circle before exporting?",
+      "answer": "Yes. Pick the border's color and thickness in the tool and the preview shows the ring before you download. The border becomes part of the exported PNG, inside the circle's edge."
+    },
+    {
+      "question": "Do I need an account to export a circle PNG?",
+      "answer": "No. The tool is free, there is no sign-up and no watermark on the result, and the export happens in your browser without the picture ever being uploaded. What happens to your picture is described on the [privacy page](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Circle Crop",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (runs in the browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free browser tool that crops an image into a circle and exports a transparent PNG with size presets, an optional border, and custom pixel sizes."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a circle crop PNG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A PNG image where the visible part is a circle and everything around it is fully transparent."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why not save the circle as a JPEG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JPEG cannot store transparency, so the area outside the circle would be filled with a solid color. PNG keeps those pixels clear."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What size should I export my circle PNG at?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Match the size the destination asks for: a preset covers the usual dimensions, and any custom pixel value works too."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I put a border on the circle before exporting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Pick the border's color and thickness and the preview shows the ring before you download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to export a circle PNG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool is free, there is no sign-up and no watermark on the result."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

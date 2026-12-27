@@ -1,0 +1,16 @@
+{
+  "name": "Circle Crop",
+  "short_name": "Circle Crop",
+  "description": "Free online circle crop tool. Crop any image into a circle and download a transparent PNG in seconds — no sign-up, no watermark, images never leave your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7e9ee",
+  "theme_color": "#f7e9ee",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

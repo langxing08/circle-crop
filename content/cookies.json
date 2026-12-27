@@ -1,0 +1,36 @@
+{
+  "title": "Cookie Policy – Circle Crop",
+  "description": "How Circle Crop handles cookies and local storage. Your images stay in your browser and nothing is uploaded, so only analytics cookies may be set.",
+  "h1": "Cookie Policy",
+  "heroText": "Circle Crop sets as few cookies as it can. Your images never leave your browser, and the crop itself uses no cookies at all.",
+  "ctas": [
+    {
+      "label": "Crop an image now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-use",
+      "title": "What this site stores",
+      "body": "When you crop an image into a circle with a border, the picture is processed in your browser and saved only if you choose to export it. Nothing is uploaded, so no image-related data reaches a server or a cookie."
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics cookies",
+      "body": "The site may set small, anonymous analytics cookies to count visits and see which pages are used. These cookies record no image content, no email address and no identity. You can block or delete them in your browser settings, and the tool will still work exactly the same. Details of everything collected are in the [privacy policy](/privacy/)."
+    },
+    {
+      "id": "your-controls",
+      "title": "Your choices",
+      "body": "Clearing your browser's cookies and site data removes everything this site has stored. Because cropping a webp, a JPEG or a transparent background PNG never contacts a server, clearing storage cannot affect any image you have cropped or exported."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy – Circle Crop",
+    "url": "https://site.example/cookies/"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Contact Circle Crop",
+  "description": "Reach the person who runs Circle Crop: report a wrong result, suggest a missing feature, or send a privacy question through the message form.",
+  "h1": "Contact",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "write-to-us",
+      "title": "What to write about",
+      "body": "The form below reaches the person who runs this site, and every message is read. Whatever you write, include the page you were on and what you did, so the message can be acted on.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us the image you started from and the result you expected, and we will check whether the crop, border or export size went wrong and fix it if it did."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to do and what you expected the tool to offer. Requests decide what gets built next."
+        },
+        {
+          "title": "A privacy or other question",
+          "body": "Privacy requests and anything else about how the site works come through the same form; see the [privacy policy](/privacy/) for what the tool does and does not keep."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What we cannot help with",
+      "body": "We cannot give legal advice about images you crop, confirm that you hold the rights to a picture, or recover a file you did not save: results are produced on your own device, and if you closed the page without downloading, the image is gone from our side too."
+    },
+    {
+      "id": "closing",
+      "title": "Elsewhere on the site",
+      "body": "Most questions about how the tool works are answered on the [home page](/) and its [circle PNG guide](/circle-crop-png/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact – Circle Crop",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Circle Crop"
+    }
+  }
+}
