@@ -267,9 +267,38 @@ async function handleSiteApi(request, env, url) {
   if (path === "/api/_site/events") {
     if (request.method === "GET") return Response.redirect(new URL("/contact/", url.origin).href, 302);
     if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "GET, POST" } });
-    // Aggregate mode: the kit's {name, path, props, sid} is accepted and
-    // counted; sid is never read or stored, the body is dropped here.
-    await readJson(request);
+    if (!env.DB) return jsonResponse({ error: "storage_unavailable" }, 503);
+    // The browser kit's measurement record (owner-accounts.md, "Events"): one
+    // row per event, the props the page sent kept as JSON. Aggregate mode
+    // sends no sid; session mode sends the visit id. Automated browsers
+    // (x-shipsite-probe / x-shipsite-qa-visit) are marked props.probe = 1.
+    const body = await readJson(request);
+    const name = typeof body?.name === "string" ? body.name : "";
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return jsonResponse({ error: "invalid_event" }, 400);
+    const rawProps = body && typeof body.props === "object" && body.props !== null ? { ...body.props } : {};
+    if (request.headers.get("x-shipsite-probe") || request.headers.get("x-shipsite-qa-visit")) {
+      rawProps.probe = 1;
+    }
+    const props = Object.keys(rawProps).length ? JSON.stringify(rawProps) : null;
+    const id = "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8)))
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("");
+    try {
+      await env.DB
+        .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+        .bind(
+          id,
+          name,
+          typeof body?.path === "string" && body.path ? body.path.slice(0, 300) : null,
+          props,
+          new Date().toISOString(),
+          typeof body?.sid === "string" && body.sid ? body.sid.slice(0, 64) : null,
+        )
+        .run();
+    } catch (error) {
+      console.warn(`event-store-failed: ${error?.message ?? error}`);
+      return jsonResponse({ error: "storage_unavailable" }, 503);
+    }
     return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   }
   return null; // any other /api path falls through to the asset layer's 404 page

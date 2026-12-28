@@ -2,7 +2,7 @@ import { Closing, Faq, HeroTool, Points, Section } from "@/components/Layout";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { ReactNode } from "react";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import { CircleCropTool } from "./CircleCropTool";
 import { renderInline, toPoints } from "./render-inline";
 
@@ -20,6 +20,7 @@ type PngSection = NonNullable<NativeRouteProps["content"]["sections"]>[number];
 
 export function CircleCropPngPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
+  const dateModified = (content.schema as { dateModified?: string } | undefined)?.dateModified;
   const primary = content.ctas.find((cta) => cta.primary) ?? content.ctas[0];
   const secondary = content.ctas.find((cta) => cta !== primary && !cta.primary);
   const sections = content.sections ?? [];
@@ -195,6 +196,11 @@ export function CircleCropPngPage({ route, content, config }: NativeRouteProps) 
               </>
             }
           />
+        ) : null}
+        {dateModified ? (
+          <p className="cc-doc-date ss-container">
+            {formatMessage(t.lastUpdated, { date: dateModified })}
+          </p>
         ) : null}
       </main>
       <SiteFooter config={config} />

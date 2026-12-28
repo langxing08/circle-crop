@@ -661,6 +661,9 @@ a.ss-primary {
   color: var(--text-muted);
   font-size: 0.9rem;
 }
+/* The doc date sits directly on main's grid, not inside a .ss-lines block, so
+   it keeps the shared left edge instead of the centred container inset. */
+main > .cc-doc-date.ss-container { inline-size: auto; margin-inline: 0; }
 
 /* ---------- Footer groups ---------- */
 
