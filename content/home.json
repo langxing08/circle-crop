@@ -12,6 +12,17 @@
   ],
   "sections": [
     {
+      "body": "A circle crop cuts an image so the visible area is a circle and the four corners turn transparent — the standard shape for avatars, social posts and print badges.",
+      "id": "what-is",
+      "items": [
+        {
+          "body": "Crop a 1200×1600 portrait photo to a 512×512 circle with a 3px border in four steps: drop the file into the editor, drag the circle over the face, zoom until the circle frames the head, and export at 512 px. Under a minute in this browser, nothing uploaded.",
+          "title": "A worked example"
+        }
+      ],
+      "title": "What is a circle crop?"
+    },
+    {
       "body": "Four steps, no learning curve, and every step runs on your device. The whole job takes under a minute.",
       "id": "how-it-works",
       "steps": [
@@ -91,6 +102,7 @@
   ],
   "schema": {
     "@context": "https://schema.org",
+    "dateModified": "2026-12-28",
     "@graph": [
       {
         "@type": "SoftwareApplication",

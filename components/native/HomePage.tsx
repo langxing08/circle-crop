@@ -2,7 +2,7 @@ import { Closing, Faq, HeroTool, Points, Section } from "@/components/Layout";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { ReactNode } from "react";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import { CircleCropTool } from "./CircleCropTool";
 import { renderInline, toPoints } from "./render-inline";
 
@@ -19,13 +19,18 @@ type HomeSection = NonNullable<NativeRouteProps["content"]["sections"]>[number];
 
 export function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
+  const dateModified = (content.schema as { dateModified?: string } | undefined)?.dateModified;
   const sections = content.sections ?? [];
   const closing = sections.find(
     (section) => section.id === "closing" || section.id === "start-cropping",
   );
+  const answerSection = sections.find((section) => section.id === "what-is");
   const leadSection = sections.find((section) => section.id === "how-it-works");
   const rowSections = sections.filter(
-    (section) => section.id !== "how-it-works" && section !== closing,
+    (section) =>
+      section.id !== "how-it-works" &&
+      section.id !== "what-is" &&
+      section !== closing,
   );
 
   /**
@@ -70,6 +75,15 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
   );
 
   const presentation: Record<string, (section: HomeSection) => ReactNode> = {
+    "what-is": (section) => (
+      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
+        {(section.items ?? []).map((item) => (
+          <p key={item.title}>
+            <strong>{item.title}:</strong> {renderInline(item.body)}
+          </p>
+        ))}
+      </Section>
+    ),
     "how-it-works": (section) => (
       <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
         <Points ordered items={toPoints(section.steps ?? section.items)} />
@@ -101,6 +115,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             sampleName="dusk-lake-sample.jpg"
           />
         </HeroTool>
+        {answerSection ? presentation["what-is"]?.(answerSection) : null}
         {leadSection ? presentation["how-it-works"]?.(leadSection) : null}
         <div className="crop-row">
           <div className="crop-row-main">
@@ -136,6 +151,11 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
               </a>
             }
           />
+        ) : null}
+        {dateModified ? (
+          <p className="cc-doc-date ss-container">
+            {formatMessage(t.lastUpdated, { date: dateModified })}
+          </p>
         ) : null}
       </main>
       <SiteFooter config={config} />
