@@ -90,7 +90,13 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
       </Section>
     ),
     "use-cases": (section) => (
-      <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
+      <Section
+        key={section.id}
+        id={section.id}
+        title={section.title}
+        lead={renderInline(section.body)}
+        aside={sampleFigure}
+      >
         <div className="crop-cards">
           {(section.items ?? []).map((item) => (
             <article className="crop-card" key={item.title}>
@@ -117,18 +123,13 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         </HeroTool>
         {answerSection ? presentation["what-is"]?.(answerSection) : null}
         {leadSection ? presentation["how-it-works"]?.(leadSection) : null}
-        <div className="crop-row">
-          <div className="crop-row-main">
-            {rowSections.map((section) =>
-              presentation[section.id]?.(section) ?? (
-                <Section key={section.id} id={section.id} title={section.title}>
-                  {section.body ? <p>{renderInline(section.body)}</p> : null}
-                </Section>
-              ),
-            )}
-          </div>
-          <aside className="crop-row-side">{sampleFigure}</aside>
-        </div>
+        {rowSections.map((section) =>
+          presentation[section.id]?.(section) ?? (
+            <Section key={section.id} id={section.id} title={section.title}>
+              {section.body ? <p>{renderInline(section.body)}</p> : null}
+            </Section>
+          ),
+        )}
         {content.faq?.length ? (
           <Section id="questions" title={t.faqHeading}>
             <Faq

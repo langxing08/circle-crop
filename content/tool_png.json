@@ -73,11 +73,11 @@
         },
         {
           "title": "Drag the circle",
-          "body": "Drag the circle center over your subject and resize it with the Zoom slider, from 10% to 400% of the shorter side. Offset X and Y accept exact numbers if you would rather type than drag."
+          "body": "Drag the circle center over your subject and resize it with the Zoom slider. Offset X and Y accept exact numbers if you would rather type than drag."
         },
         {
           "title": "Export the PNG",
-          "body": "Pick a preset from 128 to 1024 pixels or type a custom size from 16 to 4096, then download a transparent PNG straight from the browser."
+          "body": "Pick a preset or a custom size, then download a transparent PNG straight from the browser."
         }
       ]
     },
@@ -139,9 +139,9 @@
           "body": "A PNG keeps the area outside the circle empty, so the image sits directly on whatever is behind it."
         },
         {
-          "title": "What a JPEG would do",
-          "body": "A JPEG has no transparency: the corners would be filled with solid color, usually white."
-        },
+      "body": "This export is always a PNG: every download keeps the corners empty on any background.",
+      "title": "One format"
+    },
         {
           "title": "Smooth edges",
           "body": "Export at the size you will actually display, and the edge stays smooth instead of fuzzy from upscaling."

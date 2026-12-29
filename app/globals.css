@@ -994,6 +994,27 @@ main > .cc-doc-date.ss-container { inline-size: auto; margin-inline: 0; }
   margin-block-end: 10px;
 }
 
+/* Reading measure: the approved reading column is one token. QA counted about
+   92 characters on a line of the kit's 80ch column (Gantari's lowercase runs
+   narrower than its '0'), so the token itself comes down to 70ch: every line
+   of prose lands between roughly 45 and 90 characters, on every page. */
+:root {
+  --ss-measure: 70ch;
+}
+
+/* One section token between the tool's first screen and the first section.
+   The kit gives the tool card its own bottom margin on top of the hero's
+   bottom pad, and the section after the hero opens with a full top pad (the
+   kit's neighbour rule only strips section-to-section pads), so the first gap
+   ran past twice the section token on every tool page. The hero keeps its
+   bottom pad; the tool card's margin and the section's second pad go. */
+main > .ss-hero .ss-hero-tool {
+  margin-block-end: 0;
+}
+main > .ss-hero:not(.ss-band) + .ss-section:not(.ss-band) {
+  padding-block-start: 0;
+}
+
 /* The ring controls under the stage: zoom and the offset fields that follow
    the drag. */
 .crop-offset-row {
