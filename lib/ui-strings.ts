@@ -77,6 +77,14 @@ const primary = {
   sampleSourceAlt: "Square photograph of a lake at dusk, the sample input the tool cuts the circle from",
   alphaAlt: "The sample photograph cropped into a circle, its transparent corners letting a checkerboard and a solid colour show through",
   alphaCaption: "The same circle over a checkerboard and a solid background: the corners are clear, so any page colour shows through.",
+
+  // PNG page figures (the sample's real run, drawn beside the text)
+  pipelineAlt: "Three stages of the same export: the square photograph, the dashed crop circle over it, and the finished circle PNG",
+  pipelineCaption: "One run of the tool: open the photo, place the circle, export the transparent PNG.",
+  rimAlt: "A close-up of the circle's edge: on a JPG the corner pixels fill with white; as PNG a checkerboard shows through",
+  rimCaption: "At the edge, pixel by pixel: JPG bakes white into the corners, PNG keeps them clear.",
+  jpgPngAlt: "The same circle output twice: saved as JPG the corners are white, saved as PNG a checkerboard shows through",
+  jpgPngCaption: "The same crop saved twice: as JPG the corners turn white; as PNG they stay transparent.",
   faqHeading: "Frequently asked questions",
   lastUpdated: "Last updated {date}",
 

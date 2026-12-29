@@ -1058,6 +1058,44 @@ main > .ss-hero:not(.ss-band) + .ss-section:not(.ss-band) {
   stroke-width: 1.2;
   stroke-dasharray: 3 2.5;
 }
+
+/* The PNG page's supporting figures: the export pipeline (the sample
+   photo, the placed circle, the exported PNG), the JPG/PNG corner
+   comparison, and the corner edge up close — all the sample's real run. */
+.crop-pipeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.crop-pipeline > span {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--checker);
+}
+.crop-pipeline > span > img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.crop-pipeline > span > img.crop-pipe-result {
+  inset: 4%;
+  inline-size: 92%;
+  block-size: 92%;
+}
+.crop-jpg-white {
+  background: #fff;
+}
+.crop-rim-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius);
+}
 .crop-alpha-stage img {
   position: absolute;
   inset: 3%;
