@@ -743,6 +743,15 @@ export function CircleCropTool({
           >
             {statusText}
           </p>
+        </div>
+
+        {/* The built-in sample is a demo, not a customer step: it keeps its
+            own labelled strip at the foot of the card, apart from the
+            choose-image and download actions, and pressing it leaves a
+            verifiable output — the cropped circle in the preview above and
+            the sample's own name in the file bar and readout. */}
+        <div className="crop-example" role="group" aria-label={t.sampleBadge}>
+          <span className="crop-example-badge">{t.sampleBadge}</span>
           <button
             type="button"
             className="quiet-link crop-sample-btn"
@@ -751,6 +760,9 @@ export function CircleCropTool({
           >
             {t.trySample}
           </button>
+          <span className="crop-example-note">
+            {fileName === sampleName ? t.sampleLoadedNote : t.sampleNote}
+          </span>
         </div>
       </div>
     </section>

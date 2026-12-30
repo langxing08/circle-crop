@@ -27,6 +27,10 @@ const primary = {
   fileTypeHint: "PNG, JPG, WebP or GIF, up to 16 MB",
   trySample: "Try this sample",
   sampleBadge: "Sample",
+  sampleNote:
+    "Runs a built-in sample photo through the tool right on this page, so you can see the cropped result before opening your own image.",
+  sampleLoadedNote:
+    "The sample is loaded — its cropped result is the circle preview above.",
   sampleCredit: "Sample image generated with Circle Crop and dedicated to the public domain (CC0): free to use for anything, no attribution required.",
   circleSize: "Circle size",
   zoomUnit: "%",
