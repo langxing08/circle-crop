@@ -320,7 +320,8 @@ h1, h2, h3, h4 {
     white-space: nowrap;
   }
   .crop-shell .crop-sample-btn {
-    padding: 4px 6px;
+    min-height: 32px;
+    padding: 6px 10px;
     font-size: 0.85rem;
     white-space: nowrap;
   }
@@ -454,7 +455,8 @@ h1, h2, h3, h4 {
   gap: 2px 16px;
 }
 .crop-sample-btn {
-  padding: 6px 8px;
+  min-height: 32px;
+  padding: 6px 10px;
   font-size: 0.9rem;
 }
 
