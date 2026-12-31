@@ -194,6 +194,17 @@
       "navLabel": "Avatar",
       "lastModified": "2026-12-27",
       "canonical": "/circle-crop-avatar/"
+    },
+    {
+      "path": "/circle-crop-image/",
+      "contentKey": "circle-crop-image",
+      "role": "guide",
+      "title": "Circle Crop Image – Crop Any Photo Into a Circle Online",
+      "description": "Turn any photo into a perfect circle image in your browser: drag the circle, export a transparent PNG, free with no sign-up. Steps, sizes and examples inside.",
+      "index": true,
+      "navLabel": "Circle crop image",
+      "lastModified": "2026-12-31",
+      "canonical": "/circle-crop-image/"
     }
   ],
   "nav": [
@@ -208,6 +219,10 @@
     {
       "label": "Avatar",
       "href": "/circle-crop-avatar/"
+    },
+    {
+      "label": "Circle crop image",
+      "href": "/circle-crop-image/"
     }
   ],
   "navGroups": [],
@@ -867,6 +882,10 @@
         {
           "label": "Avatar",
           "href": "/circle-crop-avatar/"
+        },
+        {
+          "label": "Circle crop image",
+          "href": "/circle-crop-image/"
         }
       ]
     },
