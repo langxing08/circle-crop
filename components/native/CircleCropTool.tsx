@@ -115,6 +115,14 @@ export function CircleCropTool({
   const ready = dims !== null && customValid && effSize >= MIN_CUSTOM;
   const zoomPct = dims && circle ? Math.round((circle.d / Math.min(dims.w, dims.h)) * 100) : 100;
 
+  /** The answer the current settings produce: the export size and its PNG
+   * readout. Shown when a picture is ready and — computed from the visible
+   * defaults — on arrival, so the first screen already holds a real answer
+   * instead of waiting for a click. */
+  const answerText =
+    borderPx > 0 && ringHex
+      ? `${effSize} × ${effSize} · ${formatMessage(t.statusBorder, { width: borderPx })} · ${t.statusTail}`
+      : `${effSize} × ${effSize} · ${t.statusTail}`;
   const statusText =
     state === "error"
       ? errorKind === "no-file"
@@ -130,11 +138,9 @@ export function CircleCropTool({
                 : t.sampleFailed
       : state === "working"
         ? t.decoding
-        : ready && dims
-          ? borderPx > 0 && ringHex
-            ? `${effSize} × ${effSize} · ${formatMessage(t.statusBorder, { width: borderPx })} · ${t.statusTail}`
-            : `${effSize} × ${effSize} · ${t.statusTail}`
-          : "";
+        : effSize >= MIN_CUSTOM
+          ? answerText
+          : t.addImage;
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
