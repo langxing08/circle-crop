@@ -60,6 +60,11 @@ export function CircleCropAvatarPage({ route, content, config }: NativeRouteProp
     "avatar-sizes": (section) => (
       <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
         <Points items={toPoints(section.items)} />
+        <p>
+          Working from an ordinary photo rather than a profile picture? The{" "}
+          <a href="/circle-crop-image/">circle crop image guide</a> walks any
+          photo through the same editor, from upload to the finished circle.
+        </p>
       </Section>
     ),
     border: (section) => (

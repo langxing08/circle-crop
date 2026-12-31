@@ -233,6 +233,11 @@ export function CircleCropPngPage({ route, content, config }: NativeRouteProps) 
           round-profile-picture job step by step in{" "}
           <a href="/circle-crop-avatar/">Circle Crop Avatar: How to Make a Round Profile Picture</a>.
         </p>
+        <p>
+          Starting from a plain photo instead? The whole job, from upload to a
+          finished circle, is walked through in{" "}
+          <a href="/circle-crop-image/">Circle Crop Image – Turn Any Photo Into a Perfect Circle Online</a>.
+        </p>
       </Section>
     ),
   };

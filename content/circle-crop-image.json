@@ -1,0 +1,206 @@
+{
+  "title": "Circle Crop Image – Crop Any Photo Into a Circle Online",
+  "description": "Turn any photo into a perfect circle image in your browser: drag the circle, export a transparent PNG, free with no sign-up. Steps, sizes and examples inside.",
+  "h1": "Circle Crop Image – Turn Any Photo Into a Perfect Circle Online",
+  "heroText": "A circle crop image is a photo cut to a circle: the round area you choose stays, and the four corners become fully transparent instead of white. It is the standard shape for profile pictures, social posts and badges, which is why a circle crop image is what so many platforms are really asking for when they ask for a picture. You can make one in about half a minute on [Circle Crop](/): pick a jpg, png, webp or gif, drag the circle over the part of the photo you want to keep, and download a PNG at exactly the size you need. Everything runs in your browser, so the picture never leaves your device, there is no sign-up, and the tool is free. This guide explains what the shape is for, walks the whole job step by step on the site's own first-screen editor, and works a full example from a real portrait photo through a checked export.",
+  "ctas": [
+    {
+      "label": "Crop an image into a circle",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the transparent PNG guide",
+      "href": "/circle-crop-png/"
+    },
+    {
+      "label": "See the avatar size guide",
+      "href": "/circle-crop-avatar/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is",
+      "title": "What a circle crop image is, and when one is the right shape",
+      "body": "The name describes the result exactly. Where an ordinary crop trims a photo to a smaller rectangle, a circular crop keeps only the disc you place over the picture and turns everything outside it — the four corners of the original file — transparent. What you get is a square canvas with a round picture inside it, which is precisely what most surfaces that display photos actually draw.",
+      "items": [
+        {
+          "title": "The shape, precisely",
+          "body": "A circle crop image is a square file whose visible content is a disc. The pixels outside the circle are not white, black or any other color — they are transparent, so whatever sits behind the picture on a web page, in an app or on a slide shows straight through. If you want the transparency itself explained in more depth, or the same job applied to logos and artwork rather than photos, the [circle crop PNG guide](/circle-crop-png/) covers that ground."
+        },
+        {
+          "title": "Where the shape is expected",
+          "body": "Profile pictures are the obvious case: social networks, chat apps, forums and comment systems all mask uploads into a circle whether you crop first or not. Making the circle crop image yourself means you decide what the disc contains instead of trusting a platform's automatic center cut. Round badges, stickers, podcast artwork and circular buttons in slide decks are other everyday uses for the same file."
+        },
+        {
+          "title": "When a square is better",
+          "body": "The circle is a display convention, not a rule for every picture. Landscapes, wide product shots and documents keep more of their meaning as rectangles. A good test: if the interesting part of the photo fits inside a disc without losing its context, a circular version works; if it does not, leave the corners on."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "title": "How to circle crop an image online, step by step",
+      "body": "The whole job happens on the home page editor, which is ready on the first screen — nothing to configure, install or sign up for. The six steps below turn any picture into a finished circle crop image, from picking the file to saving the download. If you would rather try first and read later, [crop image into a circle](/) right now and come back for the details.",
+      "items": [
+        {
+          "title": "1. Open the editor",
+          "body": "Go to the [home page](/). The circular crop tool sits at the top of the screen, ready before you touch anything — no settings to choose and no page to scroll past."
+        },
+        {
+          "title": "2. Pick your photo",
+          "body": "Choose a jpg, png, webp or gif from your device. Portrait, landscape or square — any shape is fine, because you place the circle, not the photo."
+        },
+        {
+          "title": "3. Position the circle",
+          "body": "Click or touch inside the circle and drag it until it covers exactly the area you want to keep. Everything inside the disc stays; everything outside it becomes transparent."
+        },
+        {
+          "title": "4. Resize with the Zoom slider",
+          "body": "The Zoom slider scales the circle from 10% to 400% of the image's shorter side: lower values take in more of the scene, higher values tighten in on the subject. For fine placement, nudge the circle with the arrow keys instead of dragging — each press moves it a small step."
+        },
+        {
+          "title": "5. Add a border if you want one",
+          "body": "Pick a color and a thickness between 1 and 20 pixels, and the ring is drawn on the circle's edge itself. Skip this step and the export is simply the disc and transparent corners."
+        },
+        {
+          "title": "6. Export and save",
+          "body": "Choose an export size, and the download lands in your downloads as a PNG ready to use. A run through these six steps usually takes about half a minute, start to finish."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: a portrait photo to a 512 × 512 circle",
+      "body": "Here is a full run from a real input to a checked output, so you can compare your own screen against it at every step. The source photo is a 4000 × 3000 portrait taken on a phone: the subject stands slightly left of center with a busy park behind. The goal is a 512 × 512 circle crop image of the head and shoulders.",
+      "items": [
+        {
+          "title": "Input and settings",
+          "body": "The photo loads with the circle centered, which lands on the subject's jacket rather than the face. The settings for this run: circle dragged up and to the right until it centers between the eyes, Zoom at about 150%, border off, export preset 512."
+        },
+        {
+          "title": "Placement",
+          "body": "Dragging got close but clipped the chin, so the arrow keys finished the job: three taps up and two left moved the disc until the whole head fits with margin above the hair and below the chin. At 150% the circle spans roughly the head and the top of the shoulders."
+        },
+        {
+          "title": "Result",
+          "body": "The download is a single PNG, 512 × 512 pixels. The head sits centered in the disc; the park background exists only inside the circle and is gone from the corners entirely. Side by side with the original, the rectangular photo shows the whole park while the circular version holds just the person — that difference is the whole point of the crop."
+        },
+        {
+          "title": "Verify the output",
+          "body": "Two checks confirm the file does what it should. Opened against a dark background, the corners show as empty — genuinely transparent, not white — and the circle's edge is smooth, with no stray pixels at the boundary. Checking the file's properties shows the dimensions are exactly 512 × 512: square, as a circle crop image must be, with the picture filling the inscribed disc."
+        },
+        {
+          "title": "Limitations to expect",
+          "body": "The tool changes the shape of a circle crop image, not its content. Colors, sharpness and detail come through exactly as they were in the original; the editor does not retouch, blur the background or add anything beyond the optional border. A very large photo on an older phone can take a moment to decode — that is your device working, not an upload."
+        },
+        {
+          "title": "If something looks wrong",
+          "body": "Corners showing white in a viewer usually means the viewer, not the file: most fill empty pixels with white, so test on a dark surface instead. A clipped chin or head means the Zoom slider is set too high for the framing you want — drop it a step and reposition. If no download starts, pick the export size again; the file is produced only once a size is chosen."
+        }
+      ]
+    },
+    {
+      "id": "sizes",
+      "title": "Circle crop image sizes: presets, custom sizes and print",
+      "body": "The tool offers four export presets — 128, 256, 512 and 1024 pixels — plus a custom size field that accepts anything from 16 to 4096 pixels. Which one suits your circle crop image depends on where it will be shown and how large. The notes below sort the common cases, and for platform-by-platform profile picture numbers the [circle crop avatar guide](/circle-crop-avatar/) lists what each service asks for.",
+      "items": [
+        {
+          "title": "Choosing between the presets",
+          "body": "The four presets are a spread, not a ladder you must climb: 128 for small interface spots such as comment avatars, 256 for medium display, 512 as a comfortable all-round choice, and 1024 when the circle appears large or will be scaled by the platform. When unsure, take the next preset up — displays shrink a bigger file cleanly, while enlarging a small one is what makes edges soft."
+        },
+        {
+          "title": "Typing a custom size",
+          "body": "When a design file, a template or a specification names an exact number, type it into the custom field. It takes any value from 16 to 4096 pixels — the same square dimensions a circle crop image needs, one number applied to both width and height."
+        },
+        {
+          "title": "Sizing for print",
+          "body": "Print needs pixels matched to physical size. At 300 dpi — the common print standard — a 1024-pixel export prints about 8.7 cm across, and a 512-pixel export about 4.3 cm, which suits a badge or a round sticker. Pick the preset that covers your printed size at 300 dpi, or set a custom value if the job specifies exact dimensions."
+        },
+        {
+          "title": "Thumbnails and other small uses",
+          "body": "At small display sizes any preset works, because the file is larger than the spot it fills. What matters more at that scale is framing: the subject centered in the disc with room around it, which the placement tips below cover."
+        }
+      ]
+    },
+    {
+      "id": "transparent-png",
+      "title": "Export as PNG with transparent corners",
+      "body": "Every export is a PNG, and the corners outside the circle are fully transparent. That combination is the point of the format choice: PNG is the standard web format that carries transparency, so the finished picture sits directly on whatever is behind it.",
+      "items": [
+        {
+          "title": "Why transparency matters on websites",
+          "body": "A circular photo that keeps white corners shows a white box on any colored or dark background — on dark themes the square edges glare. With transparent corners, the same circle crop image drops onto a page, an email signature or a slide with no visible box at all: the disc is the only thing that renders."
+        },
+        {
+          "title": "What the export produces",
+          "body": "Each download is a PNG with an alpha channel: the circle crop image fully drawn inside the disc, and the four corners at zero opacity around it. If you added a border, the ring is drawn on the circle's edge and the corners stay transparent outside it."
+        },
+        {
+          "title": "Your photo never leaves your device",
+          "body": "All processing — decoding the file, positioning the circle, drawing the export — happens entirely in your browser. No copy of the image is uploaded to this site or any server; there is no cloud step at all. This was verified before release by inspecting the browser's network panel during a full run: the picture generates zero image-related network requests. It also means the tool keeps working without a connection once the page has loaded."
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "title": "Getting the circle placement right",
+      "body": "Placement decides whether the finished circle looks deliberate. These four habits transfer to any photo you bring to the editor.",
+      "items": [
+        {
+          "title": "Center on the subject, not the photo",
+          "body": "The circle's center is what viewers read as the middle of the picture. Put it on the face, the logo or the object, even if that leaves the original photo looking off-balance."
+        },
+        {
+          "title": "Let square photos breathe",
+          "body": "A square input already matches the export's proportions, so at 100% the circle touches all four sides. Zoom below 100% to keep a margin between the subject and the edge of the disc."
+        },
+        {
+          "title": "Use wide or tall photos deliberately",
+          "body": "On a portrait photo the circle can only span part of the frame: at 100% it covers the full height and the middle strip of the width. Slide and scale until the disc holds what matters and ignores the rest of the scene."
+        },
+        {
+          "title": "Judge it small",
+          "body": "Zoom the browser out or squint before downloading: if the circle crop image still reads clearly at thumbnail size, the framing works. If the subject turns into a smudge, zoom the circle in further."
+        }
+      ]
+    },
+    {
+      "id": "related-guides",
+      "title": "Where to go next",
+      "body": "Two guides on this site pick up where this one ends, each aimed at the same editor with a different job in mind.",
+      "items": [
+        {
+          "title": "For transparent artwork and web assets",
+          "body": "The [circle crop PNG](/circle-crop-png/) guide covers circular exports as design assets — buttons, icons, stickers — where transparency and exact pixel dimensions matter most."
+        },
+        {
+          "title": "For profile pictures specifically",
+          "body": "The [circle crop avatar](/circle-crop-avatar/) page frames the same editor around profile photos: how to place the circle on a face, and what a circle crop image should be sized at for each platform."
+        },
+        {
+          "title": "Straight to the tool",
+          "body": "If you already have a photo ready, [crop an image into a circle](/) now — the editor sits on the first screen, and your picture stays on your device the whole time."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I crop several photos at once?",
+      "answer": "No. The tool works on one image at a time: load a photo, crop it, download it, then load the next. There is no batch mode."
+    },
+    {
+      "question": "Does the download have a watermark?",
+      "answer": "No. The exported PNG is exactly your cropped picture — nothing is added to it, and no account or upgrade removes a mark because there is none."
+    },
+    {
+      "question": "Will cropping change the quality of my photo?",
+      "answer": "The content is untouched; the export size is what governs detail. Exporting at or above the largest size where the circle is displayed keeps it sharp, while exporting much smaller than the display size softens the edge."
+    },
+    {
+      "question": "Is there a limit on how many images I can make?",
+      "answer": "No. There is no cap on use — make as many exports as the task needs, one file at a time."
+    }
+  ]
+}
