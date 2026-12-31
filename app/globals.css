@@ -916,15 +916,18 @@ main > .cc-doc-date.ss-container { inline-size: auto; margin-inline: 0; }
 /* Sample frames: the picture gets its own painted box so the label never sits
    on the checkerboard, and the round corners clip the box, not the PNG itself. */
 .crop-sample-media {
-  display: block;
+  display: grid;
+  place-items: center;
   inline-size: 100%;
-  line-height: 0;
+  aspect-ratio: 1;
+  background: var(--surface);
   border-radius: var(--radius);
   overflow: hidden;
 }
 .crop-sample-media img {
   inline-size: 100%;
-  block-size: auto;
+  block-size: 100%;
+  object-fit: contain;
   border-radius: 0;
 }
 
@@ -953,6 +956,11 @@ main > .cc-doc-date.ss-container { inline-size: auto; margin-inline: 0; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+@media (max-width: 39.99em) {
+  .crop-sample-frames {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .crop-sample-frame {
   display: grid;
