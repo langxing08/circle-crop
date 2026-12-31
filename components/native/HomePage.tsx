@@ -47,8 +47,8 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             <img
               src="/images/sample-source.jpg"
               alt={t.sampleSourceAlt}
-              width={512}
-              height={512}
+              width={1600}
+              height={1200}
               loading="lazy"
               decoding="async"
             />

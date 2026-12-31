@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-31 · Circle Crop: live runtime verification still pending from the 2026-12-31 repair — (a) Plausible tag executing in a real browser on https://circlecropapp.com (config src plausible.shipsolo.io/js/script.js + data-domain ci — why: The repair's run_command/quick_check were refused the entire session by cf_included_quota (~30 polls across hours, never reset), so the prepared browser probe (.cache/check.mjs) never ran. Next run: run these two probes first, then mark orq_r1t9vzz98a and orq_ (from run_6e0f6a80-3f7)
 - 2026-12-26 · Circle Crop 设计阶段无法渲染首页草稿：站长本月关闭了 Cloudflare 浏览器检查，render_draft 报 owner_browser_unavailable；设计已改用 self_check_draft 验证并通过，草案保留在 check_design 文档旁。 — why: 2026-12 设计轮 render_draft 失败，站长选择不加浏览器成本；后续轮次同样直接用 self_check_draft，不必重试渲染。 (from run_ea154529-e92-design)
 
 ## Lessons
