@@ -474,6 +474,13 @@ h1, h2, h3, h4 {
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
 }
+/* The tool card's inner regions — the dashed upload field and the sample
+   strip — stay fields, not nested cards: their corner radius sits below
+   the card radius, so the bench card's own frame is the only card here. */
+.crop-shell .ss-drop,
+.crop-example {
+  border-radius: 3px;
+}
 .crop-example-badge {
   flex: none;
   padding: 2px 9px;
