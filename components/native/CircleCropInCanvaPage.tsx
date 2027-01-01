@@ -96,6 +96,10 @@ export function CircleCropInCanvaPage({ route, content, config }: NativeRoutePro
                 </div>
               ))}
             </Cards>
+            <p>
+              Working on a PowerPoint slide instead? The same job has its own
+              walkthrough: <a href="/circle-crop-in-powerpoint/">how to circle crop an image in PowerPoint</a>.
+            </p>
             <div className="ss-closing-action">
               {primary ? (
                 <a className="ss-primary" href={primary.href}>
