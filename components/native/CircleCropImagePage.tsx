@@ -57,6 +57,10 @@ export function CircleCropImagePage({ route, content, config }: NativeRouteProps
     placement: (section) => (
       <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
         <Points items={toPoints(section.steps ?? section.items)} />
+        <p>
+          Curious how the tool works and who runs it? Read{" "}
+          <a href="/about/">About Circle Crop</a>.
+        </p>
       </Section>
     ),
   };

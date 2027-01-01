@@ -75,6 +75,10 @@ export function CircleCropAvatarPage({ route, content, config }: NativeRouteProp
     export: (section) => (
       <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
         <Points items={toPoints(section.items)} />
+        <p>
+          For how the editor works end to end and why nothing is uploaded, read{" "}
+          <a href="/about/">About Circle Crop</a>.
+        </p>
       </Section>
     ),
     "other-tools": toolCard,

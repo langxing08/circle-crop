@@ -1,0 +1,159 @@
+{
+  "title": "About Circle Crop – Who We Are and How the Tool Works",
+  "description": "Who we are and how the Circle Crop tool works: free, no sign-up, everything runs in your browser and your images are never uploaded.",
+  "h1": "About Circle Crop",
+  "heroText": "Circle Crop is a free online tool that crops any image into a circle with a transparent background. It is built for people who need a round picture right now — a profile picture, a social post graphic, a logo or a badge — and who would rather not open a design app for a job that takes under a minute. You pick an image, place the circle where you want it, and download a PNG whose corners are already transparent. Everything happens in your browser: the image is never uploaded, and there is no account to create. If you have landed here to find out about Circle Crop before using it, this page is that explanation — who is behind the tool, exactly how a result is made, what happens to your data, and how to reach us.",
+  "ctas": [
+    {
+      "label": "Start cropping now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the privacy commitment",
+      "href": "/privacy/"
+    },
+    {
+      "label": "Contact us",
+      "href": "/contact/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How a crop is made, step by step",
+      "body": "The whole job happens in the editor that sits at the top of the [home page](/). There is nothing to set up before the first crop: open the page, and the tool is ready for a file. The steps below describe one full pass from source image to finished PNG, and they are the same on every device — the only thing that changes is the pointer, a finger on a touchscreen and a mouse or trackpad everywhere else.",
+      "items": [
+        {
+          "title": "Pick an image",
+          "body": "Choose a jpg, png, webp or gif from your device. Any shape of source file works — portrait, landscape or square — because the circle is yours to place, not the photo's own edges. There is no preparation step: whatever you already have on hand is the right starting point."
+        },
+        {
+          "title": "Drag the circle into position",
+          "body": "Click or touch inside the circle and drag it until it frames the part of the image you want to keep. The circle starts centered, so most jobs begin with a single drag toward the subject. Everything inside the circle stays; everything outside it becomes transparent in the export."
+        },
+        {
+          "title": "Resize with the Zoom slider or the arrow keys",
+          "body": "The Zoom slider scales the circle between 10% and 400% of the image's shorter side: slide down to show more of the scene, up to tighten on the subject. For fine placement, use the arrow keys instead — each press nudges the circle a small step, which is steadier than dragging when you are framing a face or centering a logo."
+        },
+        {
+          "title": "Add an optional border",
+          "body": "If you want a ring around the circle, pick a color and set a thickness anywhere from 1 to 20 pixels. The border is drawn on the circle itself, never as a square frame around the image. Skip it, and the export is simply the picture with transparent corners."
+        },
+        {
+          "title": "Choose a size and export",
+          "body": "Export at one of the presets — 128, 256, 512 or 1024 pixels — or type a custom size anywhere from 16 to 4096 pixels. The output is a PNG: the circle holds the image and the area outside it is fully transparent, so the file sits cleanly on whatever background a platform, a slide or a page puts behind it."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "What happens to your image",
+      "body": "This is the part worth being plain about, because image tools have earned some suspicion. The crop on Circle Crop runs on canvas in your browser. Decoding the file, positioning the circle, drawing the border, rendering the export — every step of the work happens on your device. Nothing is uploaded, and no server ever touches your image.",
+      "items": [
+        {
+          "title": "Nothing leaves your device",
+          "body": "There is no upload step in the flow at all. The file you pick is read locally by your browser, processed in memory, and written back out as a download. No copy of your image reaches this site or anyone else's, and none is stored anywhere along the way."
+        },
+        {
+          "title": "What this means in practice",
+          "body": "Closing the tab leaves nothing behind on the site's side: there is no history of your images, no gallery, no account quietly holding them. A fresh visit starts empty, every time, whether it is your first crop or your hundredth."
+        },
+        {
+          "title": "Where the full detail lives",
+          "body": "This page states the core commitment; the [privacy page](/privacy/) holds the complete version, spelling out in plain language what the site does and does not collect. Between the two, you should be able to predict exactly what the tool does with a file before you give it one."
+        }
+      ]
+    },
+    {
+      "id": "what-it-is-not",
+      "title": "What Circle Crop is not",
+      "body": "What a tool leaves out matters as much as what it includes. The editor was built to strip the friction from a small job that people do again and again, so the things that usually get in the way on image sites were left out deliberately. Here is what you will not run into here.",
+      "items": [
+        {
+          "title": "No account and no sign-up",
+          "body": "You never create a profile, confirm an email address or remember a password. Opening the page is the entire onboarding, and nothing about the tool changes if you come back tomorrow."
+        },
+        {
+          "title": "No watermark and no limit",
+          "body": "Exports carry no watermark, and there is no cap on how many images you crop. Crop one image in ten seconds or work through a whole set in one sitting — the tool treats both exactly the same."
+        },
+        {
+          "title": "Nothing to install",
+          "body": "No app, no browser extension, no download required before the download you actually came for. The tool runs in the browser you already have, on a phone or on a desktop, with no difference in the steps."
+        }
+      ]
+    },
+    {
+      "id": "entry-points",
+      "title": "Where to start for your job",
+      "body": "The editor on the home page handles every round crop, but the site also keeps guides aimed at the two jobs people arrive with most often. If your task matches one of them, the guide is the faster way in, because it walks the same editor with your exact output in mind rather than leaving you to work out the framing and the export size alone.",
+      "items": [
+        {
+          "title": "For round profile pictures",
+          "body": "The [avatar guide](/circle-crop-avatar/) is purpose-built for profile pictures: framing a face so it still reads at thumbnail size, choosing an export size that platforms scale down cleanly, and deciding whether a border helps or gets in the way."
+        },
+        {
+          "title": "For cropping any photo into a circle",
+          "body": "The [image guide](/circle-crop-image/) covers the general case — circular photos for social posts, slides, buttons or print — and takes you from a plain, any-shape photo to a finished circular image with the same step-by-step approach."
+        },
+        {
+          "title": "For everything else",
+          "body": "If you already know exactly what you need, skip the reading: the [tool on the home page](/) is ready at the top of the screen, and a crop is a few drags and one export away."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "How to reach us",
+      "body": "Real people read what arrives through the [contact page](/contact/), and the page is monitored. Questions about Circle Crop — a step that is unclear, a use case the guides do not cover, something that flat-out broke — all go through there, and a message is the direct line to the people who maintain the tool.",
+      "items": [
+        {
+          "title": "What to write",
+          "body": "A sentence or two about what you were doing and what you expected is enough. If something went wrong, mentioning the browser you were using and roughly how large the image was helps us reproduce it. One note: do not try to send the image itself — per the privacy model above, there is no upload route for it anyway, and we prefer to keep it that way."
+        },
+        {
+          "title": "What happens to a message",
+          "body": "Messages are read and answered. Feature requests and missing use cases are noted, and they shape what gets built or documented next. Where something simply cannot be done, the reply says so plainly rather than leaving you waiting on a maybe."
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "How this site is run",
+      "body": "One idea runs through the whole site: a tool should do one job and get out of the way. That idea shapes how the pages are written as much as how the editor works, and it is the shortest honest description of the approach behind Circle Crop.",
+      "items": [
+        {
+          "title": "One job, done fast",
+          "body": "Circle Crop crops images into circles. It does not filter, retouch, batch-process or store a library. Every feature that exists — the zoom, the border, the size presets — exists in service of that one job, and anything that did not serve it was left out rather than added on."
+        },
+        {
+          "title": "One page per need",
+          "body": "Each page answers one need: the home page holds the tool, a guide each covers avatars and general circular images, this page explains the site. The aim is that you land on the page written for your job, not on a homepage you have to dig through to find what you came for."
+        },
+        {
+          "title": "The privacy promise on every page",
+          "body": "The commitment that your image never leaves your device is not a footnote here — it is written into every page of the site, because it is part of how the tool works, not a policy bolted on afterwards."
+        },
+        {
+          "title": "Described, not ranked",
+          "body": "The site describes what the tool does and lets you judge it by using it. You will not find comparisons against other tools or claims about being the best at anything — a plain description of the steps and the output is the whole pitch."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where does my exported file go?",
+      "answer": "To your device's usual download location — the same place any file you download in the browser lands. The site keeps no copy and no record of it; once the file is saved on your device, the site's part in the job is finished, and what you do with the file stays entirely on your side."
+    },
+    {
+      "question": "Do I keep the rights to the images I crop?",
+      "answer": "Yes. The tool processes your image on your device and makes no claim over it, before or after the crop. The exported file is yours to use however your original image allowed — the crop changes the shape of the picture, not the ownership of it."
+    },
+    {
+      "question": "Who is behind Circle Crop?",
+      "answer": "An independent web project, built and maintained by the people who answer the [contact page](/contact/). There is no company profile to look up and no account system standing behind the tool — the contact page is the direct line to whoever runs it, and it is read."
+    }
+  ]
+}
