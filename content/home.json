@@ -50,7 +50,7 @@
       "id": "use-cases",
       "items": [
         {
-          "body": "Most platforms crop avatars to a circle. Crop your photo to the shape they will actually show, so the framing is yours, not theirs — see our [circle crop avatar](/circle-crop-avatar/) guide for a round profile picture.",
+          "body": "Most platforms crop avatars to a circle. Crop your photo to the shape they will actually show, so the framing is yours, not theirs — see our [circle crop avatar](/circle-crop-avatar/) guide for a round profile picture. Working from a phone instead of a laptop? The [circle crop image on iphone](/circle-crop-on-iphone/) guide walks the same crop in Safari, with nothing to install.",
           "title": "Profile picture"
         },
         {
