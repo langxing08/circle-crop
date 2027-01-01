@@ -238,6 +238,11 @@ export function CircleCropPngPage({ route, content, config }: NativeRouteProps) 
           finished circle, is walked through in{" "}
           <a href="/circle-crop-image/">Circle Crop Image – Turn Any Photo Into a Perfect Circle Online</a>.
         </p>
+        <p>
+          Doing all of this on a phone? The{" "}
+          <a href="/circle-crop-on-iphone/">circle crop on iPhone guide</a>{" "}
+          covers the same editor in Safari, no app needed.
+        </p>
       </Section>
     ),
   };

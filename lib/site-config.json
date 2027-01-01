@@ -249,6 +249,17 @@
       "navLabel": "Circle crop in Photoshop",
       "lastModified": "2027-01-01",
       "canonical": "/circle-crop-photoshop/"
+    },
+    {
+      "path": "/circle-crop-on-iphone/",
+      "contentKey": "circle-crop-on-iphone",
+      "role": "guide",
+      "title": "Circle Crop Image on iPhone: In Safari, No App",
+      "description": "The iPhone Photos app can't crop to a circle. Crop any photo into a circle on your iPhone in Safari, export a transparent PNG, and nothing leaves your device.",
+      "index": true,
+      "navLabel": "Circle crop on iPhone",
+      "lastModified": "2027-01-01",
+      "canonical": "/circle-crop-on-iphone/"
     }
   ],
   "nav": [
@@ -930,6 +941,10 @@
         {
           "label": "Circle crop image",
           "href": "/circle-crop-image/"
+        },
+        {
+          "label": "Circle crop on iPhone",
+          "href": "/circle-crop-on-iphone/"
         },
         {
           "label": "Circle crop in Canva",
