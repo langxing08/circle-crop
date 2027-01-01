@@ -66,7 +66,7 @@
       "items": [
         {
           "title": "Check the corners before you use the file",
-          "body": "Open the exported PNG on a coloured background or in any viewer that shows the checkerboard pattern. If the corners show the pattern, the transparency survived; if they are white, an earlier step saved a JPEG or left the Background layer locked. Fixing it means redoing step five and exporting again — not editing the white corners by hand. Treat PNG as the default circle crop photoshop format and you will never chase white corners again."
+          "body": "Open the exported PNG on a coloured background or in any viewer that shows the checkerboard pattern. If the corners show the pattern, the transparency survived; if they are white, an earlier step saved a JPEG or left the Background layer locked. Fixing it means redoing step five and exporting again — not editing the white corners by hand. That glance is the circle crop photoshop habit worth keeping, because it costs nothing and catches a wrong-format export before anyone else does. Treat PNG as the default circle crop photoshop format and you will never chase white corners again."
         },
         {
           "title": "Pick the pixel size on purpose",
@@ -89,7 +89,7 @@
         },
         {
           "title": "A soft or ragged edge",
-          "body": "Two causes: Anti-aliased left unticked in the marquee options leaves a stepped edge, while exporting much smaller than the source resolution resamples the curve harshly. Tick Anti-aliased, work from the largest photo you have, and let the export field do the resizing in one step. A flattened file turns any circle crop photoshop attempt into a plain rectangle."
+          "body": "Two causes: Anti-aliased left unticked in the marquee options leaves a stepped edge, while exporting much smaller than the source resolution resamples the curve harshly. Tick Anti-aliased, work from the largest photo you have, and let the export field do the resizing in one step — both fixes are one tick and one setting, and they cover the edge complaints that fill most circle crop photoshop help threads. A flattened file turns any circle crop photoshop attempt into a plain rectangle."
         }
       ]
     },
@@ -104,7 +104,7 @@
         },
         {
           "title": "Use the browser tool when the circle is the deliverable",
-          "body": "The [circle crop tool](/) on this site is ready on the first screen: drop the photo, drag the circle over the area to keep, resize it with the Zoom slider and download. The export is the circle itself, with presets at 128, 256, 512 and 1024 pixels plus a custom field from 16 to 4096 — no canvas to crop, no export dialog to misconfigure."
+          "body": "The [circle crop tool](/) on this site is ready on the first screen: drop the photo, drag the circle over the area to keep, resize it with the Zoom slider and download. The export is the circle itself, with presets at 128, 256, 512 and 1024 pixels plus a custom field from 16 to 4096 — the same transparent output a circle crop photoshop workflow aims at, with no canvas to crop and no export dialog to misconfigure."
         },
         {
           "title": "Transparent corners either way, free only one way",
@@ -158,11 +158,11 @@
     },
     {
       "question": "Why is my circle coming out as an oval?",
-      "answer": "The Elliptical Marquee tool draws free ellipses unless you hold Shift while dragging, which constrains it to a perfect circle. To fix a selection you have already drawn, use Select → Transform Selection and hold Shift on a corner handle. Adding Alt or Option as well draws the circle outward from the centre."
+      "answer": "The Elliptical Marquee tool draws free ellipses unless you hold Shift while dragging, which constrains it to a perfect circle. To fix a selection you have already drawn, use Select → Transform Selection and hold Shift on a corner handle. Adding Alt or Option as well draws the circle outward from the centre. That Shift hold is the tip every circle crop photoshop tutorial opens with, because it is where nearly every oval begins."
     },
     {
       "question": "Can I circle crop a photoshop file without losing quality?",
-      "answer": "Work from the largest photo you have, tick Anti-aliased in the marquee options, and set the export's Image Size to the size the circle will actually be displayed at — 512 pixels suits a large avatar, 256 a web button. One downscale at export keeps the edge clean; shrinking repeatedly or upscaling a small export softens it."
+      "answer": "Work from the largest photo you have, tick Anti-aliased in the marquee options, and set the export's Image Size to the size the circle will actually be displayed at — 512 pixels suits a large avatar, 256 a web button. One downscale at export keeps the edge clean; shrinking repeatedly or upscaling a small export softens it. Choosing the size at export rather than resizing afterwards is what keeps a circle crop photoshop result sharp at any dimension."
     },
     {
       "question": "Is there a faster way than Photoshop for a round photo?",
