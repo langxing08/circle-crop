@@ -60,7 +60,9 @@ export function CircleCropImagePage({ route, content, config }: NativeRouteProps
         <p>
           Dropping the circle into a slide deck instead? The walkthrough at{" "}
           <a href="/circle-crop-in-powerpoint/">how to circle crop an image in PowerPoint</a>{" "}
-          covers the same job inside PowerPoint. Curious how the tool works and who runs
+          covers the same job inside PowerPoint. Working from an iPhone? The{" "}
+          <a href="/circle-crop-on-iphone/">circle crop on iPhone</a> walkthrough runs
+          the same job in Safari. Curious how the tool works and who runs
           it? Read <a href="/about/">About Circle Crop</a>.
         </p>
       </Section>

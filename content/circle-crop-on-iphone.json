@@ -1,0 +1,212 @@
+{
+  "title": "Circle Crop Image on iPhone: In Safari, No App",
+  "description": "The iPhone Photos app can't crop to a circle. Crop any photo into a circle on your iPhone in Safari, export a transparent PNG, and nothing leaves your device.",
+  "h1": "Circle Crop Image on iPhone — No App Needed",
+  "heroText": "Search for a circle crop image on iPhone and you quickly find the gap: Apple's own apps don't offer one. Photos crops to rectangles and fixed ratios, and there is no round option hidden in any menu. The fastest fix is already in your hand — this page in Safari. The browser tool below lets you drag the circle over your subject, zoom to frame it, add an optional border, and download a transparent PNG at avatar size. Nothing installs, no account is asked for, and the photo never leaves your device: the whole crop runs in your browser on the phone. This guide walks the steps on a real touchscreen, checks a finished export, and covers the offline workarounds honestly, so you can pick the method that fits.",
+  "ctas": [
+    {
+      "label": "Open the circle crop tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Round avatar guide",
+      "href": "/circle-crop-avatar/"
+    },
+    {
+      "label": "Transparent PNG guide",
+      "href": "/circle-crop-png/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "photos-app",
+      "title": "Can the iPhone Photos app crop to a circle?",
+      "body": "No — nothing in the Photos app crops a picture to a circle. The crop tool works entirely in rectangles: you drag the frame, pick a ratio such as square or 4:3, and straighten the horizon. Markup can draw an oval outline on top of an image, but drawing over a photo is not the same as cutting it, and the corners of the file stay put. This page is written for the phone itself: everything that follows happens on the iPhone, in Safari, with no computer involved. The direct route comes first and the honest workarounds after, so you can compare methods rather than take one claim on faith.",
+      "items": [
+        {
+          "title": "What Photos does offer",
+          "body": "Rectangular crops at fixed ratios, straightening, and Markup shapes you can draw over a picture. Useful for framing a shot for a feed post — none of it removes the corners from the file."
+        },
+        {
+          "title": "Why that misses the round job",
+          "body": "A circular profile slot crops whatever rectangle you give it, usually trimming the edges you chose. The fix is supplying a file that is already round with transparent corners, so the platform has nothing left to cut."
+        },
+        {
+          "title": "The practical answer",
+          "body": "For a true circle crop image on iPhone, you work around Photos rather than inside it. The direct route is the browser tool in the next section; the workarounds near the end of this page show what staying inside Apple's apps actually costs in steps."
+        }
+      ]
+    },
+    {
+      "id": "safari-tool",
+      "title": "Fastest way on iPhone: circle crop in Safari",
+      "body": "The fewest-step method is this site's browser tool, sitting just above this section with its photo input visible. It is the same editor as the home page's first screen: pick a photo, drag the circle, download. Nothing installs, no account is requested, and there is no setup — the picker, the circle and the download control all live on the one screen you land on. Safari on iPhone handles every control by touch.\n\nIt is also the private option. The photo is processed by your browser on the device and never sent to a server, so a circle crop image on iPhone through this page works the same on Wi-Fi or cellular and leaves no copy behind on anyone else's machine. For speed, start now: the picker is live on this page, so you can load a photo and follow the steps below rather than reading them first.",
+      "items": [
+        {
+          "title": "Open the editor and pick a photo",
+          "body": "You are already on the page. Tap the photo input above this section and choose an image from your photo library or Files. Jpg, png, webp and gif all load."
+        },
+        {
+          "title": "Drag the circle into place",
+          "body": "Touch inside the circle and drag it until it sits over the face or subject. Everything inside the ring is what you keep; the corners become transparent."
+        },
+        {
+          "title": "Zoom to frame",
+          "body": "The Zoom slider scales from 10% to 400% of the image's shorter side. Slide down to show more of the scene, up to tighten in on the head."
+        },
+        {
+          "title": "Add a border if you want one",
+          "body": "An optional border ring is one toggle away. Skip it and the export stays a plain circle with transparent corners."
+        },
+        {
+          "title": "Download the PNG",
+          "body": "Pick a size and tap the download control. That is the whole circle crop image on iPhone flow: three or four touches from camera roll to a finished round file saved to your phone."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: an iPhone photo to a round avatar",
+      "body": "Here is the whole job as it happens on a phone. The example photo is a 4032 × 3024 portrait shot in the Camera app, face a little left of center and slightly low in the frame. Your numbers will differ; the steps will not. Nothing about the photo is special — this is the ordinary path for a circle crop image on iPhone, from camera roll to checked output. Every stage ends with something you can see on screen, and the finished file gets verified before it is called done, to the same standard you would hold a desktop crop to.",
+      "items": [
+        {
+          "title": "Load the photo",
+          "body": "Tap the photo input and choose the portrait from the library. The image appears behind a circle that starts centered — here, centered lands on the model's shoulder, so it needs moving."
+        },
+        {
+          "title": "Drag, then zoom",
+          "body": "Drag the circle left and up until its center sits between the eyes, then push Zoom to roughly 160% so the head fills the ring with a little air above the hair. Long fast drags get you close; slow, short ones land the last few pixels."
+        },
+        {
+          "title": "Export at the 512 preset",
+          "body": "Choose 512 px and tap download. The PNG saves with four empty corners — transparent, not white — ready to upload as-is."
+        },
+        {
+          "title": "Check the output",
+          "body": "Open the file against something dark: a dark-mode note, a dark browser tab. The corners show through, the edge is smooth with no stair-steps, and the face sits where it was placed. If the chin clips, go back one step, nudge the circle down, and export again — a second pass costs seconds."
+        },
+        {
+          "title": "Limits worth knowing",
+          "body": "Very large photos can take an extra moment to render on older phones — wait for the preview instead of re-tapping. A circle also cannot exceed the image's shorter side, so a wide landscape frames as a round cut from its middle; lower the Zoom and recenter on the subject if it sits near a long edge."
+        }
+      ]
+    },
+    {
+      "id": "export-sizes",
+      "title": "Export sizes for avatars and posts",
+      "body": "Exports come out square, at preset sizes of 128, 256, 512 and 1024 px, or any custom size from 16 to 4096 px — every one a PNG with transparent corners. Which size suits depends on where the round picture is going, not on the phone: platforms don't check how a file was made, so a 512 px circle crop image on iPhone export behaves exactly like the same file produced anywhere else. The presets exist because almost every avatar and embed slot asks for one of those numbers; the custom range covers the rare spec sheet that doesn't.",
+      "items": [
+        {
+          "title": "128 and 256 px",
+          "body": "For small placements: the tiny avatars beside comments and chat lists. Small files, quick to upload on cellular."
+        },
+        {
+          "title": "512 px",
+          "body": "The safe default for a profile picture: large enough for pages that render the photo big, light enough that no upload step slows down."
+        },
+        {
+          "title": "1024 px and custom sizes",
+          "body": "For slides, prints, or a platform that asks for a specific pixel count, take 1024 or type a custom size anywhere in the 16–4096 px range."
+        },
+        {
+          "title": "Transparent corners in every export",
+          "body": "The area outside the circle is empty at all sizes, so whatever background the platform draws shows through. The [transparent PNG guide](/circle-crop-png/) explains what the alpha channel is and where it matters."
+        }
+      ]
+    },
+    {
+      "id": "touch-tips",
+      "title": "Getting a precise crop on a touch screen",
+      "body": "A finger is blunter than a mouse, but the tool's controls close most of the gap. Four habits cover the difference, and none of them is specific to this page — they apply to any circle crop image on iPhone job, in Safari or anywhere else a round cut is needed.",
+      "items": [
+        {
+          "title": "Zoom before fine-tuning",
+          "body": "Set the scale first, then place. A circle at the right zoom needs only small movements; at the wrong zoom, every drag fights the framing."
+        },
+        {
+          "title": "Use slow, short touches",
+          "body": "The last few pixels of placement come from brief drags, not sweeps. Lift your finger between adjustments so you can see where the ring actually landed."
+        },
+        {
+          "title": "Toggle a border to see the edge",
+          "body": "On dark photos the circle edge can disappear against the subject. Switch the border on to place precisely, then off again if you want the plain transparent export."
+        },
+        {
+          "title": "Treat the first export as a draft",
+          "body": "A slightly off download is not a mistake, it is a preview. Go back one step, adjust, and download again — your framing stays exactly where you left it between exports."
+        }
+      ]
+    },
+    {
+      "id": "alternatives",
+      "title": "Offline alternatives and their trade-offs",
+      "body": "If you would rather not open Safari at all, Apple's ecosystem offers four detours. All of them work; none is as direct. For a single circle crop image on iPhone, the browser method above finishes in under a minute — what follows is what each alternative actually costs in steps, installs and quality, so the choice is informed rather than defaulted.",
+      "items": [
+        {
+          "title": "A Photos approximation",
+          "body": "Crop square, place the square on a plain background, and draw a filled oval over it with Markup. The result looks round, but the file is still a rectangle with opaque corners, so a round slot crops it a second time. It is the closest native approximation and the least satisfying one."
+        },
+        {
+          "title": "Building a Shortcut",
+          "body": "A custom Shortcut can be assembled to mask a photo to a circle and save a PNG. It runs on the device once built, but making and testing one takes longer than the crop itself — worth it only if you round images often and want it in the share sheet."
+        },
+        {
+          "title": "Installing a cropping app",
+          "body": "The App Store has dedicated round-crop apps. The cost is an install, a photo-library permission, and usually ads — for a task the page you are reading already does without any of those."
+        },
+        {
+          "title": "Transferring to a computer",
+          "body": "AirDrop the photo to a Mac, crop it there, and send the result back to the phone. For one avatar this adds two transfers around the same cut; where it genuinely wins is a large batch, which this tool is deliberately not built for."
+        }
+      ]
+    },
+    {
+      "id": "using-the-png",
+      "title": "Where the finished file goes",
+      "body": "The downloaded PNG is an ordinary file in your library or in Files — upload it straight into the round slot that started this, or keep it for reuse. Two guides on this site pick up where this page stops, and they cover where a circle crop image on iPhone job usually leads next.",
+      "items": [
+        {
+          "title": "If it is a profile picture",
+          "body": "The [avatar guide](/circle-crop-avatar/) walks the framing choices specific to profile pictures: how much headroom to leave, and how to place the circle so a platform's own display never re-crops you."
+        },
+        {
+          "title": "If transparency is the point",
+          "body": "The [transparent PNG guide](/circle-crop-png/) covers what the empty corners actually are, which uses depend on them, and how to check a file's transparency yourself."
+        },
+        {
+          "title": "If you have another photo waiting",
+          "body": "The tool stays live at the top of this page. Pick the next file and repeat the same short steps — no reload, no save state to reconstruct."
+        }
+      ]
+    },
+    {
+      "id": "bordered-example",
+      "title": "Worked example: a bordered circle for a badge or post",
+      "body": "The second job after the plain avatar is a framed version: a club badge, a podcast mark, a post where the subject should lift off a busy background. For anyone searching a circle crop image on iPhone, it is the same tool and the same flow, with two extra taps before export.\n\nTake a 1080 × 1440 portrait that arrived in a message. Drop it into the tool at the top of this page, drag the circle over the face and pinch to zoom until the head sits comfortably inside the ring, as in the walkthrough above. Then open the border option and choose a width that still reads when the image shrinks — thicker than looks right up close. If you want a solid disc rather than see-through corners behind the ring, pick a background colour close to where the image will sit. Export at one of the preset sizes from the list above, and Safari hands you the finished file.\n\nWhat transparency actually means for that file — which corners turn empty, which edges stay crisp — is the subject of our guide to the circle crop PNG (/circle-crop-png/)."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Small problems, quick fixes",
+      "body": "An export size that will not take. Values outside the tool's stated range are refused rather than rounded — pick one of the presets instead, or check the sizes section above for where the boundaries sit.\n\nCorners that look white in a viewer. Some image viewers paint their own background behind transparency, so the corners of an exported PNG can look white or checkered even though the file itself is see-through. The place you upload it to shows the truth.\n\nA crop that looks soft. The circle can only use the pixels it covers, so a ring drawn over a small corner of a photo has little detail to work with. Frame the subject more tightly, or start from the largest version of the photo you have. If framing a face is the whole struggle, our circle crop avatar page (/circle-crop-avatar/) stays on exactly that job.\n\nA page that came back empty. Nothing uploads here, so a reloaded Safari tab has nothing to restore: frame the photo and export in one sitting, and the finished file is yours."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the iPhone have a built-in circle crop?",
+      "answer": "No. Photos crops to rectangles and fixed ratios, and Markup draws shapes over pictures rather than cutting them out. A round file with transparent corners needs a tool beyond Apple's built-ins — the Safari method at the top of this page, or one of the workarounds described above."
+    },
+    {
+      "question": "Do I need to install an app to circle crop on iPhone?",
+      "answer": "No. The tool on this page runs entirely in Safari — no App Store download and no account. You choose the photo, drag the circle, and download the finished PNG without leaving the page."
+    },
+    {
+      "question": "Is my photo uploaded anywhere when I crop it here?",
+      "answer": "No. The crop is computed by your browser on the device, so the photo never travels to a server. That is also why the tool behaves the same on cellular and why there is no copy to delete afterwards."
+    },
+    {
+      "question": "What size should an iPhone avatar export be?",
+      "answer": "The 512 px preset fits nearly every profile picture slot. Drop to 256 px for small comment-sized avatars, or take 1024 px where the photo is displayed large. Every export is a square PNG with transparent corners, so the size is the only decision."
+    }
+  ]
+}

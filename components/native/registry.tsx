@@ -9,6 +9,7 @@ import { AboutPage } from "./AboutPage";
 import { CircleCropPngPage } from "./CircleCropPngPage";
 import { CircleCropAvatarPage } from "./CircleCropAvatarPage";
 import { CircleCropImagePage } from "./CircleCropImagePage";
+import { CircleCropOnIphonePage } from "./CircleCropOnIphonePage";
 import { CircleCropInCanvaPage } from "./CircleCropInCanvaPage";
 import { CircleCropInPowerpointPage } from "./CircleCropInPowerpointPage";
 import { CircleCropInPhotoshopPage } from "./CircleCropInPhotoshopPage";
@@ -32,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/circle-crop-png/": CircleCropPngPage,
   "/circle-crop-avatar/": CircleCropAvatarPage,
   "/circle-crop-image/": CircleCropImagePage,
+  "/circle-crop-on-iphone/": CircleCropOnIphonePage,
   "/circle-crop-in-canva/": CircleCropInCanvaPage,
   "/circle-crop-in-powerpoint/": CircleCropInPowerpointPage,
   "/circle-crop-photoshop/": CircleCropInPhotoshopPage,

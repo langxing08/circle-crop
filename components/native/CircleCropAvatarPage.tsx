@@ -65,6 +65,11 @@ export function CircleCropAvatarPage({ route, content, config }: NativeRouteProp
           <a href="/circle-crop-image/">circle crop image guide</a> walks any
           photo through the same editor, from upload to the finished circle.
         </p>
+        <p>
+          Working on a phone instead? The{" "}
+          <a href="/circle-crop-on-iphone/">circle crop on iPhone guide</a> runs
+          the same job in Safari, with no app to install.
+        </p>
       </Section>
     ),
     border: (section) => (
