@@ -181,6 +181,10 @@
         {
           "title": "Straight to the tool",
           "body": "If you already have a photo ready, [crop an image into a circle](/) now — the editor sits on the first screen, and your picture stays on your device the whole time."
+        },
+        {
+          "title": "Coming from Canva",
+          "body": "If you crop in Canva today, the [circle crop in Canva](/circle-crop-in-canva/) guide walks both Canva methods step by step and shows where this tool saves time — starting with the transparent PNG that Canva's free plan leaves white."
         }
       ]
     }

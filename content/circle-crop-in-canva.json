@@ -1,0 +1,160 @@
+{
+  "title": "How to Circle Crop in Canva – Steps and a Faster Way",
+  "description": "Circle crop a photo in Canva with a circle frame or the crop-to-shape control, step by step — then get the same result faster with a free browser tool that exports a transparent PNG at an exact size.",
+  "h1": "How to Circle Crop in Canva – Steps and a Faster Way",
+  "heroText": "Canva can turn a photo into a circle two ways: drop the photo into a circular frame from Elements, or select the photo and crop it to the circle shape. Both work, and both are free — but neither leaves you with a finished transparent-corner PNG on Canva's free plan, and Canva exports the whole design page rather than the cropped photo alone. This guide walks both Canva methods step by step as they work in the current editor, then shows the faster way for when all you need is the round file itself: the free [circle crop tool](/) on this site, which runs entirely in your browser, needs no sign-up, and exports the corners fully transparent at an exact pixel size you choose.",
+  "ctas": [
+    {
+      "label": "Circle crop a photo free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the circle crop image guide",
+      "href": "/circle-crop-image/"
+    },
+    {
+      "label": "See the transparent PNG guide",
+      "href": "/circle-crop-png/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "canva-methods",
+      "title": "The two ways to circle crop in Canva",
+      "body": "Canva has no single \"crop to circle\" button in the obvious place, so most people find one of two routes. They produce the same visual result inside the editor; they differ in how you position the photo afterwards and in what you can do next.",
+      "items": [
+        {
+          "title": "Method one: a circle frame",
+          "body": "A frame is a placeholder shape that crops whatever you drop into it. You add a circular frame from the Elements panel, drag your photo onto it, and Canva clips the photo to the disc. Frames are the route most Canva tutorials teach, and they are the natural choice when the circle is one element inside a larger design."
+        },
+        {
+          "title": "Method two: crop the photo to a circle shape",
+          "body": "The other route treats the photo itself as the shape: you select the photo, open its crop controls, and pick the circle from the shape options. The photo keeps its own place on the page but displays as a disc. In the current editor this lives under Edit photo → Crop → Shapes on some accounts and under the Crop button on the toolbar on others — look for the Shapes row and pick the circle."
+        },
+        {
+          "title": "What neither method gives you on its own",
+          "body": "Both methods produce a circle inside a Canva design. Canva exports the whole page at the page's own dimensions, so there is no control for exporting just the cropped photo at an exact pixel size — and on the free plan the PNG export's background stays white, because the transparent-background option is part of Canva Pro. If you need the round photo itself as a file with transparent corners, that is a separate job, and it is the one the rest of this page solves."
+        }
+      ]
+    },
+    {
+      "id": "canva-steps",
+      "title": "How to circle crop in Canva, step by step",
+      "body": "The steps below cover the frame method first and the shape-crop method second, finishing at the download. Menu names are as they read in the current editor; Canva moves controls around occasionally, so if a label differs slightly, the shape and frame names are the things to search for.",
+      "items": [
+        {
+          "title": "1. Upload your photo",
+          "body": "Open your design in Canva, go to the Uploads panel and choose Upload files, or simply drag the photo from your computer onto the canvas. Any common format works — jpg, png or webp."
+        },
+        {
+          "title": "2. Add a circle frame (frame method)",
+          "body": "Open the Elements panel and search for \"frames\", or scroll to the Frames category, and pick the plain circular frame. It lands on the canvas as an empty disc."
+        },
+        {
+          "title": "3. Drop the photo into the frame",
+          "body": "Drag your uploaded photo on top of the circle frame and release. Canva crops it to the disc immediately, centering the photo by default."
+        },
+        {
+          "title": "4. Reposition what the circle keeps",
+          "body": "Double-click the framed photo to enter crop mode: now you can drag the photo inside the disc to choose which part stays, and use the corner handles to scale it. Press Done when the framing is right."
+        },
+        {
+          "title": "5. Or crop the photo itself (shape method)",
+          "body": "Skip the frame if you prefer: select the photo, open Edit photo → Crop → Shapes (or the Crop button on the toolbar, then Shapes), and pick the circle. The same crop-mode controls let you reposition the photo inside the shape."
+        },
+        {
+          "title": "6. Download the design",
+          "body": "Go to Share → Download, pick PNG as the file type, and download. On a free plan the corners of the exported page come out white; the transparent-background tick is a Canva Pro option. If you need transparent corners without upgrading, the faster way below does it free."
+        }
+      ]
+    },
+    {
+      "id": "faster-way",
+      "title": "The faster way: circle crop free in your browser",
+      "body": "When the deliverable is the round photo itself — a profile picture, an avatar, a sticker — opening a design tool is a detour. The [circle crop tool](/) on this site does the one job directly, on the first screen, with nothing to install and no account to create.",
+      "items": [
+        {
+          "title": "How it works",
+          "body": "Open the [home page](/) and drop a photo onto the editor. Drag the circle over the area you want to keep, resize it with the Zoom slider, and download the PNG. There is no sixth step, because there is no design to assemble."
+        },
+        {
+          "title": "Transparent corners, free",
+          "body": "The exported PNG's corners are fully transparent on every export, with no plan or upgrade involved — the thing Canva reserves for Pro. That makes the file ready for profile-picture slots, web buttons or anywhere the background should show through."
+        },
+        {
+          "title": "An exact pixel size",
+          "body": "The tool offers four export presets — 128, 256, 512 and 1024 pixels — plus a custom size field that accepts anything from 16 to 4096 pixels. Canva exports the whole design at the design's dimensions; here the export is the circle itself, at the size you name."
+        },
+        {
+          "title": "Your photo stays on your device",
+          "body": "All processing — decoding the file, positioning the circle, drawing the export — happens in your browser. Nothing is uploaded to this site or any server, and there is no sign-up. For the full background on the shape and its uses, see the [circle crop image guide](/circle-crop-image/)."
+        }
+      ]
+    },
+    {
+      "id": "which-to-choose",
+      "title": "Which route fits your job",
+      "body": "Canva and this tool are not rivals; they answer different jobs. Pick by what the finished file has to do next.",
+      "items": [
+        {
+          "title": "Stay in Canva when the circle is part of a design",
+          "body": "If the round photo is one element among others — inside a flyer, a presentation slide or a social post you are composing anyway — the frame or shape method keeps everything in one file, and you are finished when the design is finished."
+        },
+        {
+          "title": "Use this tool when the circle is the deliverable",
+          "body": "If what you need is a round photo file — a profile picture for a platform that masks to a circle, a transparent-corner PNG for a website, artwork at a set pixel size — the tool gets you there in one screen, free, without Canva Pro and without exporting a page you then have to trim."
+        },
+        {
+          "title": "Use both",
+          "body": "A common pattern: crop the photo to a circle here first, then upload the finished round PNG into Canva and drop it into the design. You get exact sizing and transparency at the source, and Canva only has to place it."
+        }
+      ]
+    },
+    {
+      "id": "related-guides",
+      "title": "Where to go next",
+      "body": "The other guides on this site cover the same editor from different angles, each aimed at a specific use for the finished circle.",
+      "items": [
+        {
+          "title": "For the shape and its uses",
+          "body": "The [circle crop image](/circle-crop-image/) guide explains what a circle crop is, walks the tool step by step and works a full example from a real portrait photo to a checked 512 × 512 export."
+        },
+        {
+          "title": "For transparent PNGs and web assets",
+          "body": "The [circle crop PNG](/circle-crop-png/) guide goes deep on transparency and exact pixel dimensions — the ground Canva's free plan does not cover."
+        },
+        {
+          "title": "For profile pictures specifically",
+          "body": "The [circle crop avatar](/circle-crop-avatar/) page lists what size a round profile picture should be for each platform, and how to place the circle on a face."
+        },
+        {
+          "title": "Straight to the tool",
+          "body": "If you have the photo ready, [circle crop it now](/) — the editor sits on the first screen, and the picture never leaves your device."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is circle cropping in Canva free?",
+      "answer": "Yes. Both methods on this page — the circle frame and the crop-to-shape control — are available on Canva's free plan. What is not free is the transparent-background PNG export: that tick is part of Canva Pro, so free-plan exports come out with a white background behind the circle."
+    },
+    {
+      "question": "Why did my Canva export come out with white corners?",
+      "answer": "That is the free plan's default: PNG exports have a solid background unless the transparent-background option is switched on, and that option needs Canva Pro. To get transparent corners free, crop the photo with this site's tool instead — every export has fully transparent corners."
+    },
+    {
+      "question": "Can I export just the circle at an exact pixel size from Canva?",
+      "answer": "No. Canva exports the whole design page at the page's dimensions; there is no control for exporting a single cropped photo at a size you name. The tool on this site exports the circle itself, with presets at 128, 256, 512 and 1024 pixels and a custom field from 16 to 4096."
+    },
+    {
+      "question": "Does the circle frame lower my photo's quality in Canva?",
+      "answer": "The frame clips the photo rather than shrinking the file, so what you lose is whatever falls outside the disc, not sharpness. Canva scales the photo to fit the frame, though, so a frame much larger than the photo's resolution can soften the result — the same rule as any crop: keep the export size near the size where the circle will be displayed."
+    },
+    {
+      "question": "Which is faster, Canva or this tool?",
+      "answer": "For the round file itself, this tool: the editor is ready on the first screen, you drop the photo, drag the circle and download — no design to open, no panels to search, no sign-up. Canva earns its extra steps when the circle is one part of a larger design you are building there anyway."
+    }
+  ]
+}

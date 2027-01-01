@@ -205,6 +205,17 @@
       "navLabel": "Circle crop image",
       "lastModified": "2026-12-31",
       "canonical": "/circle-crop-image/"
+    },
+    {
+      "path": "/circle-crop-in-canva/",
+      "contentKey": "circle-crop-in-canva",
+      "role": "guide",
+      "title": "How to Circle Crop in Canva – Steps and a Faster Way",
+      "description": "Circle crop a photo in Canva with a circle frame or the crop-to-shape control, step by step — then get the same result faster with a free browser tool that exports a transparent PNG at an exact size.",
+      "index": true,
+      "navLabel": "Circle crop in Canva",
+      "lastModified": "2026-12-31",
+      "canonical": "/circle-crop-in-canva/"
     }
   ],
   "nav": [
@@ -886,6 +897,10 @@
         {
           "label": "Circle crop image",
           "href": "/circle-crop-image/"
+        },
+        {
+          "label": "Circle crop in Canva",
+          "href": "/circle-crop-in-canva/"
         }
       ]
     },
