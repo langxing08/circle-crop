@@ -47,6 +47,12 @@ export function CircleCropImagePage({ route, content, config }: NativeRouteProps
     sizes: (section) => (
       <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
         <Points items={toPoints(section.steps ?? section.items)} />
+        <p>
+          Cropping the picture inside a slide deck instead? The{" "}
+          <a href="/circle-crop-in-powerpoint/">circle crop in PowerPoint guide</a>{" "}
+          walks the built-in Crop to Shape route step by step, and where it stops
+          short of a reusable circular image file.
+        </p>
       </Section>
     ),
     "transparent-png": (section) => (

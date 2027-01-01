@@ -65,6 +65,11 @@ export function CircleCropAvatarPage({ route, content, config }: NativeRouteProp
           <a href="/circle-crop-image/">circle crop image guide</a> walks any
           photo through the same editor, from upload to the finished circle.
         </p>
+        <p>
+          Building the picture inside a presentation instead? The{" "}
+          <a href="/circle-crop-in-powerpoint/">circle crop in PowerPoint guide</a>{" "}
+          covers the slide route, from Crop to Shape to saving the circle as a file.
+        </p>
       </Section>
     ),
     border: (section) => (

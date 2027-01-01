@@ -1,0 +1,175 @@
+{
+  "title": "How to Circle Crop in PowerPoint – Steps and a Faster Way",
+  "description": "Crop a picture into a circle in PowerPoint step by step, see where PowerPoint falls short, and get a free browser tool that exports a transparent PNG instead.",
+  "h1": "How to Circle Crop in PowerPoint",
+  "heroText": "PowerPoint's Crop to Shape command turns any picture into a circle on your slide in a few clicks — but the circle you export is not the circle you see. Save the picture or the slide as a file, and the corners come back filled with the slide background. This page walks the full circle crop in PowerPoint step by step, shows where the workflow stops short of a reusable circular image, and then shows the faster way: the free browser tool at [Circle Crop](/), which crops the same picture into a transparent PNG at a preset size without uploading anything. If your end goal is a picture file — an avatar, a badge, an image for the web — you can [jump straight to the tool](/). If you need the circle on the slide itself, the steps below are the honest path.",
+  "ctas": [
+    {
+      "label": "Crop your picture now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the circle crop image guide",
+      "href": "/circle-crop-image/"
+    },
+    {
+      "label": "Make a round avatar instead",
+      "href": "/circle-crop-avatar/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "Circle crop in PowerPoint, step by step",
+      "body": "PowerPoint has a built-in way to make a picture circular, and it takes under a minute on the desktop app. The command lives on the Picture Format ribbon, and the only trick worth knowing is how to keep the shape a true circle rather than a squashed ellipse. These steps apply to recent versions of PowerPoint on Windows and Mac; follow them in order on a slide that has room for your picture.",
+      "items": [
+        {
+          "title": "1. Insert the picture",
+          "body": "Open your presentation, go to Insert > Pictures > This Device, and choose the image file from your computer. Any shape of source works — portrait, landscape or square — because the crop area is yours to place, not the photo's proportions."
+        },
+        {
+          "title": "2. Choose Crop to Shape > Oval",
+          "body": "Click the picture so the Picture Format tab appears on the ribbon. Open the Crop menu, hover over Crop to Shape, and pick Oval from the shape gallery. The picture instantly becomes an ellipse that fits inside its original rectangle."
+        },
+        {
+          "title": "3. Hold Shift so the oval stays a circle",
+          "body": "An oval is not a circle, and on most photos the default ellipse is wider than it is tall. To force a true circle, hold Shift while you drag any corner handle of the picture, or drag the crop handles inward until all four sides are equal — the brief way to remember it: shift the drag, or square the crop area. Release Shift only after the shape reads as a circle on the slide."
+        },
+        {
+          "title": "4. Reposition the crop area",
+          "body": "Choose Crop from the Picture Format ribbon again and the darker crop region appears over the picture. Drag inside that region to slide which part of the photo shows through the circle — for a portrait, center it between the eyes. Press Escape or click outside the picture to apply."
+        },
+        {
+          "title": "5. What you end up with",
+          "body": "You now have a circular picture sitting on your slide, and for slides that is the finished job: it scales with the slide, prints with the slide, and animates like any other picture object. Where the result falls short is the moment you try to take that circle out of PowerPoint and use it somewhere else — which is the next section."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Where PowerPoint's circle crop stops short",
+      "body": "For a circle on a slide, Crop to Shape is fine. For a circular image file you can reuse, three gaps open up, and each one costs you extra steps or an unacceptable result.",
+      "items": [
+        {
+          "title": "The corners are not transparent on export",
+          "body": "Save the cropped picture with right-click > Save as Picture, or export the whole slide as an image, and the area outside the circle comes back filled — with white, or with whatever sits behind the picture on the slide. There is no toggle that empties those corners, so the file cannot sit cleanly on a colored page, a dark theme or a patterned background."
+        },
+        {
+          "title": "No pixel-size presets for the export",
+          "body": "PowerPoint exports whatever resolution the picture happens to have after cropping. If a platform or a design file wants a 512 × 512 image, you get close by resizing the picture on the slide, then check the actual pixel count after saving — trial, error, and often a second pass."
+        },
+        {
+          "title": "No freely draggable oval crop tool",
+          "body": "Crop to Shape snaps the circle to the picture's existing frame and handles. There is no dedicated circular crop tool where you drag the circle anywhere over the photo and resize it independently, the way a dedicated cropping tool does — which is why precise framing in PowerPoint means nudging the crop region and squinting."
+        }
+      ]
+    },
+    {
+      "id": "faster-way",
+      "title": "The faster way: the browser tool",
+      "body": "If what you actually need is a reusable circular image — an avatar, a badge, a transparent PNG for a website — skip the slide entirely. The [circle crop tool on the home page](/) does the same job in the browser, and it produces the file PowerPoint cannot: corners fully transparent, exported at an exact preset size.",
+      "items": [
+        {
+          "title": "Drop the file and drag the circle",
+          "body": "Open the [tool](/), drop in a jpg, png, webp or gif, and drag the circle anywhere over the picture. Nothing is uploaded — every step happens in your browser, so the photo never leaves your device, and there is no sign-up or wait."
+        },
+        {
+          "title": "Add an optional border",
+          "body": "A ring around the circle is one toggle away: pick a color and a thickness if you want the finished image to read as a badge, or leave it off for a plain circle with empty corners."
+        },
+        {
+          "title": "Download at a preset size",
+          "body": "Choose an export preset — the sizes are 128, 256, 512 and 1024 pixels, with a custom range from 16 to 4096 — and download a PNG whose corners are already transparent. It works just as well on the phone in your hand as on a desktop, which matters when the picture you need to crop is a photo you just took."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: the same portrait, two routes",
+      "body": "Say you have a 2400 × 3000 portrait of yourself and you need a 512 × 512 circle PNG for a conference badge. Here is the full job both ways, with the actual inputs and outputs.",
+      "items": [
+        {
+          "title": "The PowerPoint route",
+          "body": "Insert the portrait into a blank slide. Picture Format > Crop > Crop to Shape > Oval gives you an ellipse; hold Shift and drag the corner handle until the shape is a circle spanning the shorter side of the photo. Open Crop again, drag the crop region so the circle centers between the eyes, and press Escape. Resize the picture on the slide until it measures roughly 512 pixels on each side — the size box on the ribbon shows dimensions in inches or centimeters, so you are estimating — then right-click and Save as Picture as a PNG. Open the file: it is close to, but not exactly, 512 × 512, and the corners are white, not empty. A badge printed from that file shows a white square behind your face."
+        },
+        {
+          "title": "The tool route",
+          "body": "Open the [home page tool](/) and drop in the same portrait. Drag the circle over your face, nudge it with the arrow keys until the framing looks right at thumbnail size, and pick the 512 preset. Download. The file is exactly 512 × 512 PNG, the corners are fully transparent, and the whole pass takes well under a minute on the device the photo is already on."
+        },
+        {
+          "title": "Check both outputs the same way",
+          "body": "Open each saved file against a dark background — a dark browser tab works. The PowerPoint export shows a white square with a circle inside it; the tool's export shows only the circle, with the dark surface visible through the corners. For a badge, an avatar on a dark theme, or any image laid over a colored page, only the second file is usable as-is."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting the PowerPoint crop",
+      "body": "Three problems come up again and again with this task, and each has a quick fix — or a reason to switch tools.",
+      "items": [
+        {
+          "title": "My circle is an oval",
+          "body": "The default Oval from Crop to Shape follows the picture's proportions, so wide photos get wide ellipses. Hold Shift while dragging a corner handle, or open the Crop menu and pull the crop handles until the crop area is square — either forces the shape into a true circle. If it drifts after you resize the picture on the slide, hold Shift during that resize too."
+        },
+        {
+          "title": "My saved picture has a square background",
+          "body": "That is the export behavior, not a mistake on your part: saved pictures and slide exports carry the slide background outside the circle. PowerPoint has no transparent-corners option for this, so if the destination needs empty corners, make the file with the [browser tool](/) instead and insert the finished PNG back into the slide if you still want it there."
+        },
+        {
+          "title": "My exported circle looks soft or blurry",
+          "body": "Exporting smaller than the place the image is displayed is what causes softness. If the circle will appear large, crop from the original full-resolution photo and export bigger than the display size — in the tool, take the next preset up rather than down, and let the destination scale it."
+        }
+      ]
+    },
+    {
+      "id": "related-guides",
+      "title": "Related tasks and guides",
+      "body": "The same editor serves several neighboring jobs, and each has its own guide on this site. If your target is a profile picture rather than a slide asset, the [avatar guide](/circle-crop-avatar/) walks framing a face and sizing for platforms that display photos as circles. If you are comparing tools before you start, the [Canva guide](/circle-crop-in-canva/) covers the frame-and-download route there. And for the general task of turning any picture into a circle, the [circle crop image guide](/circle-crop-image/) is the plain-language starting point. When PowerPoint siblings for this same task go live, they will be linked from here too.",
+      "items": [
+        {
+          "title": "Which route fits your job",
+          "body": "On a slide and staying on a slide: PowerPoint's Crop to Shape. A file to upload, print or publish: the [browser tool](/), because it is the only one of the two that exports transparent corners at an exact size. A photo that lives on your phone: the tool again — it runs fine in a mobile browser, while the desktop steps above need the desktop app."
+        }
+      ]
+    },
+    {
+      "id": "get-started",
+      "title": "Make your circular image now",
+      "body": "The [circle crop tool](/) is ready at the top of the home page: drop a picture in, drag the circle where you want it, pick a size, and download a transparent PNG — free, no sign-up, and the image never leaves your device. If you follow the PowerPoint steps above first and hit the export wall, this is the shortest path past it."
+    },
+    {
+      "id": "worked-example-avatar",
+      "title": "A second worked example: landscape photo to a 256 × 256 forum avatar",
+      "body": "The badge portrait above showed one job; here is a different one. You have a 1800 × 1200 landscape photo of a colleague speaking at a whiteboard, and a community forum needs a 256 × 256 circular avatar. Same kind of picture, two routes.\n\nThe circle crop in PowerPoint route starts the usual way. Insert the photo on a blank slide, then Picture Format > Crop > Crop to Shape > Oval. Hold Shift while cropping — or square up the crop handles afterwards — so the oval stays a true circle. Drag the crop area until the face sits centered, click away to apply, then right-click the circle and choose Save as Picture. This is where the job goes wrong for a file destination: the saved picture is square, its corners filled with the slide background, so on the forum's dark theme your avatar arrives wearing a white frame. There are no pixel-size presets for the export either, so landing on exactly 256 × 256 means resizing the saved file in another tool before upload.\n\nThe browser route is shorter. Open [Circle Crop](/), drop in the same photo, drag the circle over the face, choose the 256 preset, and download a transparent PNG. Nothing is uploaded — the crop happens in your browser, on the phone you may be doing this from as readily as on a desktop. The avatar reads cleanly on light and dark themes alike.\n\nThe lesson generalizes: circle crop in PowerPoint is built to put a circle on a slide, and every step after Save as Picture is repair work for a file job. If your target is a profile picture rather than a slide element, the [circle crop avatar guide](/circle-crop-avatar/) follows that job end to end."
+    },
+    {
+      "id": "slide-or-file",
+      "title": "Keep it on the slide, or export the file?",
+      "body": "Before you crop anything, decide where the circle has to live — the answer picks the tool for you.\n\nKeep the job on the slide when the circle is part of the design: a speaker headshot beside a name, a round photo in a diagram, a decorative element that never leaves the presentation. The slide background sits behind the picture by definition, so missing transparency costs nothing. For this job the built-in circle crop in PowerPoint is genuinely the right choice — learn the Shift trick once and it takes seconds per picture.\n\nExport the file when the image travels: an avatar, a badge, a picture for a website, a document, or a future deck with a different theme. The moment the circle leaves the slide, the background-filled corners become visible, and no amount of further cropping inside PowerPoint removes them. That is the handoff point: circle crop in PowerPoint has done what it can, and a file-first tool takes over. The [browser tool](/) produces the transparent PNG directly; if you are weighing other editors, the [circle crop in Canva](/circle-crop-in-canva/) guide covers the same job there.\n\nA one-question test sorts most cases: will anyone ever see this picture outside the presentation? If yes, you are making an image file, not a slide decoration — treat it as one from the first step, and the [circle crop image guide](/circle-crop-image/) is the page for that job."
+    },
+    {
+      "id": "png-round-trip",
+      "title": "Round-trip: bringing a transparent PNG back into the deck",
+      "body": "There is a third case that looks like a slide job but isn't: the circle needs to sit over a photo background or a colored band, where a square with filled corners would show its edges. Neither pure route handles it alone, but the two tools compose neatly.\n\nMake the file first. Use the [browser tool](/) to produce a transparent PNG at the size you need — drop the picture in, drag the circle where you want it, pick a preset, download. Because the corners are genuinely transparent, the file carries no baked-in background to clash with anything you place it on.\n\nThen insert it. In PowerPoint, go to Insert > Pictures > This Device, choose the PNG, and position it on the slide. It arrives as a circle with real transparency: no white box, no Crop to Shape step, no Set Transparent Color workaround. Size it freely afterwards — but pick a preset at or above the size it will appear, because scaling a small export up softens it.\n\nOne caution: do not run the inserted PNG through Crop to Shape again. The image is already circular, and cropping an oval onto it either changes nothing visible or clips the edge you chose. The circle crop in PowerPoint step exists for pictures that are still rectangles on the slide; this one isn't.\n\nThis round-trip is also the fix when a theme changes after the fact. A circle cropped against a white slide that later sits on a navy background carries its white corners into the new design, and no slide-side edit removes them — re-exporting the transparent file and swapping it in does."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can PowerPoint export a circle with transparent corners?",
+      "answer": "No. A picture saved with Save as Picture, or a slide exported as an image, keeps the slide background in the area outside the circle — there is no transparency option for the crop. To get empty corners, crop the same picture in the browser tool on the home page, which exports a PNG with transparent corners by design, and insert that file into the slide if you need it there."
+    },
+    {
+      "question": "How do I keep the crop a circle and not an oval?",
+      "answer": "Hold Shift while dragging a corner handle after choosing Crop to Shape > Oval, or drag the crop handles until the crop area is a square — a square crop area inside the Oval shape always reads as a true circle. If you later resize the picture on the slide, hold Shift during that resize as well, or the circle stretches back into an ellipse."
+    },
+    {
+      "question": "Is the online circle crop tool free and does it upload my image?",
+      "answer": "The tool is free with no sign-up, and your image is never uploaded: all processing — decoding, cropping and export — happens locally in your browser, so the picture does not leave your device at any point."
+    },
+    {
+      "question": "Does this work on a phone, or do I need the PowerPoint desktop app?",
+      "answer": "The PowerPoint steps need the desktop app; the phone and web versions of PowerPoint do not expose the same Crop to Shape workflow reliably. The browser tool, by contrast, runs the full drop-crop-download flow in a mobile browser, which makes it the practical route when the photo you need to crop is on the phone in your hand."
+    }
+  ]
+}

@@ -216,6 +216,17 @@
       "navLabel": "Circle crop in Canva",
       "lastModified": "2026-12-31",
       "canonical": "/circle-crop-in-canva/"
+    },
+    {
+      "path": "/circle-crop-in-powerpoint/",
+      "contentKey": "circle-crop-in-powerpoint",
+      "role": "guide",
+      "title": "How to Circle Crop in PowerPoint – Steps and a Faster Way",
+      "description": "Crop a picture into a circle in PowerPoint step by step, see where PowerPoint falls short, and get a free browser tool that exports a transparent PNG instead.",
+      "index": true,
+      "navLabel": "Circle crop in PowerPoint",
+      "lastModified": "2027-01-01",
+      "canonical": "/circle-crop-in-powerpoint/"
     }
   ],
   "nav": [
@@ -234,6 +245,10 @@
     {
       "label": "Circle crop image",
       "href": "/circle-crop-image/"
+    },
+    {
+      "label": "Circle crop in PowerPoint",
+      "href": "/circle-crop-in-powerpoint/"
     }
   ],
   "navGroups": [],
