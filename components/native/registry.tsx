@@ -5,6 +5,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import { HomePage } from "./HomePage";
+import { AboutPage } from "./AboutPage";
 import { CircleCropPngPage } from "./CircleCropPngPage";
 import { CircleCropAvatarPage } from "./CircleCropAvatarPage";
 import { CircleCropImagePage } from "./CircleCropImagePage";
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/circle-crop-image/": CircleCropImagePage,
   "/circle-crop-in-canva/": CircleCropInCanvaPage,
   "/contact/": ContactPage,
+  "/about/": AboutPage,
   "/cookies/": CookiesPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
