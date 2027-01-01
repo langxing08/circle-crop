@@ -99,7 +99,7 @@
         },
         {
           "title": "Where else this applies",
-          "body": "The same logic reaches beyond slides. If the picture is headed into a Canva design, the guide to [circle cropping in Canva](/circle-crop-in-canva/) covers that tool's own circle-frame route. And for round images with no design tool involved at all — avatars, forum posts, print — the general guide at [circle crop image](/circle-crop-image/) walks the same browser flow from a plain photo."
+          "body": "The same logic reaches beyond slides. If the picture is headed into a Canva design, the guide to [circle cropping in Canva](/circle-crop-in-canva/) covers that tool's own circle-frame route. And for round images with no design tool involved at all — avatars, forum posts, print — the general guide at [circle crop image](/circle-crop-image/) walks the same browser flow from a plain photo. If the bigger edit is running in Adobe Photoshop, the [circle crop in Photoshop](/circle-crop-photoshop/) guide covers that app's marquee-and-mask route step by step, including the export settings that keep the corners transparent."
         }
       ]
     },

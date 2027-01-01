@@ -238,6 +238,17 @@
       "navLabel": "Circle crop in PowerPoint",
       "lastModified": "2027-01-01",
       "canonical": "/circle-crop-in-powerpoint/"
+    },
+    {
+      "path": "/circle-crop-photoshop/",
+      "contentKey": "circle-crop-photoshop",
+      "role": "guide",
+      "title": "How to Circle Crop in Photoshop – Step by Step",
+      "description": "Learn how to circle crop in Photoshop step by step, then export a transparent PNG — or get the same round result in your browser in under a minute, free.",
+      "index": true,
+      "navLabel": "Circle crop in Photoshop",
+      "lastModified": "2027-01-01",
+      "canonical": "/circle-crop-photoshop/"
     }
   ],
   "nav": [
@@ -927,6 +938,10 @@
         {
           "label": "Circle crop in PowerPoint",
           "href": "/circle-crop-in-powerpoint/"
+        },
+        {
+          "label": "Circle crop in Photoshop",
+          "href": "/circle-crop-photoshop/"
         }
       ]
     },

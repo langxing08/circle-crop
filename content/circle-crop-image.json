@@ -185,6 +185,10 @@
         {
           "title": "Coming from Canva",
           "body": "If you crop in Canva today, the [circle crop in Canva](/circle-crop-in-canva/) guide walks both Canva methods step by step and shows where this tool saves time — starting with the transparent PNG that Canva's free plan leaves white."
+        },
+        {
+          "title": "Coming from Photoshop",
+          "body": "If the edit runs in Adobe Photoshop, the [circle crop in Photoshop](/circle-crop-photoshop/) guide walks the Elliptical Marquee route step by step, including the export settings that keep the corners transparent."
         }
       ]
     }

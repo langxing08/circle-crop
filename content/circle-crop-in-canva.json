@@ -121,6 +121,10 @@
           "body": "The [circle crop image](/circle-crop-image/) guide explains what a circle crop is, walks the tool step by step and works a full example from a real portrait photo to a checked 512 × 512 export."
         },
         {
+          "title": "For Photoshop instead",
+          "body": "If the design work is happening in Adobe Photoshop rather than Canva, the [circle crop in Photoshop](/circle-crop-photoshop/) guide walks the Elliptical Marquee route step by step, including the export settings that keep the corners transparent."
+        },
+        {
           "title": "For transparent PNGs and web assets",
           "body": "The [circle crop PNG](/circle-crop-png/) guide goes deep on transparency and exact pixel dimensions — the ground Canva's free plan does not cover."
         },
