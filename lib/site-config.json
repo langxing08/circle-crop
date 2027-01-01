@@ -227,6 +227,17 @@
       "navLabel": "About",
       "lastModified": "2027-01-01",
       "canonical": "/about/"
+    },
+    {
+      "path": "/circle-crop-in-powerpoint/",
+      "contentKey": "circle-crop-in-powerpoint",
+      "role": "guide",
+      "title": "How to Circle Crop in PowerPoint – Steps and a Faster Way",
+      "description": "Learn how to circle crop in PowerPoint step by step, what the built-in tool can't do (like transparent corners), and a free browser tool for a transparent PNG.",
+      "index": true,
+      "navLabel": "Circle crop in PowerPoint",
+      "lastModified": "2027-01-01",
+      "canonical": "/circle-crop-in-powerpoint/"
     }
   ],
   "nav": [
@@ -912,6 +923,10 @@
         {
           "label": "Circle crop in Canva",
           "href": "/circle-crop-in-canva/"
+        },
+        {
+          "label": "Circle crop in PowerPoint",
+          "href": "/circle-crop-in-powerpoint/"
         }
       ]
     },

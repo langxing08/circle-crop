@@ -58,8 +58,10 @@ export function CircleCropImagePage({ route, content, config }: NativeRouteProps
       <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
         <Points items={toPoints(section.steps ?? section.items)} />
         <p>
-          Curious how the tool works and who runs it? Read{" "}
-          <a href="/about/">About Circle Crop</a>.
+          Dropping the circle into a slide deck instead? The walkthrough at{" "}
+          <a href="/circle-crop-in-powerpoint/">how to circle crop an image in PowerPoint</a>{" "}
+          covers the same job inside PowerPoint. Curious how the tool works and who runs
+          it? Read <a href="/about/">About Circle Crop</a>.
         </p>
       </Section>
     ),
