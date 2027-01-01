@@ -1,0 +1,184 @@
+{
+  "title": "How to Circle Crop in Photoshop – Step by Step",
+  "description": "Circle crop a photo in Photoshop with the Elliptical Marquee tool, step by step — then get the same circle crop photoshop result faster with a free browser tool that exports a transparent PNG.",
+  "h1": "How to Circle Crop in Photoshop – Step by Step",
+  "heroText": "Photoshop has no dedicated \"crop to circle\" button: you draw the circle with the Elliptical Marquee tool, remove everything outside it, and export carefully so the corners stay transparent. This guide walks that full circle crop photoshop route step by step as it works in the current version, points out where the round result usually goes wrong, and then shows the faster way when all you need is the round file itself — the free [circle crop tool](/) on this site, which runs in your browser, needs no sign-up, and leaves the corners fully transparent at an exact pixel size. That makes it the fastest circle crop photoshop shortcut for the days the desktop app is not even open.",
+  "ctas": [
+    {
+      "label": "Circle crop a photo free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the circle crop image guide",
+      "href": "/circle-crop-image/"
+    },
+    {
+      "label": "See the transparent PNG guide",
+      "href": "/circle-crop-png/"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "How to Circle Crop in Photoshop – Step by Step",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Circle Crop"
+    }
+  },
+  "sections": [
+    {
+      "id": "photoshop-steps",
+      "title": "How to circle crop in Photoshop, step by step",
+      "body": "The route uses one of Photoshop's oldest tools, and that is exactly why it is easy to miss. Many people search for a circle crop photoshop tutorial because the circular selection is hidden behind the rectangular one: the toolbar slot shows the Rectangular Marquee by default, and the Elliptical Marquee only appears when you press and hold that slot or press M until it cycles over. Once the right tool is out, the rest is selection work — and one extra step at the end that decides whether your corners are transparent or white. These steps are the circle crop photoshop method that works in every current release, from CS6 through the latest Creative Cloud version.",
+      "items": [
+        {
+          "title": "1. Open your photo",
+          "body": "Drag the photo into Photoshop or use File → Open. Any common format works — jpg, png or webp. If the image opens as a locked Background layer, note it for step five: the lock is what makes the corners turn white instead of transparent."
+        },
+        {
+          "title": "2. Choose the Elliptical Marquee tool",
+          "body": "Click and hold the marquee icon in the toolbar and pick the ellipse from the fly-out menu, or press M repeatedly until the Elliptical Marquee is active. This single toolbar slot is the whole reason a circle crop photoshop search exists — Photoshop never shows the round option until you ask for it. Every circle crop photoshop walkthrough starts at this toolbar slot, because Adobe hides the ellipse behind the rectangle."
+        },
+        {
+          "title": "3. Draw a perfect circle",
+          "body": "Hold Shift and drag on the canvas: the selection snaps from a free ellipse to a perfect circle. Hold Alt (Windows) or Option (Mac) as well to draw outward from the centre point instead of from a corner, which helps when you already know where the circle's middle should sit."
+        },
+        {
+          "title": "4. Position the circle over the subject",
+          "body": "While the selection is still active, drag inside it to move the whole circle without resizing it. For a headshot, keep the eyes roughly one third down from the top of the circle — the same framing a profile-picture slot expects. The arrow keys nudge the selection one pixel at a time. Fine positioning is what separates a tidy circle crop photoshop result from one that cuts off a shoulder."
+        },
+        {
+          "title": "5. Remove everything outside the circle",
+          "body": "Double-click the Background layer in the Layers panel and press OK to unlock it (skip this on an already-unlocked layer). Then choose Select → Inverse and press Delete: the pixels outside the circle disappear, and with the layer unlocked they become transparent checkerboard rather than white."
+        },
+        {
+          "title": "6. Crop the canvas to the circle",
+          "body": "Choose Select → Inverse again to bring the selection back to the circle alone, then pick Image → Crop. The canvas now hugs the circle, and what remains is a square file whose corners are empty. How those corners survive the export is the next section."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Exporting the result: PNG, not JPEG",
+      "body": "The crop itself costs nothing; the export is where a circle crop photoshop job usually breaks. A circle crop photoshop export only stays transparent in PNG, never in JPEG — the JPEG format simply has no alpha channel, so Photoshop fills the empty corners with whatever the background colour is, almost always white. Use File → Export As and pick PNG with the Transparency box ticked. If you go through Save As instead, choose \"Save a Copy\" and set the format to PNG there; the plain JPEG option will quietly flatten the transparency you just made. Whenever a circle crop photoshop file has to sit on a coloured background, PNG keeps those corners empty.",
+      "items": [
+        {
+          "title": "Check the corners before you use the file",
+          "body": "Open the exported PNG on a coloured background or in any viewer that shows the checkerboard pattern. If the corners show the pattern, the transparency survived; if they are white, an earlier step saved a JPEG or left the Background layer locked. Fixing it means redoing step five and exporting again — not editing the white corners by hand. Treat PNG as the default circle crop photoshop format and you will never chase white corners again."
+        },
+        {
+          "title": "Pick the pixel size on purpose",
+          "body": "Export As has an Image Size field, and this is the moment to name the size the circle will actually be displayed at — 512 pixels for a large avatar, 256 for a web button, 1024 for print-adjacent work. Exporting at the document's full size and shrinking it later wastes weight; upscaling a small export softens the edge. If a client insists on JPEG, flatten the circle crop photoshop result onto the exact colour that will sit behind it first."
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Where the round result usually goes wrong",
+      "body": "Three failures account for nearly every disappointing circle crop photoshop attempt, and all three are visible in the file the moment you know where to look. Most circle crop photoshop trouble traces back to one of the slips below.",
+      "items": [
+        {
+          "title": "An ellipse instead of a circle",
+          "body": "Dragging the Elliptical Marquee without Shift gives you a squashed oval, and nothing in the interface warns you. If the shape is already drawn, you can repair it: choose Select → Transform Selection and hold Shift while dragging a corner handle to square the proportions. This is the classic circle crop photoshop surprise: Shift was never held, so the marquee drew an ellipse."
+        },
+        {
+          "title": "White corners that were supposed to be transparent",
+          "body": "This is the locked Background layer from step five, or a JPEG export from the section above. The delete step needs an unlocked layer to leave transparency behind, and the export needs to be PNG. Both conditions are one click each, but either one missed and the corners come out solid. The finished file always shows which slip happened, which is why a circle crop photoshop run should end with that corner inspection before the file is used anywhere."
+        },
+        {
+          "title": "A soft or ragged edge",
+          "body": "Two causes: Anti-aliased left unticked in the marquee options leaves a stepped edge, while exporting much smaller than the source resolution resamples the curve harshly. Tick Anti-aliased, work from the largest photo you have, and let the export field do the resizing in one step. A flattened file turns any circle crop photoshop attempt into a plain rectangle."
+        }
+      ]
+    },
+    {
+      "id": "which-route",
+      "title": "The Photoshop route or the browser route?",
+      "body": "Photoshop earns its place when the circle is one step inside a larger edit — retouching the face before masking it, compositing the disc into artwork, working on a layered file you already have open. But when the deliverable is simply a round photo file, opening a heavyweight editor for one marquee and one export is a detour, and the six steps above all exist because Photoshop is a general tool rather than a shape cropper. That is why a circle crop photoshop search so often ends on the browser tool: the job has one input, one circle and one output, and a tool built for exactly that removes the rest. A full circle crop photoshop session is roughly ten steps long and ends with an export dialog.",
+      "items": [
+        {
+          "title": "Stay in Photoshop when the edit is bigger than the circle",
+          "body": "If the round photo feeds layers, masks or a composition you are building anyway, the marquee route keeps everything in one document with no round trip. Pick the circle crop photoshop route when the photo is already open in the app for retouching anyway."
+        },
+        {
+          "title": "Use the browser tool when the circle is the deliverable",
+          "body": "The [circle crop tool](/) on this site is ready on the first screen: drop the photo, drag the circle over the area to keep, resize it with the Zoom slider and download. The export is the circle itself, with presets at 128, 256, 512 and 1024 pixels plus a custom field from 16 to 4096 — no canvas to crop, no export dialog to misconfigure."
+        },
+        {
+          "title": "Transparent corners either way, free only one way",
+          "body": "The browser tool's PNG corners are fully transparent on every export with no plan involved. Photoshop gives the same transparency free too — but only if step five's unlock and the PNG export both happen; a Creative Cloud subscription buys you nothing extra for this particular job. The browser route reuses the same circle crop photoshop goal with none of the setup."
+        }
+      ]
+    },
+    {
+      "id": "practice-both-routes",
+      "title": "Try both routes on the same photo",
+      "body": "The honest way to pick a habit is to run one photo through each route. Take any headshot: work it through the six Photoshop steps above, then drop the same photo into the browser tool and drag the circle over the same framing. Running the circle crop photoshop route beside the browser route once teaches both in ten minutes, and the comparison makes the trade-off concrete — pixel-level control and layers on one side, one screen and a guaranteed transparent PNG on the other. Whichever you keep, the checks from the export section apply to both files: square canvas, transparent corners, edge clean at the size you will display. Do the circle crop photoshop version first, then repeat it in the browser with the same source file.",
+      "items": [
+        {
+          "title": "A ten-minute practice plan",
+          "body": "Minutes one to six: the Photoshop route, including the two failure checks — corners and edge. Minutes seven to nine: the same photo in the browser tool, ending at a 512-pixel download. Minute ten: open both PNGs side by side on a coloured background and compare the edges. If the browser file wins on quality too, that is the normal result — the tool draws the circle at export resolution instead of resampling a big canvas down. Comparing the two edges in minute ten is the part most circle crop photoshop guides leave out, and it is the part that actually settles which habit you keep."
+        }
+      ]
+    },
+    {
+      "id": "related-guides",
+      "title": "Where to go next",
+      "body": "The other guides on this site cover the same circle from different angles, each aimed at a specific use for the finished file. Each guide covers the same circle crop photoshop job from a different starting point.",
+      "items": [
+        {
+          "title": "For the shape and its uses",
+          "body": "The [circle crop image](/circle-crop-image/) guide explains what a circle crop is and works a full example from a real portrait photo to a checked 512 × 512 export."
+        },
+        {
+          "title": "For transparent PNGs and web assets",
+          "body": "The [circle crop PNG](/circle-crop-png/) guide goes deep on transparency and exact pixel dimensions — the ground where a circle crop photoshop export most often fails."
+        },
+        {
+          "title": "For profile pictures specifically",
+          "body": "The [circle crop avatar](/circle-crop-avatar/) page lists the round size each platform expects and how to place the circle on a face."
+        },
+        {
+          "title": "Straight to the tool",
+          "body": "If the photo is ready, [circle crop it now](/) — the editor sits on the first screen, and the picture never leaves your device."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Photoshop have a crop to circle option?",
+      "answer": "Not as a single button. The Crop tool only works in rectangles and fixed ratios, so a circle crop photoshop job in Photoshop is done with the Elliptical Marquee tool: draw the circle, delete outside it on an unlocked layer, crop the canvas and export as PNG. The round marquee hides behind the rectangular one in the same toolbar slot."
+    },
+    {
+      "question": "How do I keep the corners transparent in Photoshop?",
+      "answer": "Two conditions. First, unlock the Background layer before you delete the area outside the circle, or the empty space fills with the background colour. Second, export as PNG — File → Export As with Transparency ticked. JPEG has no transparency channel, so a JPEG export always flattens the corners to a solid fill. That unlocked-layer-plus-PNG pair is the whole contract of a circle crop photoshop export: meet both and the checkerboard is guaranteed."
+    },
+    {
+      "question": "Why is my circle coming out as an oval?",
+      "answer": "The Elliptical Marquee tool draws free ellipses unless you hold Shift while dragging, which constrains it to a perfect circle. To fix a selection you have already drawn, use Select → Transform Selection and hold Shift on a corner handle. Adding Alt or Option as well draws the circle outward from the centre."
+    },
+    {
+      "question": "Can I circle crop a photoshop file without losing quality?",
+      "answer": "Work from the largest photo you have, tick Anti-aliased in the marquee options, and set the export's Image Size to the size the circle will actually be displayed at — 512 pixels suits a large avatar, 256 a web button. One downscale at export keeps the edge clean; shrinking repeatedly or upscaling a small export softens it."
+    },
+    {
+      "question": "Is there a faster way than Photoshop for a round photo?",
+      "answer": "Yes, when the round file is the whole job. The free browser tool on this site — the one linked from every section above — takes the photo in one drop, sizes the circle with a drag and the Zoom slider, and exports a transparent PNG at 128, 256, 512, 1024 or any custom size from 16 to 4096 pixels. Nothing uploads, no account is needed, and the corners are transparent on every export."
+    },
+    {
+      "question": "Why does my circle crop photoshop result have white corners?",
+      "answer": "White corners mean the layer was still a locked Background layer when the pixels outside the circle were deleted, so Photoshop filled the gap with the background colour instead of transparency. Double-click the layer to unlock it, delete the outside again, and export as PNG. The checkerboard that appears afterwards is the visual proof the circle crop photoshop delete step finally landed on an editable layer."
+    },
+    {
+      "question": "Does the circle crop photoshop method work in Photoshop Elements?",
+      "answer": "Yes. Elements ships the same Elliptical Marquee tool and the same Image > Crop command, so the steps are identical; only the export dialog is named differently. The browser tool also runs without any Adobe install at all."
+    },
+    {
+      "question": "Can I redo a circle crop photoshop edit without starting over?",
+      "answer": "Keep the selection as a saved alpha channel before you delete anything, or work on a duplicate layer. With either habit the original pixels survive, and the browser tool keeps your uploaded photo in the tab so you can resize the circle as many times as you like."
+    }
+  ]
+}
