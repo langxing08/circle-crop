@@ -74,6 +74,45 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
     </figure>
   );
 
+  /**
+   * The optimized derived builds of the same sample pair (sample-source and
+   * sample-circle), shown beside the direct circle-crop answer so the page
+   * cites its own built-in example where the answer to "circle crop" lives.
+   */
+  const derivedSampleFigure = (
+    <figure className="crop-sample" data-shipsite-sample>
+      <div className="crop-sample-frames">
+        <div className="crop-sample-frame">
+          <span className="crop-sample-media">
+            <img
+              src="/images/derived/sample-source.w480.webp"
+              alt={t.sampleSourceAlt}
+              width={480}
+              height={360}
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span className="crop-sample-label">{t.sampleBefore}</span>
+        </div>
+        <div className="crop-sample-frame">
+          <span className="crop-sample-media checkerboard">
+            <img
+              src="/images/derived/sample-circle.w480.webp"
+              alt={t.figureAlt}
+              width={480}
+              height={480}
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span className="crop-sample-label">{t.sampleAfter}</span>
+        </div>
+      </div>
+      <figcaption className="crop-figure-caption">{t.figureCaption}</figcaption>
+    </figure>
+  );
+
   const presentation: Record<string, (section: HomeSection) => ReactNode> = {
     "what-is": (section) => (
       <Section key={section.id} id={section.id} title={section.title} lead={renderInline(section.body)}>
@@ -106,6 +145,35 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             </article>
           ))}
         </div>
+      </Section>
+    ),
+    "circle-crop-answer": (section) => (
+      <Section
+        key={section.id}
+        id={section.id}
+        title={section.title}
+        lead={renderInline(section.body)}
+        aside={derivedSampleFigure}
+      >
+        {(section.items ?? []).map((item) => (
+          <p key={item.title}>
+            <strong>{item.title}:</strong> {renderInline(item.body)}
+          </p>
+        ))}
+      </Section>
+    ),
+    "sizes-and-export": (section) => (
+      <Section
+        key={section.id}
+        id={section.id}
+        title={section.title}
+        lead={renderInline(section.body)}
+      >
+        {(section.items ?? []).map((item) => (
+          <p key={item.title}>
+            <strong>{item.title}:</strong> {renderInline(item.body)}
+          </p>
+        ))}
       </Section>
     ),
   };
