@@ -238,6 +238,223 @@ function jsonResponse(payload, status) {
   });
 }
 
+// ---- The measurement kit's event sink (owner-accounts.md, Events) --------
+// The kit POSTs one {name, path, props, sid} per event to /api/_site/events;
+// this sink is the record the owner's funnel is read from. Everything in a
+// request is a browser claim, so the sink is strict: writers from the
+// deployment's own origins only (exact hosts, wildcards never), props as a
+// few short validated values (no raw URLs, query strings or visitor
+// identifiers; unvalidated utm_* refused), server-only event names refused,
+// oversized payloads rejected, probes always marked, DNT/GPC honored, and
+// the first-party build marker stamped here from trusted deployment
+// metadata — never from the page, never inferred from time, branch or
+// request. A refused request is a 4xx and stores nothing; a missing marker
+// is omitted, never fabricated.
+
+const SERVER_ONLY_EVENT_NAMES = new Set([
+  // Only the Worker's own code writes these (a checkout route once it has
+  // created the provider checkout, the payment webhook after it verified the
+  // provider's signature), straight into shipsite_events with an evs_ id and
+  // 16 lowercase hex characters. A payment the page reports is no payment:
+  // refuse the name with a 400 and store nothing. History is never retagged.
+  "checkout_started", "checkout_completed", "checkout_error", "checkout_expired",
+  "payment_failed", "purchase", "refund", "paid_task",
+]);
+
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const VISIT_ID_RE = /^[0-9a-f]{16}$/;
+const COMMIT_SHA_RE = /^[0-9a-f]{40}$/;
+// The kit's build-marker form (lib/shipsite-events.ts) and the sane shape of
+// a deployment version id. A client value outside these forms is dropped.
+const BUILD_VERSION_RE = /^ver_[A-Za-z0-9_.-]{1,124}$/;
+const DEPLOY_VERSION_RE = /^[A-Za-z0-9][A-Za-z0-9_.-]{4,127}$/;
+// Campaign labels: short plain tags, and utm_content is placement-only (a
+// Shipsite placement code), never free text. Any other key in the utm_*
+// namespace is an unvalidated utm parameter and is refused.
+const UTM_LABEL_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
+const UTM_CONTENT_RE = /^bl_[0-9a-f]{8}-[0-9a-f]{3}$/;
+const UTM_KEYS = new Set(["utm_source", "utm_medium", "utm_campaign", "utm_content"]);
+// Props are a few short codes and numbers: never a raw URL, a query string,
+// an email or a control character.
+const PROP_KEY_RE = /^[a-z][a-z0-9_.]{0,39}$/;
+const PROP_URL_RE = /^[a-z][a-z0-9+.-]*:\/\//i;
+const PROP_CONTROL_RE = /[\u0000-\u001f\u007f]/;
+const MAX_BODY_BYTES = 8192;
+const MAX_PROPS = 24;
+const MAX_PROP_CHARS = 120;
+const probeMarked = (value) =>
+  value === 1 || value === true || (typeof value === "string" && /^(1|true)$/i.test(value.trim()));
+
+const eventRate = new Map(); // per-isolate: visitor -> timestamps inside the window
+const EVENT_RATE_WINDOW_MS = 10 * 60 * 1000;
+const EVENT_RATE_MAX = 600;
+
+function eventRateLimited(visitor, now = Date.now()) {
+  const hits = (eventRate.get(visitor) ?? []).filter((at) => now - at < EVENT_RATE_WINDOW_MS);
+  hits.push(now);
+  eventRate.set(visitor, hits);
+  if (eventRate.size > 5000) {
+    for (const [key, stamps] of eventRate) {
+      if (stamps.every((at) => now - at >= EVENT_RATE_WINDOW_MS)) eventRate.delete(key);
+    }
+  }
+  return hits.length > EVENT_RATE_MAX;
+}
+
+// Exact-host equality only, against the serving host and the configured
+// origin (NEXT_PUBLIC_SITE_URL of the deploying environment). A wildcard or
+// suffix match (*.example.com, any *.workers.dev) is never accepted: an
+// Origin no deployment of this site serves cannot write here. A request with
+// no Origin header (QA's script replay, curl) makes no cross-origin claim
+// and is allowed; a present one must be same-origin, the configured origin,
+// or local replay over http on a loopback host (wrangler dev).
+function originAllowed(request, url, env) {
+  const header = request.headers.get("Origin");
+  if (!header) return true;
+  let origin;
+  try { origin = new URL(header); } catch { return false; }
+  const host = origin.host.toLowerCase();
+  if (!host || host.includes("*")) return false;
+  if (origin.protocol === "http:" && /^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/.test(host)) return true;
+  if (origin.protocol !== "https:") return false;
+  if (host === url.host.toLowerCase()) return true;
+  try {
+    const site = new URL(env.NEXT_PUBLIC_SITE_URL);
+    return site.protocol === "https:" && host === site.host.toLowerCase();
+  } catch { return false; }
+}
+
+// The first-party marker, stamped server-side only. A validated
+// site_version_id the kit carried from its own deployed build survives;
+// otherwise the deployed Worker version (CF_VERSION_METADATA) is used;
+// otherwise the deployment's immutable 40-hex lowercase commit
+// (env.SHIPSITE_EVENT_VERSION); otherwise nothing. Never inferred from time,
+// branch or request, and never taken from the body outside the kit's
+// validated build form.
+function firstPartyMarker(env, claimedVersion) {
+  if (claimedVersion) return ["site_version_id", claimedVersion];
+  const versionId = env?.CF_VERSION_METADATA?.id;
+  if (typeof versionId === "string" && DEPLOY_VERSION_RE.test(versionId)) return ["site_version_id", versionId];
+  const commit = typeof env?.SHIPSITE_EVENT_VERSION === "string" ? env.SHIPSITE_EVENT_VERSION.trim() : "";
+  if (COMMIT_SHA_RE.test(commit)) return ["site_commit_sha", commit];
+  return null; // no trusted build metadata: no marker, not a fabricated one
+}
+
+function validPropValue(value) {
+  if (typeof value === "boolean") return true;
+  if (typeof value === "number") return Number.isFinite(value);
+  if (typeof value !== "string") return false;
+  return value.length <= MAX_PROP_CHARS && !PROP_URL_RE.test(value) && !PROP_CONTROL_RE.test(value) && !/[@?]/.test(value);
+}
+
+async function handleSiteEvent(request, env, url) {
+  if (request.method === "GET") return Response.redirect(new URL("/contact/", url.origin).href, 302);
+  if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "GET, POST" } });
+  if (!originAllowed(request, url, env)) return jsonResponse({ error: "origin_rejected" }, 403);
+  // DNT and Global Privacy Control are honored at the sink too: the kit
+  // already withholds these browsers, so one that still arrives is accepted
+  // but never counted.
+  if (request.headers.get("dnt") === "1" || request.headers.get("sec-gpc") === "1") {
+    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  }
+  if (!env.DB) return jsonResponse({ error: "storage_unavailable" }, 503);
+  // Rate-limit per visitor (QA's x-shipsite-qa-visit header when present,
+  // else the connecting IP) so a runaway client cannot flood the record.
+  const visitor = request.headers.get("x-shipsite-qa-visit")?.slice(0, 64) || request.headers.get("CF-Connecting-IP") || "unknown";
+  if (eventRateLimited(visitor)) return jsonResponse({ error: "rate_limited" }, 429);
+  const declaredLength = Number(request.headers.get("Content-Length") ?? "0");
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) return jsonResponse({ error: "payload_too_large" }, 413);
+  const body = await readJson(request);
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (!EVENT_NAME_RE.test(name)) return jsonResponse({ error: "invalid_event" }, 400);
+  // run_qa_checks posts checkout_completed here and expects this 400: a
+  // payment the page reported is no payment, so the name is refused and
+  // nothing is stored.
+  if (SERVER_ONLY_EVENT_NAMES.has(name)) return jsonResponse({ error: "server_only_event" }, 400);
+  // path is the page address only: a relative path without query, hash,
+  // scheme or control characters. A raw URL is refused, never persisted.
+  const rawPath = typeof body?.path === "string" ? body.path : "";
+  if (rawPath && (rawPath.length > 300 || !rawPath.startsWith("/") || /[\s?#\\]/.test(rawPath) || PROP_CONTROL_RE.test(rawPath))) {
+    return jsonResponse({ error: "invalid_path" }, 400);
+  }
+  // The visit id: only the kit's 16-hex session-mode id (consent). Aggregate
+  // mode sends none, and any other identifier-shaped value is refused.
+  if (body?.sid !== undefined && (typeof body.sid !== "string" || (body.sid !== "" && !VISIT_ID_RE.test(body.sid)))) {
+    return jsonResponse({ error: "invalid_visit_id" }, 400);
+  }
+  const sid = typeof body?.sid === "string" && VISIT_ID_RE.test(body.sid) ? body.sid : null;
+  const claimed = body?.props;
+  if (claimed !== undefined && (typeof claimed !== "object" || claimed === null || Array.isArray(claimed))) {
+    return jsonResponse({ error: "invalid_props" }, 400);
+  }
+  const entries = Object.entries(claimed ?? {});
+  if (entries.length > 48) return jsonResponse({ error: "invalid_props" }, 400); // bound before validating
+  // One pass over the page's claims. Markers and identifiers never pass
+  // through: the commit is server-only, the visit id lives in sid, and a
+  // version survives only in the kit's validated build form. Without a
+  // session visit id (aggregate mode) the event keeps no attempt id and no
+  // checkout reference at all.
+  let claimedVersion = "";
+  let probe = request.headers.get("x-shipsite-probe") != null || request.headers.get("x-shipsite-qa-visit") != null;
+  const kept = [];
+  for (const [rawKey, value] of entries) {
+    const key = typeof rawKey === "string" ? rawKey : "";
+    if (key === "__proto__" || key === "constructor" || key === "prototype") return jsonResponse({ error: "invalid_props" }, 400);
+    if (key === "site_commit_sha" || key === "sfr" || key === "shipsite_ref" || key === "shipsite_sid") continue;
+    if (key === "site_version_id") {
+      if (typeof value === "string" && BUILD_VERSION_RE.test(value)) claimedVersion = value;
+      continue;
+    }
+    if (key === "probe") {
+      if (probeMarked(value)) probe = true;
+      continue;
+    }
+    if (key === "attempt_id" || key === "ref") {
+      if (!sid) continue; // aggregate mode: no identifiers
+      if (typeof value !== "string" || !VISIT_ID_RE.test(value)) return jsonResponse({ error: "invalid_props" }, 400);
+      kept.push([key, value]);
+      continue;
+    }
+    if (!PROP_KEY_RE.test(key)) return jsonResponse({ error: "invalid_props" }, 400);
+    if (key.startsWith("utm_")) {
+      // Only validated campaign labels and the placement code are accepted;
+      // unvalidated utm parameters are refused, not sanitized.
+      if (!UTM_KEYS.has(key)) return jsonResponse({ error: "invalid_props" }, 400);
+      const label = typeof value === "string" ? value : "";
+      if (!(key === "utm_content" ? UTM_CONTENT_RE : UTM_LABEL_RE).test(label)) return jsonResponse({ error: "invalid_props" }, 400);
+      kept.push([key, label.toLowerCase()]);
+      continue;
+    }
+    if (!validPropValue(value)) return jsonResponse({ error: "invalid_props" }, 400);
+    kept.push([key, value]);
+  }
+  if (kept.length > MAX_PROPS) return jsonResponse({ error: "invalid_props" }, 400);
+  // Stamp the first-party marker and the probe flag ahead of the tool's own
+  // details (a downstream reader may take the first properties first), then
+  // the validated props in the order the kit sent them.
+  const marker = firstPartyMarker(env, claimedVersion);
+  const stamped = {};
+  if (marker) stamped[marker[0]] = marker[1];
+  if (probe) stamped.probe = true;
+  for (const [key, value] of kept) {
+    if (!Object.prototype.hasOwnProperty.call(stamped, key)) stamped[key] = value;
+  }
+  const props = Object.keys(stamped).length ? JSON.stringify(stamped) : null;
+  const id = "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8)))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+  try {
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(id, name, rawPath || null, props, new Date().toISOString(), sid)
+      .run();
+  } catch (error) {
+    console.warn(`event-store-failed: ${error?.message ?? error}`);
+    return jsonResponse({ error: "storage_unavailable" }, 503);
+  }
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+}
+
 async function handleSiteApi(request, env, url) {
   const path = url.pathname;
   if (path === "/api/_site/contact") {
@@ -264,43 +481,7 @@ async function handleSiteApi(request, env, url) {
     }
     return jsonResponse({ ok: true }, 200);
   }
-  if (path === "/api/_site/events") {
-    if (request.method === "GET") return Response.redirect(new URL("/contact/", url.origin).href, 302);
-    if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "GET, POST" } });
-    if (!env.DB) return jsonResponse({ error: "storage_unavailable" }, 503);
-    // The browser kit's measurement record (owner-accounts.md, "Events"): one
-    // row per event, the props the page sent kept as JSON. Aggregate mode
-    // sends no sid; session mode sends the visit id. Automated browsers
-    // (x-shipsite-probe / x-shipsite-qa-visit) are marked props.probe = 1.
-    const body = await readJson(request);
-    const name = typeof body?.name === "string" ? body.name : "";
-    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return jsonResponse({ error: "invalid_event" }, 400);
-    const rawProps = body && typeof body.props === "object" && body.props !== null ? { ...body.props } : {};
-    if (request.headers.get("x-shipsite-probe") || request.headers.get("x-shipsite-qa-visit")) {
-      rawProps.probe = 1;
-    }
-    const props = Object.keys(rawProps).length ? JSON.stringify(rawProps) : null;
-    const id = "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8)))
-      .map((byte) => byte.toString(16).padStart(2, "0"))
-      .join("");
-    try {
-      await env.DB
-        .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
-        .bind(
-          id,
-          name,
-          typeof body?.path === "string" && body.path ? body.path.slice(0, 300) : null,
-          props,
-          new Date().toISOString(),
-          typeof body?.sid === "string" && body.sid ? body.sid.slice(0, 64) : null,
-        )
-        .run();
-    } catch (error) {
-      console.warn(`event-store-failed: ${error?.message ?? error}`);
-      return jsonResponse({ error: "storage_unavailable" }, 503);
-    }
-    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
-  }
+  if (path === "/api/_site/events") return handleSiteEvent(request, env, url);
   return null; // any other /api path falls through to the asset layer's 404 page
 }
 
