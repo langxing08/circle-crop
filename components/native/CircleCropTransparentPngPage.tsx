@@ -72,7 +72,7 @@ export function CircleCropTransparentPngPage({ route, content, config }: NativeR
   const body = sections.filter((section) => section !== closing && section !== related);
   const hasContent = sections.length > 0;
   const h1 = content.h1 ?? (hasContent ? content.title : DEFAULT_H1);
-  const heroLead = content.heroText ?? (hasContent ? undefined : DEFAULT_HERO);
+  const heroLead = content.heroText ?? (hasContent ? "" : DEFAULT_HERO);
   const faqList: Array<{ question: string; answer: string }> = hasContent
     ? (content.faq ?? []).map((entry) => ({ question: entry.question, answer: entry.answer }))
     : DEFAULT_FAQ;
@@ -262,10 +262,22 @@ export function CircleCropTransparentPngPage({ route, content, config }: NativeR
         <Points
           ordered
           items={toPoints([
-            "Add your image. Drop a JPG, PNG, WebP or GIF onto the panel above, paste from the clipboard, or click to choose a file up to 16 MB. The picture never leaves your device.",
-            "Frame the circle. Drag the dashed ring over the part you want to keep, nudge it with the arrow keys, or type exact Offset X / Y values — the slider sets how much of the photo the circle covers.",
-            "Keep the corners clear, by doing nothing. There is no eraser pass: the export never draws outside the ring, and PNG stores those empty corner pixels as true transparency rather than a fill colour.",
-            "Download the PNG. Choose a preset (128, 256, 512 or 1024 px) or a custom size from 16 to 4096 px and press Download — the file saves as yourname-circle.png with clear corners.",
+            {
+              title: "Add your image",
+              body: "Drop a JPG, PNG, WebP or GIF onto the panel above, paste from the clipboard, or click to choose a file up to 16 MB. The picture never leaves your device.",
+            },
+            {
+              title: "Frame the circle",
+              body: "Drag the dashed ring over the part you want to keep, nudge it with the arrow keys, or type exact Offset X / Y values — the slider sets how much of the photo the circle covers.",
+            },
+            {
+              title: "Keep the corners clear, by doing nothing",
+              body: "There is no eraser pass: the export never draws outside the ring, and PNG stores those empty corner pixels as true transparency rather than a fill colour.",
+            },
+            {
+              title: "Download the PNG",
+              body: "Choose a preset (128, 256, 512 or 1024 px) or a custom size from 16 to 4096 px and press Download — the file saves as yourname-circle.png with clear corners.",
+            },
           ])}
         />
       </Section>
@@ -278,10 +290,22 @@ export function CircleCropTransparentPngPage({ route, content, config }: NativeR
       >
         <Points
           items={toPoints([
-            "The export starts from a blank canvas: every pixel of the output begins fully transparent.",
-            "The circle is clipped into that canvas, so only the pixels inside the ring ever receive colour.",
-            "The result is written as PNG, a format that keeps an alpha channel, so the untouched corners stay empty in the file itself.",
-            "Drop the finished file onto any background — a web page, a slide, a video — and the background shows through the corners.",
+            {
+              title: "The export starts blank",
+              body: "The export starts from a blank canvas: every pixel of the output begins fully transparent.",
+            },
+            {
+              title: "Only inside the ring",
+              body: "The circle is clipped into that canvas, so only the pixels inside the ring ever receive colour.",
+            },
+            {
+              title: "PNG keeps the alpha channel",
+              body: "The result is written as PNG, a format that keeps an alpha channel, so the untouched corners stay empty in the file itself.",
+            },
+            {
+              title: "Any background shows through",
+              body: "Drop the finished file onto any background — a web page, a slide, a video — and the background shows through the corners.",
+            },
           ])}
         />
       </Section>
@@ -293,10 +317,22 @@ export function CircleCropTransparentPngPage({ route, content, config }: NativeR
       >
         <Points
           items={toPoints([
-            "A background eraser removes pixels one at a time; a circle crop discards everything outside one shape in a single pass.",
-            "For avatars, badges, logos and stickers the circle is the shape, so cropping straight to a transparent PNG is the shorter road.",
-            "The corners are not filled with white or any page colour — the downloaded PNG simply has no pixels there.",
-            "Want a coloured rim instead of bare corners? Turn the border ring on and pick its colour and thickness before you download.",
+            {
+              title: "One pass, not pixel by pixel",
+              body: "A background eraser removes pixels one at a time; a circle crop discards everything outside one shape in a single pass.",
+            },
+            {
+              title: "When the circle is the shape",
+              body: "For avatars, badges, logos and stickers the circle is the shape, so cropping straight to a transparent PNG is the shorter road.",
+            },
+            {
+              title: "No fill colour in the corners",
+              body: "The corners are not filled with white or any page colour — the downloaded PNG simply has no pixels there.",
+            },
+            {
+              title: "Want a coloured rim instead of bare corners?",
+              body: "Turn the border ring on and pick its colour and thickness before you download.",
+            },
           ])}
         />
       </Section>
@@ -309,10 +345,22 @@ export function CircleCropTransparentPngPage({ route, content, config }: NativeR
       >
         <Points
           items={toPoints([
-            "JPG has no alpha channel: it cannot record the absence of a pixel, so the corners get baked to a solid fill, usually white.",
-            "PNG keeps every empty pixel empty, exactly as the circle crop left it.",
-            "The editor on this page writes PNG every time, so a transparent download is the default — there is no format switch to remember.",
-            "Keep the file as PNG through any later edits; re-saving it as a JPG is what turns clear corners white.",
+            {
+              title: "JPG cannot hold transparency",
+              body: "JPG has no alpha channel: it cannot record the absence of a pixel, so the corners get baked to a solid fill, usually white.",
+            },
+            {
+              title: "PNG keeps the corners clear",
+              body: "PNG keeps every empty pixel empty, exactly as the circle crop left it.",
+            },
+            {
+              title: "PNG is the default here",
+              body: "The editor on this page writes PNG every time, so a transparent download is the default — there is no format switch to remember.",
+            },
+            {
+              title: "After the download",
+              body: "Keep the file as PNG through any later edits; re-saving it as a JPG is what turns clear corners white.",
+            },
           ])}
         />
       </Section>
@@ -343,9 +391,18 @@ export function CircleCropTransparentPngPage({ route, content, config }: NativeR
         <Points
           ordered
           items={toPoints([
-            'Press "Try the sample" at the foot of the editor — dusk-lake-sample.jpg loads onto the canvas, no file of your own needed.',
-            "The dashed circle sits centred on the photo, and the readout already answers the two settings that matter: 512 × 512 · PNG.",
-            "Press Download. The browser saves dusk-lake-sample-circle.png — a circle with transparent corners, produced by the same export path your own image takes.",
+            {
+              title: "Try the sample",
+              body: 'Press "Try the sample" at the foot of the editor — dusk-lake-sample.jpg loads onto the canvas, no file of your own needed.',
+            },
+            {
+              title: "Check the readout",
+              body: "The dashed circle sits centred on the photo, and the readout already answers the two settings that matter: 512 × 512 · PNG.",
+            },
+            {
+              title: "Download",
+              body: "Press Download. The browser saves dusk-lake-sample-circle.png — a circle with transparent corners, produced by the same export path your own image takes.",
+            },
           ])}
         />
         <p>
