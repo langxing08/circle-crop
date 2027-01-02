@@ -17,6 +17,17 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
  * data-capability="circle-crop-tool" and data-operation="tool-spec"; each
  * spec input carries data-tool-input; the one element that carries the
  * result text carries data-tool-output.
+ *
+ * Measurement (owner-accounts.md "Events"): the export is an instant action
+ * with no observable working state, so the root carries
+ * data-shipsite-manual-tasks and the tool calls the one shared helper
+ * track() (lib/shipsite-events.ts) itself, at the moment each thing
+ * happens: task_start when a run starts, task_complete when the result is
+ * there, task_error with a short reason of its own when the input or the
+ * run fails — once each per run, never on page load, never for a render or
+ * a restored result, and never a server-only event name. The helper gates
+ * consent/DNT/GPC, marks automated browsers probe: 1 and posts to the
+ * relative /api/_site/events.
  */
 
 const MAX_BYTES = 16 * 1024 * 1024;
@@ -90,6 +101,8 @@ export function CircleCropTool({
   const previewRef = useRef<HTMLCanvasElement | null>(null);
   const dragRef = useRef<{ x0: number; y0: number; cx0: number; cy0: number } | null>(null);
   const loadingRef = useRef(false);
+  /** The last run's outcome: retry=true only on the direct retry after a failure. */
+  const lastRunRef = useRef<"ok" | "error" | null>(null);
 
   const customNumber = Number.parseInt(customSize, 10);
   const customValid =
@@ -199,17 +212,19 @@ export function CircleCropTool({
    * downscaled copy for smooth preview drags, and keep the full one for
    * the export. The visitor's size and border settings survive (P26). */
   const loadSource = useCallback(
-    async (file: File) => {
+    async (file: File, from?: "sample") => {
       if (loadingRef.current) return;
       const okType = ["image/png", "image/jpeg", "image/webp", "image/gif"].includes(file.type);
       if (!okType) {
         setErrorKind("bad-type");
         setState("error");
+        if (from !== "sample") track("task_error", { reason: "bad-type" });
         return;
       }
       if (file.size > MAX_BYTES) {
         setErrorKind("too-large");
         setState("error");
+        if (from !== "sample") track("task_error", { reason: "too-large" });
         return;
       }
       loadingRef.current = true;
@@ -252,10 +267,12 @@ export function CircleCropTool({
         setDims(next);
         setCircle({ cx: next.w / 2, cy: next.h / 2, d: Math.min(next.w, next.h) });
         setState("ready");
+        lastRunRef.current = null;
         track("image-loaded", { bytes: file.size, width: next.w, height: next.h });
       } catch {
         setErrorKind("decode-failed");
         setState("error");
+        if (from !== "sample") track("task_error", { reason: "decode-failed" });
       } finally {
         loadingRef.current = false;
       }
@@ -272,7 +289,7 @@ export function CircleCropTool({
       const file = new File([blob], sampleName ?? "circle-crop-sample.jpg", {
         type: blob.type || "image/jpeg",
       });
-      await loadSource(file);
+      await loadSource(file, "sample");
       track("sample-press");
     } catch {
       setErrorKind("sample-failed");
@@ -303,6 +320,7 @@ export function CircleCropTool({
     bitmapRef.current = null;
     previewRef.current = null;
     dragRef.current = null;
+    lastRunRef.current = null;
     setFileName(null);
     setDims(null);
     setCircle(null);
@@ -348,6 +366,11 @@ export function CircleCropTool({
   async function exportPng() {
     const source = bitmapRef.current;
     if (!source || !dims || !circle || !ready) return;
+    // The run starts at this accepted submission: one start here, then its
+    // one final outcome below. Only a direct retry after a failure carries
+    // retry; a fresh run after success is a new start without it.
+    const retry = lastRunRef.current === "error";
+    track("task_start", retry ? { retry: true } : {});
     try {
       const out = effSize;
       const canvas = document.createElement("canvas");
@@ -392,10 +415,14 @@ export function CircleCropTool({
       window.setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
       setErrorKind(null);
       setState("result");
+      lastRunRef.current = "ok";
       track("export", { format: "png", size: out });
+      track("task_complete", { format: "png", size: out });
     } catch {
       setErrorKind("export-failed");
       setState("error");
+      lastRunRef.current = "error";
+      track("task_error", { reason: "export-failed" });
     }
   }
 
@@ -486,6 +513,7 @@ export function CircleCropTool({
       data-capability="circle-crop-tool"
       data-operation="tool-spec"
       data-state={state}
+      data-shipsite-manual-tasks=""
       data-task-reason={state === "error" ? errorKind ?? undefined : undefined}
       aria-label={t.toolLabel}
     >
