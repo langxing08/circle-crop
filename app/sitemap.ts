@@ -20,5 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  // Standalone guide content pages still belong in the sitemap even when they
+  // ride the route table's rendering contract; a path the route table already
+  // lists dedupes out, so this can never emit the same URL twice.
+  const guidePaths = ["/circle-crop-image-to-transparent-png/"];
+  const listed = new Set([...primary, ...locales].map((entry) => entry.url));
+  const guides: MetadataRoute.Sitemap = guidePaths
+    .filter((path) => !listed.has(absoluteSiteUrl(path)))
+    .map((path) => ({ url: absoluteSiteUrl(path), changeFrequency: "monthly" as const, priority: 0.7 }));
+  return [...primary, ...locales, ...guides];
 }

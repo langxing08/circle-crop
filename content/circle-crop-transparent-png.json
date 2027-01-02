@@ -1,0 +1,155 @@
+{
+  "title": "Circle Crop Image to Transparent PNG – Free Step-by-Step Guide",
+  "description": "Circle crop an image and export it as a transparent PNG, step by step: place the circle, check the corners are empty, and download at an exact pixel size — free, in your browser, no sign-up.",
+  "h1": "Circle Crop Image to Transparent PNG: Step-by-Step Guide",
+  "heroText": "Turning a photo into a circle is only half the job — the other half is exporting it as a PNG whose corners are fully transparent, so the round image sits cleanly on any background with no white box. This guide walks the whole circle crop image to transparent PNG pipeline on the free [circle crop tool](/) on this site: drop in a photo, drag and size the circle, check the framing, and download a finished PNG with the corners already empty. Everything runs in your browser, nothing is uploaded, and no account is needed. If you are working inside a design tool instead, the [circle crop in Canva](/circle-crop-in-canva/) guide covers that route and its free-plan limits.",
+  "ctas": [
+    {
+      "label": "Circle crop to transparent PNG now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the transparent PNG guide",
+      "href": "/circle-crop-png/"
+    },
+    {
+      "label": "Circle crop an avatar instead",
+      "href": "/circle-crop-avatar/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-transparent-png",
+      "title": "Why the export needs to be a transparent PNG",
+      "body": "A circle saved as a JPEG gets baked onto a solid square: white corners appear the moment the image lands on any background that is not that same white. PNG keeps the pixels outside the circle empty, which is what makes the round shape real — profile picture slots, website buttons, slides and stickers all show the background straight through the corners.",
+      "items": [
+        {
+          "title": "JPEG flattens, PNG keeps the empty corners",
+          "body": "JPEG has no transparency channel, so a round crop saved as JPEG is always a square with filled corners. PNG stores the corner pixels as fully transparent, which is why every export from this site's tool is a PNG by default."
+        },
+        {
+          "title": "Transparent corners mean no second edit",
+          "body": "Because the file already has the shape you want, nothing downstream needs to mask it: drop it on a dark slide, a colored web page or a patterned banner and the circle reads as a circle, not as a pasted square."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "How to circle crop an image to a transparent PNG, step by step",
+      "body": "The whole job happens on one screen of the [home page editor](/). There is nothing to install and nothing to configure before you start.",
+      "items": [
+        {
+          "title": "1. Open the editor",
+          "body": "Open the [circle crop tool](/) — it sits ready on the first screen. No account, no upload wait."
+        },
+        {
+          "title": "2. Drop in your image",
+          "body": "Choose or drag a jpg, png, webp or gif from your device. Portrait, landscape and square sources all work, because the circle is yours to place rather than the photo's shape to dictate."
+        },
+        {
+          "title": "3. Drag the circle over the area to keep",
+          "body": "Click or touch inside the circle and drag it until it covers exactly what should remain. Everything outside the circle becomes transparent in the export."
+        },
+        {
+          "title": "4. Resize with the Zoom slider",
+          "body": "The Zoom slider scales the circle from 10% to 400% of the image's shorter side — zoom out to keep context around the subject, zoom in for a tight crop. The arrow keys nudge the circle in small steps for fine placement."
+        },
+        {
+          "title": "5. Pick a size and download the PNG",
+          "body": "Choose an export preset — 128, 256, 512 or 1024 pixels — or type a custom size from 16 to 4096, then download. The file is a PNG with the corners outside the circle fully transparent, ready to use the moment it lands in your downloads."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, from photo to checked transparent PNG",
+      "body": "Suppose you start with a 4032 × 3024 phone photo of a dog in a garden, and you want a round sticker at 512 × 512 with no background.",
+      "items": [
+        {
+          "title": "Place the circle",
+          "body": "The circle starts centered, which lands on the flowerbed. Drag it onto the dog's head and shoulders, then raise the Zoom slider to roughly 130% so the disc wraps the subject with a little margin."
+        },
+        {
+          "title": "Fine-tune and export",
+          "body": "Nudge with the arrow keys until the ears fit inside the edge, pick the 512 preset, and download. The export takes a second and saves a 512 × 512 PNG."
+        },
+        {
+          "title": "Check the transparency",
+          "body": "Open the file against a dark background — a dark browser tab or most image viewers in dark mode work. The corners show as empty, the edge is smooth, and the subject sits centered. If you instead see white corners, the file you opened is a JPEG re-save, not the original PNG export."
+        }
+      ]
+    },
+    {
+      "id": "choosing-size",
+      "title": "Choosing the export size",
+      "body": "The size you export is the size the circle is drawn at, so pick by where the image will be shown — the rule for sharpness is the same as with any crop: export at or above display size and let the destination scale down.",
+      "items": [
+        {
+          "title": "Use the presets by destination",
+          "body": "128 suits small UI dots, 256 suits avatars and thumbnails, 512 is a comfortable default for profile pictures and stickers, and 1024 covers large displays or print-adjacent uses."
+        },
+        {
+          "title": "Or name an exact size",
+          "body": "When a design file or platform names an exact dimension, type it in the custom field — the tool accepts anything from 16 to 4096 pixels."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Where your image goes",
+      "body": "Every step — decoding the file, positioning the circle, drawing the export — runs entirely in your browser. No copy of your image reaches this site or any server, and there is nothing to sign up for.",
+      "items": [
+        {
+          "title": "Nothing is uploaded",
+          "body": "The tool never sends your photo anywhere. Close the tab and the working copy is gone; only the PNG you downloaded remains."
+        },
+        {
+          "title": "Free, with no watermark",
+          "body": "The export carries no watermark and no usage cap — transparency is not a paid tier here, unlike some design tools. The [Canva comparison](/circle-crop-in-canva/) explains the difference in detail."
+        }
+      ]
+    },
+    {
+      "id": "related-guides",
+      "title": "Related guides on this site",
+      "body": "The same editor serves several jobs; each guide below aims it at a specific output.",
+      "items": [
+        {
+          "title": "For the shape itself",
+          "body": "The [circle crop image guide](/circle-crop-image/) explains what a circle crop is and works the tool end to end on a real portrait."
+        },
+        {
+          "title": "For transparency in depth",
+          "body": "The [circle crop PNG guide](/circle-crop-png/) goes deep on transparent corners and exact pixel dimensions for web assets."
+        },
+        {
+          "title": "For profile pictures",
+          "body": "The [circle crop avatar guide](/circle-crop-avatar/) covers framing a face and what size to export for each platform."
+        },
+        {
+          "title": "Straight to the tool",
+          "body": "Have the image ready? [Circle crop it now](/) — the editor is on the first screen, and your photo never leaves your device."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I circle crop an image to a transparent PNG for free?",
+      "answer": "Open the circle crop tool on this site, drop in your image, drag and size the circle over the area to keep, choose an export size, and download. The exported PNG has fully transparent corners on every plan and every export — free, with no sign-up and no watermark."
+    },
+    {
+      "question": "Why does my circle crop export with white corners?",
+      "answer": "The file was saved as a JPEG or flattened by another tool: JPEG has no transparency, so the corners get filled with a solid color. Re-export as PNG from this site's tool and the corners stay empty. If you are coming from Canva, the transparent-background export there needs a paid plan — the comparison guide covers it."
+    },
+    {
+      "question": "What size should the transparent PNG be?",
+      "answer": "Export at or above the size where the circle will be displayed and let the destination scale down — 512 is a good default for profile pictures and stickers. The tool's presets are 128, 256, 512 and 1024 pixels, plus a custom field from 16 to 4096."
+    },
+    {
+      "question": "Is my photo uploaded anywhere during the crop?",
+      "answer": "No. Decoding, cropping and drawing the export all happen in your browser, so the photo never leaves your device. There is no account, and nothing is stored after you close the tab."
+    }
+  ]
+}
